@@ -13,18 +13,10 @@ export type ApiResponse<T> = {
 
 type SubmissionPayload = Record<string, unknown>;
 
-function hashString(value: string) {
-  let hash = 2166136261;
-  for (let index = 0; index < value.length; index += 1) {
-    hash ^= value.charCodeAt(index);
-    hash = Math.imul(hash, 16777619);
-  }
-  return (hash >>> 0).toString(36).padStart(8, "0");
-}
-
 export async function submitForm(
   kind: SubmissionKind,
   payload: SubmissionPayload,
+  idempotencyKey?: string,
 ): Promise<ApiResponse<{ id: string; receiptToken?: string }>> {
   if (payload.website) {
     return {
@@ -38,10 +30,10 @@ export async function submitForm(
 
   if (hasApiBaseUrl()) {
     try {
-      const idempotencyKey = `senova-${kind}-${hashString(JSON.stringify(payload))}`;
+      const requestKey = idempotencyKey ?? `senova-${kind}-${crypto.randomUUID()}`;
       const response = await fetch(`${getApiBaseUrl()}/api/submissions`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Idempotency-Key": idempotencyKey },
+        headers: { "Content-Type": "application/json", "Idempotency-Key": requestKey },
         body: JSON.stringify({ kind, payload }),
       });
       const result = (await response.json()) as ApiResponse<{ id: string; receiptToken?: string }>;

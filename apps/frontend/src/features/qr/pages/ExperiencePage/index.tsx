@@ -220,7 +220,7 @@ export default function ExperiencePage({ product }: ExperiencePageProps) {
           <p className="mx-auto mt-5 max-w-[36rem] leading-relaxed text-text-muted">{copy.completeText}</p>
           <div className={`${styles.actions} justify-center`}>
             <Link
-              href={`/order-request?product=${product.slug}&quantity=1&intent=personal&source=qr`}
+              href={`/products/${product.slug}`}
               className={styles.primaryButton}
               onClick={() => trackEvent({
                 eventName: "order_request_click",

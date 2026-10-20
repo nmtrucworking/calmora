@@ -1,3 +1,4 @@
+import { publicImageUrl } from "@shared/utils/publicImageUrl";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, Film, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 import { useLanguage } from "@app/providers/LanguageContext";
@@ -253,7 +254,7 @@ export function WebsiteEntryExperience({
             <div className={styles.content}>
               <div className={styles.brand} aria-label="Senova by Calmora">
                 <span className={styles.markShell} aria-hidden="true">
-                  <img src="/assets/brand/calmora-mark.png" alt="" width="256" height="190" />
+                  <img src={publicImageUrl("/assets/brand/calmora-mark.png")} alt="" width="256" height="190" />
                 </span>
                 <span className={styles.wordmark}>SENOVA</span>
                 <span className={styles.byline}>by Calmora</span>

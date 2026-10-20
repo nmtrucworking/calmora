@@ -14,6 +14,7 @@ import { trackEvent } from "@shared/analytics/analytics";
 import { publicRoutePaths } from "@app/router/registeredRoutes";
 import { WebsiteEntryExperience } from "@app/entry/WebsiteEntryExperience";
 import { getQrRecord } from "@features/qr/services/qrRegistry";
+import { publicImageUrl } from "@shared/utils/publicImageUrl";
 
 const landingPath = publicRoutePaths.home;
 
@@ -50,10 +51,11 @@ const ThankYouPage = lazy(loadThankYouPage);
 const QrRedirectPage = lazy(loadQrRedirectPage);
 const TracePage = lazy(loadTracePage);
 const NotFoundPage = lazy(loadNotFoundPage);
-const CheckoutPage = lazy(() => loadCommercePages().then((module) => ({ default: module.CheckoutPage })));
-const CheckoutThankYouPage = lazy(() =>
-  loadCommercePages().then((module) => ({ default: module.CheckoutThankYouPage })),
-);
+const loadRequestFlow = () => import("@features/commerce/pages/RequestFlow");
+const CheckoutPage = lazy(() => loadRequestFlow().then((module) => ({ default: module.RequestCheckoutPage })));
+const CheckoutThankYouPage = lazy(() => loadRequestFlow().then((module) => ({ default: module.RequestSuccessPage })));
+const BagPage = lazy(() => loadRequestFlow().then((module) => ({ default: module.RequestBagPage })));
+const OrderStatusPage = lazy(() => loadRequestFlow().then((module) => ({ default: module.RequestStatusPage })));
 const ServicePage = lazy(() => loadCommercePages().then((module) => ({ default: module.ServicePage })));
 const PolicyPage = lazy(() => loadCommercePages().then((module) => ({ default: module.PolicyPage })));
 const AdminApp = lazy(loadAdminApp);
@@ -64,7 +66,6 @@ const hiddenPublicPaths = new Set([
   "/account",
   "/account/orders",
   "/account/wishlist",
-  "/order-status",
   "/journal",
 ]);
 
@@ -142,7 +143,8 @@ function updateMetadata(pathname: string, language: Language) {
   const seo = getLocalizedSeo(metadataPath, fallbackSeo, language);
   const canonicalPath = traceSeo || qrSeo || pageSeo[metadataPath] || commerceText[language].seo[metadataPath] || product ? metadataPath : "/404";
   const canonical = `${canonicalBaseUrl}${canonicalPath === "/" ? "" : canonicalPath}`;
-  const image = seo.image ?? `${canonicalBaseUrl}/assets/brand/calmora-mark.png`;
+  const imagePath = publicImageUrl(seo.image ?? "/assets/brand/calmora-mark.png");
+  const image = imagePath.startsWith("http") ? imagePath : `${canonicalBaseUrl}${imagePath}`;
 
   document.title = seo.title;
   upsertMeta('meta[name="description"]', { name: "description", content: seo.description });
@@ -208,7 +210,7 @@ function updateMetadata(pathname: string, language: Language) {
           "@type": "Product",
           name: product.name,
           description: product.description,
-          image: `${canonicalBaseUrl}${product.image}`,
+          image: publicImageUrl(product.image).startsWith("http") ? publicImageUrl(product.image) : `${canonicalBaseUrl}${publicImageUrl(product.image)}`,
           brand: { "@type": "Brand", name: "Senova" },
           manufacturer: { "@type": "Organization", name: "Calmora" },
         }
@@ -259,7 +261,11 @@ function PublicRoutes() {
     pageComponent = <CheckoutPage />;
   } else if (normalizedPath === publicRoutePaths.orderRequestSuccess) {
     pageComponent = <CheckoutThankYouPage />;
-  } else if (["/bag", "/checkout", "/reorder", "/pre-order"].includes(normalizedPath)) {
+  } else if (normalizedPath === "/bag") {
+    pageComponent = <BagPage />;
+  } else if (normalizedPath === "/order-status") {
+    pageComponent = <OrderStatusPage />;
+  } else if (["/checkout", "/reorder", "/pre-order"].includes(normalizedPath)) {
     pageComponent = <Redirect to={`/order-request${search}`} />;
   } else if (normalizedPath === "/checkout/thank-you") {
     pageComponent = <Redirect to={`/order-request/success${search}`} />;
@@ -304,7 +310,6 @@ function PublicRoutes() {
           animate="visible"
           exit="exit"
           variants={pageTransitionVariants}
-          style={{ minHeight: "100vh" }}
         >
           {pageComponent}
         </motion.div>

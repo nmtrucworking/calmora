@@ -1,7 +1,9 @@
 """Adopt the unversioned baseline and add M1 catalog and QR persistence."""
 
+import sqlalchemy as sa
 from alembic import context, op
 from sqlalchemy import inspect
+from sqlalchemy.dialects.postgresql import JSONB
 
 from app.db.schema import metadata
 
@@ -23,7 +25,21 @@ def upgrade() -> None:
         "submissions",
         "analytics_events",
     ):
-        metadata.tables[name].create(bind=bind, checkfirst=not context.is_offline_mode())
+        if name == "qr_records" and name not in existing:
+            # The current model includes trace columns added in migration 0007.
+            # Build the original table shape so a fresh database can migrate forward.
+            op.create_table(
+                "qr_records",
+                sa.Column("code", sa.String(80), primary_key=True),
+                sa.Column("product_id", sa.String(120), sa.ForeignKey("products.id")),
+                sa.Column("data", JSONB, nullable=False),
+                sa.Column("seed_key", sa.String(120)),
+                sa.Column("seed_hash", sa.String(64)),
+                sa.Column("created_at", sa.TIMESTAMP(timezone=True), nullable=False),
+                sa.Column("updated_at", sa.TIMESTAMP(timezone=True), nullable=False),
+            )
+        elif name != "qr_records":
+            metadata.tables[name].create(bind=bind, checkfirst=not context.is_offline_mode())
     if "submissions" in existing:
         op.execute("ALTER TABLE submissions DROP CONSTRAINT IF EXISTS submissions_status_check")
         op.execute(

@@ -1,13 +1,46 @@
-import { ArrowRight } from "lucide-react";
+import { publicImageUrl, publicImageSrcSet } from "@shared/utils/publicImageUrl";
+import {
+  ArrowRight,
+  Clock,
+  Compass,
+  Droplets,
+  Eye,
+  Feather,
+  Flame,
+  Flower2,
+  Gift,
+  Heart,
+  Leaf,
+  ShieldCheck,
+  Sparkles,
+  SunMedium,
+} from "lucide-react";
 import { Link } from "@app/router/RouterContext";
 import { useLanguage } from "@app/providers/LanguageContext";
 import styles from "./LuxuryEditorialPage.module.css";
+import type { InfoBlock } from "@features/content/sitePages";
 
-type EditorialBlock = {
-  label?: string;
-  title: string;
-  text: string;
-};
+type EditorialBlock = InfoBlock;
+
+function RitualIcon({ name }: { name?: string }) {
+  const iconProps = { size: 14, "aria-hidden": "true" as const };
+  switch (name) {
+    case "eye": return <Eye {...iconProps} />;
+    case "sparkles": return <Sparkles {...iconProps} />;
+    case "flame": return <Flame {...iconProps} />;
+    case "clock": return <Clock {...iconProps} />;
+    case "droplets": return <Droplets {...iconProps} />;
+    case "sun": return <SunMedium {...iconProps} />;
+    case "feather": return <Feather {...iconProps} />;
+    case "leaf": return <Leaf {...iconProps} />;
+    case "compass": return <Compass {...iconProps} />;
+    case "shield": return <ShieldCheck {...iconProps} />;
+    case "flower": return <Flower2 {...iconProps} />;
+    case "gift": return <Gift {...iconProps} />;
+    case "heart": return <Heart {...iconProps} />;
+    default: return <Sparkles {...iconProps} />;
+  }
+}
 
 type EditorialAction = {
   label: string;
@@ -113,11 +146,11 @@ export function LuxuryEditorialPage({
             {!isRitual ? (
               <source
                 type="image/webp"
-                srcSet="/assets/products/gift-set-720.webp 720w, /assets/products/gift-set-1440.webp 1440w"
+                srcSet={publicImageSrcSet("/assets/products/gift-set-720.webp 720w, /assets/products/gift-set-1440.webp 1440w")}
               />
             ) : null}
             <img
-              src={isRitual ? "/assets/UX/petal-pack/brew.png" : "/assets/products/gift-set-optimized.jpg"}
+              src={publicImageUrl(isRitual ? "/assets/UX/petal-pack/brew.png" : "/assets/products/gift-set-optimized.jpg")}
               alt=""
               fetchPriority="high"
             />
@@ -134,12 +167,38 @@ export function LuxuryEditorialPage({
         <div className={styles.sequenceList}>
           {blocks.map((block, index) => (
             <article className={styles.sequenceItem} key={`${block.label ?? ""}-${block.title}`}>
-              <span className={styles.sequenceNumber}>{String(index + 1).padStart(2, "0")}</span>
-              <div>
-                {block.label ? <p>{block.label.replace(/^\d+\s*\/\s*/, "")}</p> : null}
-                <h3>{block.title}</h3>
+              <div className="flex flex-col items-start gap-2">
+                <span className={styles.sequenceNumber}>{String(index + 1).padStart(2, "0")}</span>
+                <span className="grid h-7 w-7 place-items-center rounded-full border border-accent-gold/40 bg-accent-gold/10 text-accent-strong">
+                  <RitualIcon name={block.iconName} />
+                </span>
               </div>
-              <p className={styles.sequenceText}>{block.text}</p>
+
+              {block.image ? (
+                <div className="relative aspect-[4/3] w-full max-w-[14rem] overflow-hidden rounded-[var(--radius-sm,4px)] border border-border bg-surface">
+                  <img
+                    src={publicImageUrl(block.image)}
+                    alt={block.imageAlt || block.title}
+                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+              ) : null}
+
+              <div className="grid gap-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  {block.label ? <p className="m-0 text-[0.65rem] font-[750] uppercase tracking-[0.16em] text-accent-strong">{block.label.replace(/^\d+\s*\/\s*/, "")}</p> : null}
+                  {block.tag ? <span className="rounded bg-accent-gold/15 px-2 py-0.5 text-[0.65rem] font-[700] uppercase tracking-[0.1em] text-primary-strong">{block.tag}</span> : null}
+                </div>
+                <h3 className="m-0 font-display text-[1.18rem] font-[450] text-primary-strong">{block.title}</h3>
+                <p className="m-0 text-[0.84rem] leading-relaxed text-text-muted">{block.text}</p>
+                {block.detail ? (
+                  <p className="m-0 mt-1 flex items-center gap-1.5 text-[0.74rem] text-text-soft">
+                    <span className="h-1 w-1 rounded-full bg-accent-gold" />
+                    <span>{block.detail}</span>
+                  </p>
+                ) : null}
+              </div>
             </article>
           ))}
         </div>
@@ -148,7 +207,7 @@ export function LuxuryEditorialPage({
       <section className={styles.statement}>
         <div className={styles.statementImage} aria-hidden="true">
           <img
-            src={isRitual ? "/assets/UX/petal-pack/sense.png" : "/assets/products/gift-set-optimized.jpg"}
+            src={publicImageUrl(isRitual ? "/assets/UX/petal-pack/sense.png" : "/assets/products/gift-set-optimized.jpg")}
             alt=""
             loading="lazy"
           />
@@ -166,8 +225,8 @@ export function LuxuryEditorialPage({
             {productEdit.map((product) => (
               <Link className={styles.productMoment} href={product.href} key={product.href}>
                 <picture>
-                  <source type="image/webp" srcSet={`${product.image720} 720w, ${product.image1440} 1440w`} />
-                  <img src={product.image} alt="" loading="lazy" />
+                  <source type="image/webp" srcSet={publicImageSrcSet(`${product.image720} 720w, ${product.image1440} 1440w`)} />
+                  <img src={publicImageUrl(product.image)} alt="" loading="lazy" />
                 </picture>
                 <span>{product.name}<ArrowRight aria-hidden="true" /></span>
               </Link>

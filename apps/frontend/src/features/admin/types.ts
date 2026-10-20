@@ -63,6 +63,11 @@ export type Submission = {
     phone?: string;
   };
   productSlug?: string;
+  items?: { productId: string; productName: string; variantId: string; variantName: string; quantity: number }[];
+  paymentPreference?: string;
+  deliveryPreference?: string;
+  shippingAddress?: { recipientName: string; recipientPhone: string; province: string; district: string; ward: string; street: string };
+  giftMessage?: string;
   message: string;
   source: string;
   createdAt: string;

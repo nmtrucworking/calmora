@@ -1,3 +1,4 @@
+import { publicImageUrl } from "@shared/utils/publicImageUrl";
 import { useEffect, useState, type FormEvent } from "react";
 import { ClipboardCheck, ExternalLink, Send } from "lucide-react";
 import { productLuxuryCopy } from "@features/content/luxuryCopy";
@@ -330,7 +331,7 @@ export default function PreOrderPage() {
             return (
               <article className={styles.productCard} key={product.slug}>
                 <div className={styles.productImage}>
-                  <img src={displayProduct.image} alt={displayProduct.heroAlt} loading="lazy" />
+                  <img src={publicImageUrl(displayProduct.image)} alt={displayProduct.heroAlt} loading="lazy" />
                 </div>
                 <div className={styles.productBody}>
                   <span className={styles.panelLabel}>{displayProduct.role}</span>

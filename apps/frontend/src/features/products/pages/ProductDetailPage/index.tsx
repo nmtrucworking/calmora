@@ -13,6 +13,7 @@ import { getImageAssetByPath } from "@features/content/imageManifest";
 import { ImageStatusLabel } from "@shared/components/media/ImageStatusLabel";
 import { ResponsiveImage } from "@shared/components/media/ResponsiveImage";
 import { productTrustItems, servicePromise, trustStatusLabel } from "@features/content/trustContent";
+import { useInquiryBag } from "@app/providers/InquiryBagContext";
 
 type ProductDetailPageProps = {
   product?: SenovaProduct;
@@ -45,7 +46,7 @@ const detailCopy: Record<
     notFoundText: "Mã đường dẫn này chưa có nội dung công khai. Bạn có thể quay về bộ sưu tập Senova.",
     notFoundCta: "Về trang sản phẩm",
     configuration: "Cấu hình",
-    addToBag: "Gửi yêu cầu đặt trước",
+    addToBag: "Thêm vào danh sách chọn",
     included: "Trong cấu hình này",
     materials: "Chất liệu và chi tiết",
     ritual: "Nghi thức sử dụng",
@@ -54,7 +55,7 @@ const detailCopy: Record<
     preorderTitle: "Đội ngũ Senova xác nhận trước khi chốt đơn.",
     preorderText:
       "Senova đang tiếp nhận yêu cầu đặt trước. Gửi thông tin để được tư vấn cấu hình, lịch giao và ghi chú quà tặng.",
-    preorder: "Gửi yêu cầu đặt trước",
+    preorder: "Thêm vào danh sách chọn",
     qrTitle: "QR tiếp nối trải nghiệm vật lý.",
     qrText:
       "Sau khi mở sản phẩm, QR có thể đưa người dùng tới hướng dẫn, câu chuyện ngắn và biểu mẫu phản hồi.",
@@ -65,7 +66,7 @@ const detailCopy: Record<
     notFoundText: "This route does not have public content yet. You can return to the Senova collection.",
     notFoundCta: "Back to products",
     configuration: "Configuration",
-    addToBag: "Send preorder request",
+    addToBag: "Add to selection",
     included: "Included",
     materials: "Materials and details",
     ritual: "Usage ritual",
@@ -74,7 +75,7 @@ const detailCopy: Record<
     preorderTitle: "Concierge confirms before finalizing.",
     preorderText:
       "Senova currently works through inquiry and preorder. Send a request for configuration, delivery timing and gift notes.",
-    preorder: "Send preorder request",
+    preorder: "Add to selection",
     qrTitle: "QR continues the physical experience.",
     qrText:
       "After opening the product, QR can lead clients to guidance, a short story and feedback.",
@@ -89,7 +90,7 @@ function ProductNotFound() {
     <EditorialSection>
       <div className="mx-auto max-w-[44rem] text-center">
         <SectionEyebrow>{copy.products}</SectionEyebrow>
-        <h1 className="mt-4 mb-0 font-display text-[clamp(2.15rem,5.4vw,4.25rem)] font-[430] leading-[1.04] text-text">
+        <h1 className="mt-4 mb-0 font-display text-[clamp(1.9rem,4vw,3.2rem)] font-[430] leading-[1.08] text-text">
           {copy.notFoundTitle}
         </h1>
         <p className="mt-5 mb-0 leading-[1.75] text-text-muted">{copy.notFoundText}</p>
@@ -103,6 +104,7 @@ function ProductNotFound() {
 
 export default function ProductDetailPage({ product: baseProduct }: ProductDetailPageProps) {
   const { language } = useLanguage();
+  const { addItemValidated, pendingAdd } = useInquiryBag();
   const copy = detailCopy[language];
   const localizedProduct = baseProduct ? productLuxuryCopy[language][baseProduct.slug] : undefined;
   const product =
@@ -130,6 +132,9 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
   const relatedProducts = orderedLuxuryProducts.filter((productId) => productId !== baseProduct.slug);
   const heroAsset = getImageAssetByPath(product.image);
   const trustItems = productTrustItems.filter((item) => item.productId === baseProduct.slug);
+  const addSelected = () => {
+    if (selectedVariantData) void addItemValidated({ productId: baseProduct.slug, variantId: selectedVariantData.id });
+  };
 
   return (
     <article className="bg-[var(--page-bg)]">
@@ -137,51 +142,51 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
         <div className="mx-auto max-w-[var(--page-max)]">
           <Link
             href="/products"
-            className="inline-flex min-h-11 items-center gap-2 text-[0.88rem] font-[650] text-text-inverse-muted no-underline hover:text-text-inverse"
+            className="inline-flex h-8 items-center gap-1.5 text-[0.78rem] font-[600] text-text-inverse-muted no-underline hover:text-text-inverse"
           >
-            <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+            <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
             {copy.products}
           </Link>
 
-          <div className="mt-10 grid grid-cols-[minmax(0,0.95fr)_minmax(20rem,0.85fr)] items-center gap-[clamp(2rem,6vw,5rem)] max-[900px]:grid-cols-1">
+          <div className="mt-5 grid grid-cols-[minmax(0,0.95fr)_minmax(18rem,0.85fr)] items-center gap-[clamp(1.5rem,3.5vw,3rem)] max-[900px]:grid-cols-1">
             <div>
               <SectionEyebrow className="text-accent-gold">{product.eyebrow}</SectionEyebrow>
-              <h1 className="mt-5 mb-0 max-w-[11ch] font-display text-[clamp(2.55rem,6.2vw,5.1rem)] font-[420] leading-[1.04]">
+              <h1 className="mt-3 mb-0 max-w-[14ch] font-display text-[clamp(1.75rem,3.2vw,2.5rem)] font-[380] leading-[1.08]">
                 {product.name}
               </h1>
-              <p className="mt-5 mb-0 font-display text-[clamp(1.35rem,3vw,2.1rem)] font-[430] leading-[1.18] text-accent-gold">
+              <p className="mt-3 mb-0 font-display text-[clamp(0.95rem,1.6vw,1.25rem)] font-[400] leading-[1.25] text-accent-gold">
                 {product.tagline}
               </p>
-              <p className="mt-5 mb-0 max-w-[38rem] text-[1.04rem] leading-[1.8] text-text-inverse-muted">
+              <p className="mt-3 mb-0 max-w-[36rem] text-[0.84rem] leading-[1.65] text-text-inverse-muted">
                 {product.description}
               </p>
 
-              <div className="mt-8 grid max-w-[34rem] gap-4 border border-[rgba(243,239,229,0.14)] bg-[rgba(243,239,229,0.045)] p-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="font-display text-[1.65rem] text-accent-gold">{product.priceLabel}</span>
-                  <span className="text-[0.78rem] uppercase tracking-[0.16em] text-text-inverse-soft">
+              <div className="mt-5 grid max-w-[28rem] gap-2.5 border border-[rgba(243,239,229,0.14)] bg-[rgba(243,239,229,0.045)] p-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-display text-[1.18rem] text-accent-gold">{product.priceLabel}</span>
+                  <span className="text-[0.72rem] uppercase tracking-[0.16em] text-text-inverse-soft">
                     {product.availability}
                   </span>
                 </div>
-                <div className="grid gap-3">
-                  <SectionEyebrow className="text-accent-gold">{copy.configuration}</SectionEyebrow>
+                <div className="grid gap-2">
+                  <SectionEyebrow className="text-accent-gold text-[0.66rem]">{copy.configuration}</SectionEyebrow>
                   {product.variants.map((variant) => (
                     <button
                       key={variant.id}
                       type="button"
-                      className={`min-h-11 border p-3 text-left transition-colors ${
+                      className={`min-h-9 border px-3 py-2 text-left transition-colors cursor-pointer ${
                         selectedVariant === variant.id
                           ? "border-accent-gold bg-[rgba(175,149,88,0.16)]"
                           : "border-[rgba(243,239,229,0.16)] bg-transparent"
                       }`}
                       onClick={() => setSelectedVariant(variant.id)}
                     >
-                      <span className="block font-[650] text-text-inverse">{variant.label}</span>
-                      <span className="text-[0.86rem] text-text-inverse-muted">{variant.note}</span>
+                      <span className="block font-[600] text-[0.82rem] text-text-inverse">{variant.label}</span>
+                      <span className="text-[0.76rem] text-text-inverse-muted">{variant.note}</span>
                     </button>
                   ))}
                 </div>
-                <div className="grid gap-2 border-t border-[rgba(243,239,229,0.14)] pt-4 text-[0.88rem] text-text-inverse-muted">
+                <div className="grid gap-1.5 border-t border-[rgba(243,239,229,0.14)] pt-3 text-[0.78rem] text-text-inverse-muted">
                   <p className="m-0">
                     {language === "vi" ? "Thời gian chuẩn bị" : "Preparation time"}: {selectedVariantData?.preparationTime
                       ? `${selectedVariantData.preparationTime.min}–${selectedVariantData.preparationTime.max} ${language === "vi" ? "ngày làm việc" : "business days"}`
@@ -193,22 +198,23 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
                       : language === "vi" ? "Xác nhận theo sản phẩm" : "Confirmed by product"}
                   </p>
                   {selectedVariantData?.preparationTime?.isAssumption ? (
-                    <p className="m-0 text-[0.78rem] text-accent-gold">{language === "vi" ? "Thông tin dự kiến, đang được kiểm chứng." : "Estimated information, still being validated."}</p>
+                    <p className="m-0 text-[0.72rem] text-accent-gold">{language === "vi" ? "Thông tin dự kiến, đang được kiểm chứng." : "Estimated information, still being validated."}</p>
                   ) : null}
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-4">
+              <div className="mt-5 flex flex-wrap gap-2.5">
                 {canPreorder ? (
                   <LuxuryButton
-                    href={`/order-request?product=${baseProduct.slug}&variant=${selectedVariant}&quantity=1&intent=personal&source=product-detail`}
+                    onClick={addSelected}
+                    loading={pendingAdd}
                     variant="dark"
                   >
                     {copy.addToBag}
-                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
                   </LuxuryButton>
                 ) : (
-                  <span className="inline-flex min-h-11 items-center border border-[rgba(243,239,229,0.3)] px-5 text-sm text-text-inverse-muted">
+                  <span className="inline-flex min-h-9 items-center border border-[rgba(243,239,229,0.3)] px-4 text-xs text-text-inverse-muted">
                     {language === "vi" ? "Tạm ngừng nhận đặt trước" : "Preorders temporarily paused"}
                   </span>
                 )}
@@ -388,7 +394,7 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
             text={copy.preorderText}
             dark
           />
-          <LuxuryButton href={`/order-request?product=${baseProduct.slug}&source=product-detail-footer`} variant="dark">
+          <LuxuryButton onClick={addSelected} loading={pendingAdd} disabled={!canPreorder} variant="dark">
             {copy.preorder}
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </LuxuryButton>
@@ -399,7 +405,8 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
         <div className="fixed inset-x-0 bottom-0 z-30 hidden items-center justify-between gap-3 border-t border-border bg-[var(--surface-strong)] px-4 py-3 shadow-brand-md max-[760px]:flex">
           <span className="min-w-0 truncate text-[0.82rem] font-[650] text-text">{product.name}</span>
           <LuxuryButton
-            href={`/order-request?product=${baseProduct.slug}&variant=${selectedVariant}&quantity=1&intent=personal&source=product-detail-sticky`}
+            onClick={addSelected}
+            loading={pendingAdd}
             className="min-h-10 shrink-0 px-4 py-2"
           >
             {language === "vi" ? "Gửi yêu cầu" : "Send request"}

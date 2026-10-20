@@ -3,6 +3,7 @@ import { imageRevealVariants, motionViewport } from "@shared/motion/animationSys
 import { cx } from "@shared/utils/classNames";
 import { getImageAssetByPath } from "@features/content/imageManifest";
 import { ResponsiveImage } from "@shared/components/media/ResponsiveImage";
+import { publicImageUrl } from "@shared/utils/publicImageUrl";
 
 type ImageRevealProps = {
   src: string;
@@ -39,7 +40,7 @@ export function ImageReveal({
       {asset ? (
         <ResponsiveImage asset={asset} alt={alt} className={imageClasses} loading={loading} sizes="(max-width: 900px) 100vw, 50vw" />
       ) : (
-        <img src={src} alt={alt} className={imageClasses} loading={loading} decoding="async" />
+        <img src={publicImageUrl(src)} alt={alt} className={imageClasses} loading={loading} decoding="async" />
       )}
     </motion.figure>
   );

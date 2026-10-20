@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { useLanguage } from "@app/providers/LanguageContext";
 import { Link } from "@app/router/RouterContext";
 import { teamContent, teamMembers } from "@features/team/data/teamContent";
@@ -73,7 +73,12 @@ export default function TeamPage() {
               <div className={styles.responsibilities}>
                 <h4>{t(c.members.responsibilitiesLabel)}</h4>
                 <ul>
-                  {member.responsibilities[language].map((responsibility) => <li key={responsibility}>{responsibility}</li>)}
+                  {member.responsibilities[language].map((responsibility) => (
+                    <li key={responsibility} className="flex items-center gap-2">
+                      <Check className="h-3 w-3 text-[var(--accent)] shrink-0 opacity-70" aria-hidden="true" />
+                      <span>{responsibility}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </motion.article>

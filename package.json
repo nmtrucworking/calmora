@@ -1,4 +1,14 @@
 {
+  "name": "calmora-senova",
+  "private": true,
+  "scripts": {
+    "setup": "node scripts/project.mjs setup",
+    "dev": "node scripts/project.mjs dev",
+    "check": "node scripts/project.mjs check",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose stop db",
+    "db:migrate": "node scripts/project.mjs migrate"
+  },
   "dependencies": {
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.6.1",

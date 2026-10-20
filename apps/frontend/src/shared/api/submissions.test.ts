@@ -7,7 +7,7 @@ afterEach(() => {
 });
 
 describe("submission API adapter", () => {
-  it("sends stable idempotency key and pre-order items", async () => {
+  it("uses a caller-provided retry key and sends pre-order items", async () => {
     vi.stubEnv("VITE_API_BASE_URL", "http://api.test");
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
@@ -20,8 +20,8 @@ describe("submission API adapter", () => {
       phone: "0900000000",
       items: [{ productId: "classic", variantId: "daily-box", quantity: 2 }],
     };
-    await submitForm("pre-order", payload);
-    await submitForm("pre-order", payload);
+    await submitForm("pre-order", payload, "checkout-attempt-12345678");
+    await submitForm("pre-order", payload, "checkout-attempt-12345678");
     const first = fetchMock.mock.calls[0][1] as RequestInit;
     const second = fetchMock.mock.calls[1][1] as RequestInit;
     expect((first.headers as Record<string, string>)["Idempotency-Key"]).toBe(

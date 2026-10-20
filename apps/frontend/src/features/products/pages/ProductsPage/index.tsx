@@ -1,15 +1,23 @@
-import { ArrowRight } from "lucide-react";
+import { publicImageUrl } from "@shared/utils/publicImageUrl";
+import { ArrowRight, Flower2, Sparkles, Compass, ShieldCheck } from "lucide-react";
 import { EditorialSection } from "@shared/components/luxury/EditorialSection";
 import { ImageReveal } from "@shared/components/luxury/ImageReveal";
 import { LuxuryButton } from "@shared/components/luxury/LuxuryButton";
 import { ProductStatement } from "@shared/components/luxury/ProductStatement";
 import { SectionEyebrow } from "@shared/components/luxury/SectionEyebrow";
-import { orderedLuxuryProducts, productLuxuryCopy } from "@features/content/luxuryCopy";
+import { orderedLuxuryProducts, productLuxuryCopy, craftsmanshipPillars } from "@features/content/luxuryCopy";
 import { useLanguage } from "@app/providers/LanguageContext";
 import { Link } from "@app/router/RouterContext";
 import { getImageAssetByPath } from "@features/content/imageManifest";
 import { ResponsiveImage } from "@shared/components/media/ResponsiveImage";
 import { ImageStatusLabel } from "@shared/components/media/ImageStatusLabel";
+
+const pillarIcons = {
+  flower: Flower2,
+  sparkles: Sparkles,
+  compass: Compass,
+  shield: ShieldCheck,
+} as const;
 
 export default function ProductsPage() {
   const { language } = useLanguage();
@@ -59,21 +67,21 @@ export default function ProductsPage() {
           />
         ) : null}
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(16,26,22,0.94)_0%,rgba(16,26,22,0.7)_48%,rgba(16,26,22,0.18)_100%)]" />
-        <div className="relative z-10 mx-auto grid min-h-[30.5rem] max-w-[var(--page-max)] items-end">
-          <div className="max-w-[46rem]">
+        <div className="relative z-10 mx-auto grid min-h-[26rem] max-w-[var(--page-max)] items-end">
+          <div className="max-w-[42rem]">
             <SectionEyebrow className="text-accent-gold">{copy.eyebrow}</SectionEyebrow>
-            <h1 className="mt-5 mb-0 font-display text-[clamp(2.55rem,5.7vw,4.8rem)] font-[420] leading-[1.04]">
+            <h1 className="mt-3 mb-0 font-display text-[clamp(1.75rem,3.2vw,2.5rem)] font-[380] leading-[1.08]">
               {copy.title}
             </h1>
-            <p className="mt-6 mb-0 max-w-[38rem] text-[1.05rem] leading-[1.8] text-text-inverse-muted">
+            <p className="mt-4 mb-0 max-w-[36rem] text-[0.88rem] leading-[1.7] text-text-inverse-muted">
               {copy.text}
             </p>
-            <div className="mt-8 flex flex-wrap gap-5">
+            <div className="mt-6 flex flex-wrap gap-3">
               <LuxuryButton href="/products/petal-pack" variant="dark">
                 {copy.explore} Petal Pack
-                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
               </LuxuryButton>
-              <LuxuryButton href="/order-request" variant="light">
+              <LuxuryButton href="/products/petal-pack" variant="light">
                 {copy.preorder}
               </LuxuryButton>
             </div>
@@ -84,7 +92,7 @@ export default function ProductsPage() {
       <EditorialSection>
         <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(20rem,0.8fr)] gap-[clamp(2rem,6vw,5rem)] max-[900px]:grid-cols-1">
           <ImageReveal
-            src={petalPack.image}
+            src={publicImageUrl(petalPack.image)}
             alt={petalPack.heroAlt}
             className="aspect-[4/5] max-h-[44rem]"
             loading="eager"
@@ -158,14 +166,61 @@ export default function ProductsPage() {
         </div>
       </EditorialSection>
 
+      {/* Craftsmanship Pillars Section */}
       <EditorialSection>
+        <div className="grid gap-10">
+          <ProductStatement
+            eyebrow={craftsmanshipPillars[language].eyebrow}
+            title={craftsmanshipPillars[language].title}
+            text={craftsmanshipPillars[language].subtitle}
+          />
+          <div className="grid grid-cols-2 gap-6 max-[850px]:grid-cols-1">
+            {craftsmanshipPillars[language].pillars.map((pillar) => {
+              const Icon = pillarIcons[pillar.iconName];
+              return (
+                <article
+                  key={pillar.title}
+                  className="group grid overflow-hidden rounded-[var(--radius-sm)] border border-border bg-[var(--surface-paper)] shadow-[var(--shadow-luxury-sm)] transition duration-[var(--motion-normal)] ease-[var(--ease-luxury)] hover:border-[var(--accent)]"
+                >
+                  <div className="relative aspect-[16/9] overflow-hidden bg-[var(--senova-forest-black)]">
+                    <img
+                      src={publicImageUrl(pillar.image)}
+                      alt={pillar.title}
+                      className="h-full w-full object-cover saturate-[0.8] transition duration-[var(--motion-slow)] ease-[var(--ease-luxury)] group-hover:scale-[1.02]"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(16,26,22,0.65)_100%)]" />
+                    <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-[rgba(255,255,255,0.2)] bg-[rgba(16,26,22,0.7)] px-2.5 py-1 text-[0.68rem] font-[600] uppercase tracking-[0.14em] text-[var(--accent-gold)] backdrop-blur-sm">
+                      <Icon className="h-3 w-3" aria-hidden="true" />
+                      {pillar.tag}
+                    </span>
+                  </div>
+                  <div className="p-6">
+                    <h3 className="m-0 font-display text-[clamp(1.15rem,2vw,1.4rem)] font-[450] text-text">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-1.5 mb-0 text-[0.78rem] font-[600] tracking-[0.04em] text-[var(--accent)]">
+                      {pillar.tagline}
+                    </p>
+                    <p className="mt-3 mb-0 text-[0.85rem] leading-[1.7] text-text-muted">
+                      {pillar.text}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </EditorialSection>
+
+      <EditorialSection className="bg-[var(--surface)]">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-8 max-[760px]:grid-cols-1">
           <ProductStatement
             eyebrow={language === "vi" ? "Dịch vụ Senova" : "Concierge"}
             title={copy.closingTitle}
             text={copy.closingText}
           />
-          <LuxuryButton href="/order-request" variant="primary">
+          <LuxuryButton href="/products/petal-pack" variant="primary">
             {copy.preorder}
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </LuxuryButton>

@@ -1,5 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Mail, Send } from "lucide-react";
+import { Mail, Send, Sparkles, Gift, Handshake } from "lucide-react";
+
+const cardIcons = [Sparkles, Gift, Handshake];
 import { useRouter } from "@app/router/RouterState";
 import { trackEvent } from "@shared/analytics/analytics";
 import { submitForm } from "@shared/api/submissions";
@@ -72,7 +74,21 @@ export default function ContactPage() {
 
       <section className={styles.formLayout}>
         <div className={styles.cardGrid}>
-          {copy.cards.map(([label, title, text]) => <article className={styles.panel} key={title}><span className={styles.panelLabel}>{label}</span><h2>{title}</h2><p>{text}</p></article>)}
+          {copy.cards.map(([label, title, text], idx) => {
+            const Icon = cardIcons[idx % cardIcons.length];
+            return (
+              <article className={styles.panel} key={title}>
+                <div className="flex items-center justify-between">
+                  <span className={styles.panelLabel}>{label}</span>
+                  <div className="flex h-7 w-7 items-center justify-center rounded-full border border-border bg-[var(--surface-paper)] text-[var(--accent)]">
+                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                  </div>
+                </div>
+                <h2>{title}</h2>
+                <p>{text}</p>
+              </article>
+            );
+          })}
         </div>
 
         <div className={styles.formPanel}>

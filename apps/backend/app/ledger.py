@@ -146,10 +146,10 @@ class EvmLedger:
         signed = account.sign_transaction(transaction)
         tx_hash = web3.eth.send_raw_transaction(signed.raw_transaction)
         receipt = web3.eth.wait_for_transaction_receipt(tx_hash, timeout=180)
-        if receipt.status != 1:
+        if receipt["status"] != 1:
             raise RuntimeError("Ledger anchor transaction reverted")
         if self.confirmations > 1:
-            target = receipt.blockNumber + self.confirmations - 1
+            target = receipt["blockNumber"] + self.confirmations - 1
             deadline = time.monotonic() + 180
             while web3.eth.block_number < target:
                 if time.monotonic() >= deadline:
@@ -160,7 +160,7 @@ class EvmLedger:
             transaction_id=tx_hash.hex(),
             confirmed_at=datetime.now(UTC),
             contract_address=contract_address,
-            block_number=receipt.blockNumber,
+            block_number=receipt["blockNumber"],
         )
 
 

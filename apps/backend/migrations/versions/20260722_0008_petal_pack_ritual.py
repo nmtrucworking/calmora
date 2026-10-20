@@ -34,16 +34,12 @@ def upgrade() -> None:
     if current_product_hash == PREVIOUS_PRODUCT_HASH:
         bind.execute(
             sa.text(
-                "UPDATE products SET data=CAST(:data AS jsonb),seed_hash=:hash,updated_at=now() "
-                "WHERE id='petal-pack'"
+                "UPDATE products SET data=CAST(:data AS jsonb),seed_hash=:hash,updated_at=now() WHERE id='petal-pack'"
             ),
             {"data": json.dumps(product, ensure_ascii=False), "hash": product_hash},
         )
 
-    content = next(
-        item for item in build_cutover_contents(SEED_DIR)
-        if item["productSlug"] == "petal-pack"
-    )
+    content = next(item for item in build_cutover_contents(SEED_DIR) if item["productSlug"] == "petal-pack")
     content_hash = canonical_hash(content)
     current_content_hash = bind.execute(
         sa.text(
@@ -65,12 +61,9 @@ def upgrade() -> None:
             },
         )
 
-    legacy_contents = json.loads(
-        (SEED_DIR / "qr_experience_content.json").read_text(encoding="utf-8")
-    )
+    legacy_contents = json.loads((SEED_DIR / "qr_experience_content.json").read_text(encoding="utf-8"))
     legacy_content = next(
-        item for item in legacy_contents
-        if item["productSlug"] == "petal-pack" and item["version"] == "v1"
+        item for item in legacy_contents if item["productSlug"] == "petal-pack" and item["version"] == "v1"
     )
     legacy_hash = canonical_hash(legacy_content)
     current_legacy_hash = bind.execute(

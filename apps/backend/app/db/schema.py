@@ -351,6 +351,84 @@ submissions = Table(
 )
 Index("idx_submissions_kind_created_at", submissions.c.kind, submissions.c.created_at.desc())
 
+commerce_quotes = Table(
+    "commerce_quotes",
+    metadata,
+    Column("submission_id", Text, ForeignKey("submissions.id"), primary_key=True),
+    Column("status", String(20), nullable=False),
+    Column("version", Integer, nullable=False),
+    Column("items", JSONB, nullable=False),
+    Column("subtotal_amount", BigInteger, nullable=False),
+    Column("shipping_amount", BigInteger, nullable=False),
+    Column("total_amount", BigInteger, nullable=False),
+    Column("currency", String(3), nullable=False),
+    Column("stock_confirmed", Boolean, nullable=False),
+    Column("note", Text),
+    Column("expires_at", TIMESTAMP(timezone=True), nullable=False),
+    Column("created_by", String(36), ForeignKey("admin_users.id", use_alter=True), nullable=False),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False),
+    Column("updated_at", TIMESTAMP(timezone=True), nullable=False),
+    CheckConstraint("status IN ('sent','accepted','cancelled')", name="commerce_quotes_status_check"),
+    CheckConstraint("total_amount = subtotal_amount + shipping_amount", name="commerce_quotes_total_check"),
+)
+
+orders = Table(
+    "orders",
+    metadata,
+    Column("id", String(48), primary_key=True),
+    Column("submission_id", Text, ForeignKey("submissions.id"), nullable=False, unique=True),
+    Column("quote_version", Integer, nullable=False),
+    Column("status", String(24), nullable=False),
+    Column("payment_method", String(24), nullable=False),
+    Column("payment_status", String(16), nullable=False),
+    Column("total_amount", BigInteger, nullable=False),
+    Column("currency", String(3), nullable=False),
+    Column("snapshot", JSONB, nullable=False),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False),
+    Column("updated_at", TIMESTAMP(timezone=True), nullable=False),
+    CheckConstraint(
+        "status IN ('pending_confirmation','confirmed','preparing','shipped','delivered','cancelled')",
+        name="orders_status_check",
+    ),
+    CheckConstraint("payment_method IN ('COD','BANK_TRANSFER')", name="orders_payment_method_check"),
+    CheckConstraint("payment_status IN ('unpaid','paid','refunded')", name="orders_payment_status_check"),
+)
+Index("idx_orders_status_updated", orders.c.status, orders.c.updated_at.desc())
+
+order_events = Table(
+    "order_events",
+    metadata,
+    Column("id", String(36), primary_key=True),
+    Column("order_id", String(48), ForeignKey("orders.id"), nullable=False),
+    Column("actor_id", String(36), ForeignKey("admin_users.id", use_alter=True)),
+    Column("from_status", String(24)),
+    Column("to_status", String(24), nullable=False),
+    Column("note", Text),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False),
+)
+Index("idx_order_events_order_time", order_events.c.order_id, order_events.c.created_at)
+
+notification_outbox = Table(
+    "notification_outbox",
+    metadata,
+    Column("id", String(36), primary_key=True),
+    Column("dedupe_key", String(200), nullable=False, unique=True),
+    Column("event_type", String(40), nullable=False),
+    Column("channel", String(12), nullable=False),
+    Column("recipient", String(254), nullable=False),
+    Column("payload", JSONB, nullable=False),
+    Column("status", String(16), nullable=False),
+    Column("attempts", Integer, nullable=False, default=0),
+    Column("available_at", TIMESTAMP(timezone=True), nullable=False),
+    Column("locked_at", TIMESTAMP(timezone=True)),
+    Column("last_error", Text),
+    Column("created_at", TIMESTAMP(timezone=True), nullable=False),
+    Column("updated_at", TIMESTAMP(timezone=True), nullable=False),
+    CheckConstraint("channel IN ('email','zalo')", name="notification_channel_check"),
+    CheckConstraint("status IN ('pending','sending','sent','failed')", name="notification_status_check"),
+)
+Index("idx_notification_outbox_due", notification_outbox.c.status, notification_outbox.c.available_at)
+
 analytics_events = Table(
     "analytics_events",
     metadata,

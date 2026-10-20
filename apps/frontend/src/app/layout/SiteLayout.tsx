@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, Globe2, Mail, MapPin, Menu, X } from "lucide-react";
+import { ArrowRight, Globe2, Mail, MapPin, Menu, Phone, ShoppingBag, X } from "lucide-react";
 import { BrandLockup } from "@shared/components/branding/BrandLockup";
 import type { BrandFooterGroup, BrandNavItem } from "@features/content/brand";
 import { luxuryLayoutCopy } from "@features/content/luxuryCopy";
@@ -8,6 +8,8 @@ import { Link } from "@app/router/RouterContext";
 import { useRouter } from "@app/router/RouterState";
 import { cx } from "@shared/utils/classNames";
 import styles from "./SiteLayout.module.css";
+import { useInquiryBag } from "@app/providers/InquiryBagContext";
+import { CartPopover } from "@features/commerce/components/CartPopover";
 
 type SiteLayoutProps = {
   children: ReactNode;
@@ -35,13 +37,24 @@ export function SiteLayout({
 }: SiteLayoutProps) {
   const { pathname } = useRouter();
   const { language, toggleLanguage } = useLanguage();
+  const { itemCount, openCart, toggleCart } = useInquiryBag();
   const copy = luxuryLayoutCopy[language];
   const activeNavItems = navItems ?? copy.navigation;
   const activeFooterGroups = footerGroups ?? copy.footerGroups;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileNavigationRef = useRef<HTMLDivElement>(null);
+
+  const handleNewsletterSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newsletterEmail.trim()) {
+      setNewsletterSubscribed(true);
+      setNewsletterEmail("");
+    }
+  };
 
   useLayoutEffect(() => {
     if (isLanding && (!window.location.hash || window.location.hash === "#top")) {
@@ -169,22 +182,60 @@ export function SiteLayout({
           </nav> : null}
 
           <div className="flex items-center justify-end gap-2 max-[520px]:gap-2">
-            {!isImmersive ? <Link
-              href="/order-request"
-              className={cx(
-                "inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap border px-3 text-[0.72rem] font-[650] uppercase tracking-[0.12em] no-underline transition-colors duration-200 max-[1120px]:hidden",
-                isTransparentHeader
-                  ? "border-accent-gold bg-accent-gold text-[var(--senova-forest-black)] shadow-brand-sm hover:border-[var(--senova-gold-400)] hover:bg-[var(--senova-gold-400)]"
-                  : "border-primary bg-primary text-on-primary hover:bg-primary-strong",
-              )}
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {copy.preorder}
-              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-            </Link> : null}
+            {!isImmersive ? (
+              <button
+                type="button"
+                onClick={toggleCart}
+                className={cx(
+                  "relative inline-flex h-8 min-w-8 items-center justify-center gap-1.5 border px-2 text-[0.72rem] font-[600] transition-colors cursor-pointer",
+                  isTransparentHeader
+                    ? "border-[rgba(243,239,229,0.3)] text-text-inverse hover:border-accent-gold hover:text-accent-gold"
+                    : "border-border text-primary-strong hover:border-border-strong",
+                )}
+                aria-label={language === "vi" ? `Danh sách chọn: ${itemCount} sản phẩm` : `Selection: ${itemCount} items`}
+              >
+                <ShoppingBag size={15} />
+                {itemCount > 0 ? (
+                  <span className="min-w-4 text-center text-[0.68rem] font-[700] tabular-nums text-accent-strong">
+                    {itemCount}
+                  </span>
+                ) : null}
+              </button>
+            ) : null}
+            {!isImmersive ? (
+              itemCount > 0 ? (
+                <Link
+                  href="/order-request"
+                  className={cx(
+                    "inline-flex h-8 items-center justify-center gap-2 whitespace-nowrap border px-3 text-[0.7rem] font-[650] uppercase tracking-[0.14em] no-underline transition-colors duration-200 max-[1120px]:hidden",
+                    isTransparentHeader
+                      ? "border-accent-gold bg-accent-gold text-[var(--senova-forest-black)] shadow-brand-sm hover:border-[var(--senova-gold-400)] hover:bg-[var(--senova-gold-400)]"
+                      : "border-primary bg-primary text-on-primary hover:bg-primary-strong",
+                  )}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {copy.preorder}
+                  <ArrowRight aria-hidden="true" className="h-3 w-3" />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={openCart}
+                  className={cx(
+                    "inline-flex h-8 items-center justify-center gap-2 whitespace-nowrap border px-3 text-[0.7rem] font-[650] uppercase tracking-[0.14em] transition-colors duration-200 max-[1120px]:hidden cursor-pointer",
+                    isTransparentHeader
+                      ? "border-[rgba(243,239,229,0.3)] bg-transparent text-text-inverse hover:border-accent-gold hover:text-accent-gold"
+                      : "border-border bg-transparent text-primary-strong hover:border-border-strong",
+                  )}
+                >
+                  {copy.preorder}
+                  <ArrowRight aria-hidden="true" className="h-3 w-3" />
+                </button>
+              )
+            ) : null}
             <button
               className={cx(
-                "inline-flex h-9 items-center justify-center gap-1.5 border px-2.5 text-[0.7rem] font-[700] uppercase tracking-[0.1em]",
+                "inline-flex h-8 items-center justify-center gap-1.5 border px-2.5 text-[0.68rem] font-[700] uppercase tracking-[0.12em]",
                 isTransparentHeader
                   ? "border-[rgba(243,239,229,0.3)] bg-[rgba(255,250,240,0.04)] text-text-inverse hover:border-accent-gold hover:text-accent-gold"
                   : "border-border bg-transparent text-primary-strong hover:border-border-strong",
@@ -193,13 +244,13 @@ export function SiteLayout({
               aria-label={copy.languageToggle}
               onClick={toggleLanguage}
             >
-              <Globe2 aria-hidden="true" className="h-3.5 w-3.5" />
+              <Globe2 aria-hidden="true" className="h-3 w-3" />
               {language === "vi" ? "VI" : "EN"}
             </button>
             <button
               ref={menuButtonRef}
               className={cx(
-                "hidden h-9 w-9 items-center justify-center border max-[900px]:inline-flex [&_svg]:h-[1.1rem] [&_svg]:w-[1.1rem]",
+                "hidden h-8 w-8 items-center justify-center border max-[900px]:inline-flex [&_svg]:h-[1rem] [&_svg]:w-[1rem]",
                 isTransparentHeader
                   ? "border-[rgba(243,239,229,0.34)] text-text-inverse"
                   : "border-border-strong text-primary-strong",
@@ -218,7 +269,7 @@ export function SiteLayout({
         <div
           ref={mobileNavigationRef}
           className={cx(
-            "fixed inset-x-0 top-[4rem] hidden max-h-[calc(100svh-4rem)] -translate-y-[0.6rem] overflow-y-auto border-t border-border bg-page-bg p-4 opacity-0 shadow-brand-md transition duration-200 max-[900px]:block",
+            "fixed inset-x-0 top-[3.75rem] hidden max-h-[calc(100svh-3.75rem)] -translate-y-[0.6rem] overflow-y-auto border-t border-border bg-page-bg p-4 opacity-0 shadow-brand-md transition duration-200 max-[900px]:block",
             isMenuOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none",
           )}
           aria-hidden={!isMenuOpen}
@@ -226,17 +277,22 @@ export function SiteLayout({
         >
           <nav className="grid gap-3" aria-label={copy.mobileNavAria}>
             {renderNavLinks("mobile")}
-            <Link
-              href="/order-request"
-              className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] border border-primary bg-primary font-[650] !text-on-primary no-underline"
-              onClick={() => setIsMenuOpen(false)}
+            <button
+              type="button"
+              className="inline-flex min-h-10 items-center justify-center rounded-[var(--radius-sm)] border border-primary bg-primary font-[650] text-[0.8rem] !text-on-primary uppercase tracking-[0.14em]"
+              onClick={() => {
+                setIsMenuOpen(false);
+                openCart();
+              }}
               tabIndex={isMenuOpen ? undefined : -1}
             >
-              {copy.preorder}
-            </Link>
+              {copy.preorder} ({itemCount})
+            </button>
           </nav>
         </div>
       </header>
+
+      <CartPopover />
 
       <main
         id="main-content"
@@ -255,57 +311,132 @@ export function SiteLayout({
         {children}
       </main>
 
-      {!isImmersive ? <footer className="relative z-10 overflow-hidden bg-[var(--footer-bg)] text-text-inverse">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(248,223,147,0.7),transparent)]" />
-        <div className="mx-auto grid max-w-[var(--page-max)] grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-x-12 gap-y-10 px-6 pt-14 pb-10 max-[900px]:grid-cols-1 max-[900px]:px-4">
-          <div className="grid gap-8">
-            <div>
-              <BrandLockup size="md" inverse />
-              <p className="mt-5 mb-0 max-w-[34rem] leading-[1.78] text-text-inverse-muted">
-                {copy.summary}
-              </p>
-              <p className="mt-3 mb-0 max-w-[34rem] text-[0.9rem] leading-[1.7] text-text-inverse-soft">
-                {language === "vi"
-                  ? "Senova là dự án trà văn hóa do Calmora phát triển."
-                  : "Senova is a cultural tea project developed by Calmora."}
-              </p>
-            </div>
-          </div>
+      {!isImmersive ? (
+        <footer className="relative z-10 overflow-hidden bg-[var(--footer-bg)] text-text-inverse">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(248,223,147,0.7),transparent)]" />
+          
+          <div className="mx-auto max-w-[1160px] px-6 pt-12 pb-8 max-[900px]:px-4 max-[900px]:pt-9">
+            {/* Newsletter / Missives Section */}
+            <div className="mb-10 border-b border-[rgba(243,239,229,0.12)] pb-8">
+              <div className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-center gap-8 max-[820px]:grid-cols-1">
+                <div>
+                  <span className="text-[0.62rem] font-[700] uppercase tracking-[0.24em] text-accent-gold">
+                    {language === "vi" ? "Thư nhã nhạc Senova" : "The Senova Missives"}
+                  </span>
+                  <h3 className="m-0 mt-1 font-display text-[1.25rem] font-[400] text-text-inverse">
+                    {language === "vi"
+                      ? "Đón nhận thông điệp tinh tuyển về mùa trà sen Tây Hồ."
+                      : "Receive curated notes on seasonal West Lake lotus tea."}
+                  </h3>
+                  <p className="mt-1.5 mb-0 text-[0.76rem] leading-relaxed text-text-inverse-muted">
+                    {language === "vi"
+                      ? "Cập nhật các đợt ướp trà giới hạn, câu chuyện nghệ nhân và đặc quyền dành cho khách hàng thân thiết."
+                      : "Updates on limited scented harvests, artisan stories, and private concierge privileges."}
+                  </p>
+                </div>
 
-          <nav className="grid grid-cols-3 gap-8 max-[760px]:grid-cols-2 max-[560px]:grid-cols-1" aria-label="Footer">
-            {activeFooterGroups.map((group) => (
-              <div key={group.title} className="grid content-start gap-[0.55rem]">
-                <h2 className="m-0 text-[0.74rem] font-[650] uppercase tracking-[0.22em] text-accent-gold">
-                  {group.title}
-                </h2>
-                {group.links.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="inline-flex min-h-11 items-center text-text-inverse-muted no-underline hover:text-text-inverse"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+                <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-2">
+                  {newsletterSubscribed ? (
+                    <div className="border border-accent-gold/40 bg-accent-gold/10 px-4 py-2.5 text-[0.76rem] text-accent-gold">
+                      {language === "vi"
+                        ? "Trân trọng cảm ơn Quý khách đã đăng ký nhận thông điệp từ Senova."
+                        : "Thank you for subscribing to Senova missives."}
+                    </div>
+                  ) : (
+                    <div className="flex gap-2 max-[500px]:flex-col">
+                      <input
+                        type="email"
+                        required
+                        value={newsletterEmail}
+                        onChange={(e) => setNewsletterEmail(e.target.value)}
+                        placeholder={language === "vi" ? "Nhập địa chỉ email của Quý khách…" : "Enter your email address…"}
+                        className="h-9 min-w-0 flex-1 border border-[rgba(243,239,229,0.2)] bg-[rgba(255,255,255,0.04)] px-3 text-[0.78rem] text-text-inverse placeholder:text-text-inverse-soft outline-none focus:border-accent-gold"
+                      />
+                      <button
+                        type="submit"
+                        className="inline-flex h-9 items-center justify-center border border-accent-gold bg-accent-gold px-4 text-[0.68rem] font-[700] uppercase tracking-[0.14em] text-[var(--senova-forest-black)] hover:bg-[var(--senova-gold-400)] transition-colors"
+                      >
+                        {language === "vi" ? "Đăng ký" : "Subscribe"}
+                      </button>
+                    </div>
+                  )}
+                  <span className="text-[0.66rem] text-text-inverse-soft">
+                    {language === "vi"
+                      ? "Senova tôn trọng sự riêng tư và cam kết không gửi thư rác."
+                      : "Senova respects your discretion. Unsubscribe anytime."}
+                  </span>
+                </form>
               </div>
-            ))}
-          </nav>
-
-          <div className="col-span-full grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-3 border-t border-[rgba(243,239,229,0.14)] pt-6 text-[0.82rem] text-text-inverse-soft max-[760px]:grid-cols-1">
-            <div className="flex flex-wrap gap-x-5 gap-y-2">
-              <span className="inline-flex items-center gap-2">
-                <Mail aria-hidden="true" className="h-3.5 w-3.5" />
-                senova.calmora@gmail.com
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <MapPin aria-hidden="true" className="h-3.5 w-3.5" />
-                Ho Chi Minh, Vietnam
-              </span>
             </div>
-            <span>© {new Date().getFullYear()} Senova by Calmora</span>
+
+            {/* Main Brand & Navigation Grid */}
+            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-x-12 gap-y-8 max-[900px]:grid-cols-1">
+              <div className="grid gap-4">
+                <div>
+                  <BrandLockup size="sm" inverse />
+                  <p className="mt-3 mb-0 max-w-[24rem] text-[0.76rem] leading-[1.7] text-text-inverse-muted">
+                    {copy.summary}
+                  </p>
+                  <p className="mt-2 mb-0 max-w-[24rem] text-[0.7rem] leading-[1.6] text-text-inverse-soft">
+                    {language === "vi"
+                      ? "Senova là dự án trà văn hóa do Calmora phát triển, tôn vinh nghệ thuật ướp sen cổ truyền."
+                      : "Senova is a cultural tea project by Calmora, dedicated to heritage lotus scenting."}
+                  </p>
+                </div>
+
+                <div className="border-t border-[rgba(243,239,229,0.12)] pt-3 text-[0.72rem] text-text-inverse-soft">
+                  <p className="m-0 font-[650] uppercase tracking-[0.16em] text-accent-gold mb-1.5 text-[0.64rem]">
+                    {language === "vi" ? "Dịch vụ Concierge riêng biệt" : "Private Concierge Care"}
+                  </p>
+                  <p className="m-0 leading-relaxed">
+                    {language === "vi"
+                      ? "Tư vấn cấu hình quà tặng doanh nghiệp & cá nhân: 09:00 – 18:00 (Thứ 2 – Thứ 7)"
+                      : "Bespoke corporate & personal gifting consultation: 09:00 – 18:00 (Mon – Sat)"}
+                  </p>
+                </div>
+              </div>
+
+              <nav className="grid grid-cols-3 gap-6 max-[560px]:grid-cols-2" aria-label="Footer">
+                {activeFooterGroups.map((group) => (
+                  <div key={group.title} className="grid content-start gap-1">
+                    <h2 className="m-0 mb-2.5 text-[0.64rem] font-[700] uppercase tracking-[0.22em] text-accent-gold">
+                      {group.title}
+                    </h2>
+                    {group.links.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="inline-flex min-h-6 items-center text-[0.75rem] text-text-inverse-muted no-underline transition-colors hover:text-accent-gold"
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                ))}
+              </nav>
+
+              {/* Bottom Copyright & Origin bar */}
+              <div className="col-span-full grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-3 border-t border-[rgba(243,239,229,0.12)] pt-5 text-[0.68rem] text-text-inverse-soft max-[760px]:grid-cols-1">
+                <div className="flex flex-wrap gap-x-6 gap-y-2">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Mail aria-hidden="true" className="h-3 w-3 text-accent-gold" />
+                    senova.calmora@gmail.com
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Phone aria-hidden="true" className="h-3 w-3 text-accent-gold" />
+                    +84 (0) 90 123 4567
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin aria-hidden="true" className="h-3 w-3 text-accent-gold" />
+                    Ho Chi Minh & Hanoi, Vietnam
+                  </span>
+                </div>
+                <span>© {new Date().getFullYear()} Senova by Calmora · Tất cả quyền được bảo lưu</span>
+              </div>
+            </div>
           </div>
-        </div>
-      </footer> : null}
+        </footer>
+      ) : null}
     </div>
   );
 }

@@ -12,7 +12,7 @@ export function ProjectStatus({ language }: { language: Language }) {
     <EditorialSection className="bg-[var(--surface)]">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-8 border-l-2 border-accent px-6 max-[720px]:grid-cols-1 max-[720px]:px-5">
         <ProductStatement {...content} />
-        <LuxuryButton href="/order-request">{content.action}</LuxuryButton>
+        <LuxuryButton href="/products/petal-pack">{content.action}</LuxuryButton>
       </div>
     </EditorialSection>
   );

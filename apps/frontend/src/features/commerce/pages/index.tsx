@@ -1,9 +1,9 @@
+import { publicImageUrl } from "@shared/utils/publicImageUrl";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   ArrowRight,
   CalendarDays,
   CheckCircle2,
-  Gift,
   Heart,
   Minus,
   PackageCheck,
@@ -36,6 +36,7 @@ import { hasApiBaseUrl } from "@shared/api/config";
 import { luxuryMotion } from "@shared/styles/luxuryEffects";
 import { cx } from "@shared/utils/classNames";
 import { LuxuryEditorialPage } from "@shared/components/editorial/LuxuryEditorialPage";
+import { PublicEditorialPage } from "@shared/components/editorial/PublicEditorialPage";
 
 const pageClass = "grid gap-[clamp(2rem,5vw,4.5rem)]";
 const eyebrowClass = "m-0 text-[0.78rem] font-extrabold uppercase tracking-[0.16em] text-accent-strong";
@@ -68,7 +69,7 @@ function getCheckoutUi(language: "vi" | "en") {
 }
 
 function ProductCard({ product, compact = false }: { product: LocalizedProduct; compact?: boolean }) {
-  const { addItem } = useInquiryBag();
+  const { addItemValidated } = useInquiryBag();
   const { text } = useCommerceCopy();
   const [saved, setSaved] = useState(false);
 
@@ -84,7 +85,7 @@ function ProductCard({ product, compact = false }: { product: LocalizedProduct; 
           <Heart className={cx("h-4 w-4", saved && "fill-current")} />
         </button>
         <img
-          src={product.image}
+          src={publicImageUrl(product.image)}
           alt={product.heroAlt}
           className="h-auto w-[min(72%,17rem)] object-contain drop-shadow-[0_22px_30px_rgba(37,31,21,0.14)]"
           loading="lazy"
@@ -116,8 +117,8 @@ function ProductCard({ product, compact = false }: { product: LocalizedProduct; 
           <div className="flex gap-2">
             <button
               type="button"
-              className={cx("inline-flex h-10 items-center rounded-full border border-primary bg-primary px-4 text-[0.78rem] font-extrabold text-on-primary", luxuryMotion.button)}
-              onClick={() => addItem({ productId: product.slug, variantId: product.variants[0]?.id })}
+              className={cx("inline-flex h-9 items-center rounded-full border border-primary bg-primary px-4 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-on-primary", luxuryMotion.button)}
+              onClick={() => void addItemValidated({ productId: product.slug, variantId: product.variants[0]?.id })}
             >
               {text.ui.addToBag}
             </button>
@@ -288,7 +289,7 @@ function BagLine({ productId, quantity }: { productId: ProductId; quantity: numb
 
   return (
     <article className="grid grid-cols-[8rem_minmax(0,1fr)_auto] gap-4 rounded-lg border border-border bg-surface-strong p-4 max-[680px]:grid-cols-1">
-      <img src={product.image} alt={product.heroAlt} className="h-28 w-28 object-contain" />
+      <img src={publicImageUrl(product.image)} alt={product.heroAlt} className="h-28 w-28 object-contain" />
       <div>
         <p className={eyebrowClass}>{product.role}</p>
         <h3 className="mt-1 mb-0 font-display text-[1.45rem] text-primary-strong">{product.name}</h3>
@@ -630,8 +631,6 @@ export function CheckoutThankYouPage() {
 }
 
 export function ServicePage({ content }: { content: LocalizedService }) {
-  const { text } = useCommerceCopy();
-
   if (content.path === "/gifting") {
     return (
       <LuxuryEditorialPage
@@ -645,52 +644,11 @@ export function ServicePage({ content }: { content: LocalizedService }) {
     );
   }
 
-  return (
-    <article className={pageClass}>
-      <section className={heroClass}>
-        <div>
-          <p className={eyebrowClass}>{content.eyebrow}</p>
-          <h1 className={titleClass}>{content.title}</h1>
-          <p className={bodyClass}>{content.description}</p>
-          <div className="mt-7">
-            <Link href={content.ctaHref} className={primaryButtonClass}>{content.ctaLabel}</Link>
-          </div>
-        </div>
-        <aside className={panelClass}>
-          <Gift className="h-8 w-8 text-accent-strong" />
-          <p className={bodyClass}>{text.ui.serviceAside}</p>
-        </aside>
-      </section>
-      <section className="grid grid-cols-3 gap-4 max-[900px]:grid-cols-1">
-        {content.blocks.map((block) => (
-          <article key={block.title} className={panelClass}>
-            <h2 className="mt-0 font-display text-[1.7rem] text-primary-strong">{block.title}</h2>
-            <p className={bodyClass}>{block.text}</p>
-          </article>
-        ))}
-      </section>
-    </article>
-  );
+  return <PublicEditorialPage path={content.path} eyebrow={content.eyebrow} title={content.title} description={content.description} blocks={content.blocks} action={{ label: content.ctaLabel, href: content.ctaHref }} />;
 }
 
 export function PolicyPage({ content }: { content: LocalizedPolicy }) {
-  return (
-    <article className={pageClass}>
-      <section className="max-w-[48rem] pt-16">
-        <p className={eyebrowClass}>{content.eyebrow}</p>
-        <h1 className={titleClass}>{content.title}</h1>
-        <p className={bodyClass}>{content.description}</p>
-      </section>
-      <section className="grid gap-3">
-        {content.blocks.map((block) => (
-          <article key={block.title} className={panelClass}>
-            <h2 className="m-0 text-[1.25rem] text-primary-strong">{block.title}</h2>
-            <p className={bodyClass}>{block.text}</p>
-          </article>
-        ))}
-      </section>
-    </article>
-  );
+  return <PublicEditorialPage path={content.path} eyebrow={content.eyebrow} title={content.title} description={content.description} blocks={content.blocks} />;
 }
 
 export function AccountPage({ view = "overview" }: { view?: "overview" | "orders" | "wishlist" }) {

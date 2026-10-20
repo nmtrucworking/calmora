@@ -4,12 +4,13 @@ import { LanguageProvider } from "@app/providers/LanguageContext";
 import { RouterContext } from "@app/router/RouterState";
 import { products, type SenovaProduct } from "@features/products/data/products";
 import ProductDetailPage from ".";
+import { InquiryBagProvider } from "@app/providers/InquiryBagContext";
 
 function renderProduct(product: SenovaProduct) {
   return renderToStaticMarkup(
     <LanguageProvider>
       <RouterContext.Provider value={{ pathname: `/products/${product.slug}`, search: "", navigate: () => undefined }}>
-        <ProductDetailPage product={product} />
+        <InquiryBagProvider><ProductDetailPage product={product} /></InquiryBagProvider>
       </RouterContext.Provider>
     </LanguageProvider>,
   );
@@ -21,7 +22,7 @@ describe("ProductDetailPage", () => {
     const markup = renderProduct(apiProduct);
 
     expect(markup).toContain(product.name);
-    expect(markup).toContain(`/order-request?product=${product.slug}`);
+    expect(markup).toContain("Thêm vào danh sách chọn");
     expect(markup).toContain(`/experience/${product.slug}`);
     expect(markup).not.toContain("This product page is being prepared.");
   });

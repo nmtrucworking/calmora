@@ -1,5 +1,6 @@
 import { Link } from "@app/router/RouterContext";
 import { useRouter } from "@app/router/RouterState";
+import { CheckCircle2 } from "lucide-react";
 import { localizedThankYouMessages } from "@features/content/publicI18n";
 import { systemStyles as styles } from "@shared/styles/systemPageClasses";
 import { useLanguage } from "@app/providers/LanguageContext";
@@ -13,6 +14,9 @@ export default function ThankYouPage() {
 
   return (
     <section className={styles.thankYouPanel}>
+      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-border bg-[var(--surface-paper)] text-[var(--accent)] shadow-sm">
+        <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+      </div>
       <p className={styles.eyebrow}>{language === "vi" ? "Senova đã ghi nhận" : "Received by Senova"}</p>
       <h1>{message.title}</h1>
       <p className={styles.bodyText}>{message.text}</p>

@@ -1,6 +1,6 @@
 # Senova Backend Documentation
 
-> Bộ tài liệu đặc tả backend đầy đủ cho repository `senova` (service vẫn dùng tên Calmora/Senova ở một số metadata tương thích).
+> Bộ tài liệu đặc tả backend cho repository `calmora` và sản phẩm Senova.
 >
 > Phạm vi tài liệu bao phủ cả trạng thái hiện tại, kiến trúc mục tiêu và các trường hợp mở rộng khi Senova chuyển từ website giới thiệu/thu thập quan tâm sang nền tảng nội dung, QR trải nghiệm, thương mại và quản trị vận hành.
 
@@ -65,6 +65,7 @@ Vì vậy, backend mục tiêu được thiết kế theo hướng **modular mon
 | [`11-use-cases-and-workflows.md`](./11-use-cases-and-workflows.md) | Danh mục use case đầy đủ, actor, luồng chính, luồng lỗi/biên, permission, audit, analytics và traceability. |
 | [`12-frontend-backend-contract.md`](./12-frontend-backend-contract.md) | Bản đồ trực tiếp từ source FE sang model/API/validation/workflow BE, các quyết định tương thích và khoảng trống cần đóng trước go-live. |
 | [`features/qr-product-cultural-story.md`](./features/qr-product-cultural-story.md) | Đặc tả chuyên sâu QR và câu chuyện văn hóa sản phẩm hiện có. |
+| [`public-images-r2.md`](./public-images-r2.md) | Cấu hình Cloudflare R2, upload/browse ảnh public, đồng bộ asset và kiểm tra vận hành. |
 
 ## 4. Thứ tự đọc đề xuất
 

@@ -1,6 +1,7 @@
 import type { ImgHTMLAttributes } from "react";
 import type { ImageAsset } from "@features/content/imageManifest";
 import { cx } from "@shared/utils/classNames";
+import { publicImageSrcSet, publicImageUrl } from "@shared/utils/publicImageUrl";
 
 type ResponsiveImageProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height"> & {
   asset: ImageAsset;
@@ -11,11 +12,11 @@ export function ResponsiveImage({ asset, alt, className, loading = "lazy", sizes
   return (
     <picture className="contents">
       {asset.sources.map((source) => (
-        <source key={source.type} type={source.type} srcSet={source.srcSet} sizes={sizes} />
+        <source key={source.type} type={source.type} srcSet={publicImageSrcSet(source.srcSet)} sizes={sizes} />
       ))}
       <img
         {...props}
-        src={asset.fallback}
+        src={publicImageUrl(asset.fallback)}
         alt={alt}
         width={asset.width}
         height={asset.height}

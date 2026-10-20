@@ -8,6 +8,7 @@ import { TraceabilitySheet } from "./TraceabilitySheet";
 import styles from "./PetalPackExperience.module.css";
 import { useLanguage } from "@app/providers/LanguageContext";
 import { getLocalizedProduct } from "@features/content/i18n";
+import { publicImageUrl } from "@shared/utils/publicImageUrl";
 
 const ASSET_ROOT = "/assets/UX/petal-pack";
 const SCENE_IMAGES = ["FM.png", "touch.png", "open.png", "sense.png", "brew.png", "wait.png", "enjoy.png"];
@@ -49,14 +50,14 @@ function RitualScene({
       <div className={styles.media} role="img" aria-label={imageAlt}>
         {compareImage ? (
           <>
-            <img className={styles.compareBefore} src={compareImage} alt="" />
-            <img className={styles.compareAfter} src={image} alt="" />
+            <img className={styles.compareBefore} src={publicImageUrl(compareImage)} alt="" />
+            <img className={styles.compareAfter} src={publicImageUrl(image)} alt="" />
             <div className={styles.compareLabel} aria-hidden="true">
               <span>{language === "vi" ? "Trước" : "Before"}</span><span>{language === "vi" ? "Sau khi tách nhẹ" : "After gently opening"}</span>
             </div>
           </>
         ) : (
-          <img src={image} alt="" fetchPriority={index === 0 ? "high" : "auto"} />
+          <img src={publicImageUrl(image)} alt="" fetchPriority={index === 0 ? "high" : "auto"} />
         )}
       </div>
       <div className={styles.sceneVeil} aria-hidden="true" />
@@ -416,7 +417,7 @@ export function PetalPackExperience({
           <div className={styles.completionActions}>
             <Link
               className={styles.primaryLink}
-              href={`/order-request?product=${product.slug}&quantity=1&intent=personal&source=qr`}
+              href={`/products/${product.slug}`}
               onClick={() => trackEvent({ eventName: "order_request_click", productSlug: product.slug, batchCode: displayBatch, contentVersion, contentViewed, source: "qr" })}
             >
               {copy.preorder} <ArrowRight aria-hidden="true" />

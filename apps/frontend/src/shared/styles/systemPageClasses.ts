@@ -1,43 +1,43 @@
 import { luxuryMotion } from "./luxuryEffects";
 
 export const systemStyles = {
-  page: "grid gap-[clamp(2rem,5vw,4.5rem)]",
+  page: "senova-form-page grid gap-[clamp(2rem,4vw,3.5rem)]",
   hero:
-    "grid min-h-[min(34rem,calc(100svh-8rem))] grid-cols-[minmax(0,1fr)_minmax(16rem,0.55fr)] items-end gap-[clamp(1.5rem,5vw,4rem)] pt-16 max-[900px]:min-h-0 max-[900px]:grid-cols-1 max-[900px]:pt-8 [&_h1]:mt-[0.9rem] [&_h1]:mb-0 [&_h1]:max-w-[15ch] [&_h1]:font-display [&_h1]:text-[clamp(2.7rem,7vw,5.4rem)] [&_h1]:font-[420] [&_h1]:leading-none [&_h1]:tracking-normal [&_h1]:text-text",
-  heroCompact: "min-h-80 items-center",
-  eyebrow: "m-0 text-[0.78rem] font-extrabold uppercase tracking-[0.16em] text-accent-strong",
+    "senova-form-hero grid min-h-[min(26rem,calc(100svh-10rem))] grid-cols-[minmax(0,1fr)_minmax(16rem,0.55fr)] items-end gap-[clamp(1.5rem,4vw,3rem)] pt-12 max-[900px]:min-h-0 max-[900px]:grid-cols-1 max-[900px]:pt-6 [&_h1]:mt-3 [&_h1]:mb-0 [&_h1]:max-w-[16ch] [&_h1]:font-display [&_h1]:text-[clamp(1.75rem,3.2vw,2.5rem)] [&_h1]:font-[450] [&_h1]:leading-[1.12] [&_h1]:tracking-tight [&_h1]:text-text",
+  heroCompact: "min-h-64 items-center",
+  eyebrow: "m-0 text-[0.72rem] font-[700] uppercase tracking-[0.18em] text-accent-strong",
   title:
-    "mt-[0.9rem] mb-0 max-w-[15ch] font-display text-[clamp(2.7rem,7vw,5.4rem)] font-[420] leading-none tracking-normal text-text",
+    "mt-3 mb-0 max-w-[16ch] font-display text-[clamp(1.75rem,3.2vw,2.5rem)] font-[450] leading-[1.12] tracking-tight text-text",
   heroDescription:
-    "mt-5 mb-0 max-w-[42rem] text-[clamp(1rem,2vw,1.15rem)] leading-[1.75] text-text-muted",
-  lead: "leading-[1.75] text-text-muted",
-  bodyText: "leading-[1.75] text-text-muted",
-  fieldHint: "leading-[1.75] text-text-muted",
-  errorText: "m-0 text-[0.84rem] font-bold leading-[1.75] text-[var(--danger)]",
-  successText: "m-0 text-[0.9rem] font-extrabold leading-[1.75] text-text",
+    "mt-3.5 mb-0 max-w-[38rem] text-[0.92rem] leading-[1.7] text-text-muted",
+  lead: "leading-[1.7] text-text-muted text-[0.92rem]",
+  bodyText: "leading-[1.7] text-text-muted text-[0.88rem]",
+  fieldHint: "leading-[1.6] text-text-muted text-[0.82rem]",
+  errorText: "m-0 text-[0.82rem] font-[600] leading-[1.6] text-[var(--danger)]",
+  successText: "m-0 text-[0.88rem] font-[650] leading-[1.6] text-text",
   heroAside:
-    `grid gap-[0.65rem] rounded-lg p-[clamp(1.25rem,3vw,2rem)] ${luxuryMotion.surface} [&_strong]:font-display [&_strong]:text-[1.6rem] [&_strong]:text-[var(--accent)]`,
+    `senova-form-aside grid gap-2 rounded-lg p-[clamp(1.25rem,2.5vw,1.75rem)] ${luxuryMotion.surface} [&_strong]:font-display [&_strong]:text-[1.35rem] [&_strong]:text-[var(--accent)]`,
   panel:
-    `grid min-h-52 content-start rounded-lg p-[clamp(1.25rem,3vw,2rem)] ${luxuryMotion.surface} ${luxuryMotion.cardHover} [&_h2]:mt-[0.65rem] [&_h2]:mb-0 [&_h2]:font-display [&_h2]:text-[clamp(1.8rem,4vw,3rem)] [&_h2]:leading-[1.08] [&_h2]:text-[var(--accent)] [&_h3]:mt-3 [&_h3]:mb-0 [&_h3]:text-[1.2rem] [&_h3]:text-text [&_p]:mt-3 [&_p]:mb-0 [&_p]:leading-[1.68] [&_p]:text-text-muted`,
+    `senova-form-card grid min-h-44 content-start rounded-lg p-[clamp(1.25rem,2.5vw,1.75rem)] ${luxuryMotion.surface} ${luxuryMotion.cardHover} [&_h2]:mt-2 [&_h2]:mb-0 [&_h2]:font-display [&_h2]:text-[clamp(1.2rem,2vw,1.5rem)] [&_h2]:leading-[1.2] [&_h2]:text-[var(--accent)] [&_h3]:mt-2 [&_h3]:mb-0 [&_h3]:text-[1.05rem] [&_h3]:text-text [&_p]:mt-2 [&_p]:mb-0 [&_p]:leading-[1.65] [&_p]:text-text-muted [&_p]:text-[0.88rem]`,
   formPanel:
-    `rounded-lg p-[clamp(1.25rem,3vw,2rem)] ${luxuryMotion.surface} [&_h2]:mt-[0.65rem] [&_h2]:mb-0 [&_h2]:font-display [&_h2]:text-[clamp(1.8rem,4vw,3rem)] [&_h2]:leading-[1.08] [&_h2]:text-text`,
+    `senova-form-panel rounded-lg p-[clamp(1.25rem,2.5vw,1.75rem)] ${luxuryMotion.surface} [&_h2]:mt-2 [&_h2]:mb-0 [&_h2]:font-display [&_h2]:text-[clamp(1.3rem,2.2vw,1.65rem)] [&_h2]:leading-[1.2] [&_h2]:text-text`,
   thankYouPanel:
-    `mx-auto my-16 max-w-[48rem] rounded-lg p-[clamp(1.25rem,3vw,2rem)] text-center ${luxuryMotion.surface} [&_h1]:mt-[0.65rem] [&_h1]:mb-0 [&_h1]:font-display [&_h1]:text-[clamp(1.8rem,4vw,3rem)] [&_h1]:leading-[1.08] [&_h1]:text-text`,
+    `mx-auto my-12 max-w-[42rem] rounded-lg p-[clamp(1.25rem,2.5vw,2rem)] text-center ${luxuryMotion.surface} [&_h1]:mt-2 [&_h1]:mb-0 [&_h1]:font-display [&_h1]:text-[clamp(1.4rem,2.4vw,1.8rem)] [&_h1]:leading-[1.2] [&_h1]:text-text`,
   qrPanel:
-    `mx-auto my-16 grid max-w-[48rem] justify-items-center gap-4 rounded-lg p-[clamp(1.25rem,3vw,2rem)] text-center ${luxuryMotion.surface} [&_h1]:mt-[0.65rem] [&_h1]:mb-0 [&_h1]:font-display [&_h1]:text-[clamp(1.8rem,4vw,3rem)] [&_h1]:leading-[1.08] [&_h1]:text-text`,
-  actions: "mt-7 flex flex-wrap gap-[0.8rem] max-[560px]:flex-col",
+    `mx-auto my-12 grid max-w-[42rem] justify-items-center gap-3.5 rounded-lg p-[clamp(1.25rem,2.5vw,2rem)] text-center ${luxuryMotion.surface} [&_h1]:mt-2 [&_h1]:mb-0 [&_h1]:font-display [&_h1]:text-[clamp(1.4rem,2.4vw,1.8rem)] [&_h1]:leading-[1.2] [&_h1]:text-text`,
+  actions: "mt-6 flex flex-wrap gap-2.5 max-[560px]:flex-col",
   primaryButton:
-    `inline-flex min-h-[2.85rem] items-center justify-center gap-[0.55rem] rounded-[var(--radius-sm)] border border-accent-gold bg-accent-gold px-[1.15rem] py-3 text-[0.9rem] font-extrabold tracking-normal text-[var(--senova-ink)] no-underline shadow-brand-sm disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 hover:border-[var(--senova-gold-400)] hover:bg-[var(--senova-gold-400)] max-[560px]:w-full ${luxuryMotion.button}`,
+    `inline-flex min-h-[2.5rem] items-center justify-center gap-2 rounded-[var(--radius-sm)] border border-accent-gold bg-accent-gold px-4 py-2 text-[0.78rem] font-[650] uppercase tracking-[0.1em] text-[var(--senova-ink)] no-underline shadow-brand-sm disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 hover:border-[var(--senova-gold-400)] hover:bg-[var(--senova-gold-400)] max-[560px]:w-full ${luxuryMotion.button}`,
   secondaryButton:
-    `inline-flex min-h-[2.85rem] items-center justify-center gap-[0.55rem] rounded-[var(--radius-sm)] border border-[rgba(138,104,37,0.28)] bg-[rgba(255,253,248,0.44)] px-[1.15rem] py-3 text-[0.9rem] font-extrabold tracking-normal text-text no-underline shadow-[0_12px_28px_rgba(37,31,21,0.08)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 hover:border-[rgba(138,104,37,0.46)] hover:bg-[var(--surface-strong)] max-[560px]:w-full ${luxuryMotion.button}`,
+    `inline-flex min-h-[2.5rem] items-center justify-center gap-2 rounded-[var(--radius-sm)] border border-[rgba(138,104,37,0.28)] bg-[rgba(255,253,248,0.44)] px-4 py-2 text-[0.78rem] font-[650] uppercase tracking-[0.1em] text-text no-underline shadow-[0_8px_20px_rgba(37,31,21,0.06)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 hover:border-[rgba(138,104,37,0.46)] hover:bg-[var(--surface-strong)] max-[560px]:w-full ${luxuryMotion.button}`,
   iconButton:
-    `inline-flex min-h-[2.85rem] items-center justify-center gap-[0.55rem] rounded-[var(--radius-sm)] border border-[rgba(138,104,37,0.24)] bg-[rgba(255,253,248,0.38)] px-[1.15rem] py-3 text-[0.9rem] font-extrabold tracking-normal text-text no-underline shadow-[0_10px_24px_rgba(37,31,21,0.07)] hover:border-[rgba(138,104,37,0.42)] hover:bg-[var(--surface-strong)] ${luxuryMotion.button}`,
+    `inline-flex min-h-[2.5rem] items-center justify-center gap-2 rounded-[var(--radius-sm)] border border-[rgba(138,104,37,0.24)] bg-[rgba(255,253,248,0.38)] px-4 py-2 text-[0.78rem] font-[650] uppercase tracking-[0.1em] text-text no-underline shadow-[0_8px_18px_rgba(37,31,21,0.05)] hover:border-[rgba(138,104,37,0.42)] hover:bg-[var(--surface-strong)] ${luxuryMotion.button}`,
   sectionHeader:
-    "max-w-[48rem] [&_h2]:mt-[0.65rem] [&_h2]:mb-0 [&_h2]:font-display [&_h2]:text-[clamp(1.8rem,4vw,3rem)] [&_h2]:leading-[1.08] [&_h2]:text-text",
+    "max-w-[42rem] [&_h2]:mt-2 [&_h2]:mb-0 [&_h2]:font-display [&_h2]:text-[clamp(1.3rem,2.2vw,1.65rem)] [&_h2]:leading-[1.2] [&_h2]:text-text",
   cardGrid: "grid grid-cols-3 gap-4 max-[900px]:grid-cols-1",
   stepGrid: "grid grid-cols-2 gap-4 max-[900px]:grid-cols-1",
   panelLabel:
-    "text-[0.82rem] font-extrabold uppercase tracking-[0.12em] text-accent-strong",
+    "text-[0.72rem] font-[700] uppercase tracking-[0.16em] text-accent-strong",
   productStrip: "grid grid-cols-3 gap-4 max-[900px]:grid-cols-1",
   productCard:
     `overflow-hidden rounded-lg text-inherit no-underline ${luxuryMotion.surface} ${luxuryMotion.cardHover}`,

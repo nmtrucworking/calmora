@@ -30,6 +30,19 @@ class Settings(BaseSettings):
     ledger_signer_key_ref: str = Field(default="", repr=False)
     ledger_confirmations: int = Field(default=1, ge=1, le=100)
     ledger_outbox_batch_size: int = Field(default=20, ge=1, le=100)
+    r2_account_id: str = ""
+    r2_bucket: str = ""
+    r2_access_key_id: str = Field(default="", repr=False)
+    r2_secret_access_key: str = Field(default="", repr=False)
+    r2_public_base_url: str = ""
+    smtp_host: str = ""
+    smtp_port: int = Field(default=587, ge=1, le=65535)
+    smtp_starttls: bool = True
+    smtp_username: str = ""
+    smtp_password: str = Field(default="", repr=False)
+    smtp_from: str = ""
+    zalo_gateway_url: str = ""
+    zalo_gateway_token: str = Field(default="", repr=False)
 
     @field_validator("api_prefix")
     @classmethod
@@ -55,6 +68,12 @@ class Settings(BaseSettings):
             raise ValueError("ADMIN_PASSWORD must contain at least 12 characters")
         if self.admin_email and "@" not in self.admin_email:
             raise ValueError("ADMIN_EMAIL must be a valid email address")
+        if bool(self.smtp_host) != bool(self.smtp_from):
+            raise ValueError("SMTP_HOST and SMTP_FROM must be configured together")
+        if bool(self.zalo_gateway_url) != bool(self.zalo_gateway_token):
+            raise ValueError("ZALO_GATEWAY_URL and ZALO_GATEWAY_TOKEN must be configured together")
+        if self.zalo_gateway_url and not self.zalo_gateway_url.startswith("https://"):
+            raise ValueError("ZALO_GATEWAY_URL must use HTTPS")
         if self.app_env in {"staging", "production"}:
             if not self.database_url:
                 raise ValueError("DATABASE_URL is required outside local/test")

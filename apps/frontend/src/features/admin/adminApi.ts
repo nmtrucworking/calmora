@@ -113,6 +113,25 @@ export async function logoutAdmin() {
 }
 
 export function listAdminProducts() { return request<AdminProduct[]>("/admin/products"); }
+export type AdminMediaImage = { key: string; url: string; size: number };
+export function listAdminMedia(cursor?: string) {
+  return request<{ images: AdminMediaImage[]; nextCursor?: string }>(`/admin/media${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`);
+}
+export async function uploadAdminMedia(file: File) {
+  const body = new FormData();
+  body.append("file", file);
+  const response = await fetch(`${getApiBaseUrl()}/api/v1/admin/media`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "X-CSRF-Token": csrfToken() },
+    body,
+  });
+  const result = await response.json() as ApiResponse<{ key: string; url: string; width: number; height: number }>;
+  if (!response.ok || !result.success || !result.data) {
+    throw new AdminApiError(result.error?.code ?? "MEDIA_UPLOAD_FAILED", result.error?.message ?? "Không tải được ảnh lên R2.", response.status);
+  }
+  return result.data;
+}
 export function getAdminProduct(id: string) { return request<AdminProduct>(`/admin/products/${encodeURIComponent(id)}`); }
 export function saveAdminProduct(product: AdminProduct) {
   return request<AdminProduct>(`/admin/products/${encodeURIComponent(product.id)}`, {
@@ -148,6 +167,38 @@ export async function listAdminSubmissions(params: {
   return requestEnvelope<Submission[]>(`/admin/submissions?${query}`);
 }
 export function getAdminSubmission(id: string) { return request<Submission>(`/admin/submissions/${encodeURIComponent(id)}`); }
+export type AdminQuote = {
+  status: "sent" | "accepted" | "cancelled";
+  version: number;
+  items: { productId: string; variantId: string; quantity: number; unitPrice: number; lineTotal: number }[];
+  totalAmount: number;
+  shippingAmount: number;
+  expiresAt: string;
+  expired: boolean;
+};
+export type AdminOrder = {
+  id: string;
+  submissionId: string;
+  customerName: string;
+  customerEmail: string;
+  status: "pending_confirmation" | "confirmed" | "preparing" | "shipped" | "delivered" | "cancelled";
+  paymentMethod: "COD" | "BANK_TRANSFER";
+  paymentStatus: "unpaid" | "paid" | "refunded";
+  totalAmount: number;
+  currency: "VND";
+  createdAt: string;
+};
+export function getAdminQuote(id: string) { return request<AdminQuote | null>(`/admin/submissions/${encodeURIComponent(id)}/quote`); }
+export function sendAdminQuote(id: string, payload: { unitPrices: Record<string, number>; shippingAmount: number; stockConfirmed: boolean; note: string; expiresDays: number }) {
+  return request<AdminQuote>(`/admin/submissions/${encodeURIComponent(id)}/quote`, { method: "POST", body: JSON.stringify(payload) });
+}
+export function listAdminOrders() { return request<AdminOrder[]>("/admin/orders"); }
+export type AdminNotification = { id: string; eventType: string; channel: "email" | "zalo"; recipient: string; status: "pending" | "sending" | "sent" | "failed"; attempts: number; lastError: string | null; createdAt: string; updatedAt: string };
+export function listAdminNotifications() { return request<AdminNotification[]>("/admin/notifications"); }
+export function retryAdminNotification(id: string) { return request<{ id: string; status: string }>(`/admin/notifications/${encodeURIComponent(id)}/retry`, { method: "POST" }); }
+export function updateAdminOrder(id: string, payload: { status: AdminOrder["status"]; paymentStatus: AdminOrder["paymentStatus"]; note: string }) {
+  return request<AdminOrder>(`/admin/orders/${encodeURIComponent(id)}`, { method: "PATCH", body: JSON.stringify(payload) });
+}
 export function setAdminSubmissionStatus(id: string, status: SubmissionStatus) {
   return request<{ status: SubmissionStatus }>(`/admin/submissions/${encodeURIComponent(id)}/status`, {
     method: "PATCH", body: JSON.stringify({ status }),

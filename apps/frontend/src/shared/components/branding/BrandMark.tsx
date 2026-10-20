@@ -1,4 +1,5 @@
 import { cx } from "@shared/utils/classNames";
+import { publicImageUrl } from "@shared/utils/publicImageUrl";
 
 type BrandMarkProps = {
   size?: "sm" | "md";
@@ -16,7 +17,7 @@ export function BrandMark({ size = "md" }: BrandMarkProps) {
       aria-hidden="true"
     >
       <img
-        src="/assets/brand/calmora-mark.png"
+        src={publicImageUrl("/assets/brand/calmora-mark.png")}
         alt=""
         className={cx("object-contain", iconSize)}
         decoding="async"

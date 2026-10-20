@@ -76,8 +76,10 @@ class CatalogService:
     def snapshot_item(self, item: dict[str, Any]) -> dict[str, Any]:
         product_id = str(item.get("productId") or item.get("productSlug") or "")
         product = self.repository.get(product_id)
-        if not product:
+        if not product or product.get("status") != "active":
             raise DomainError(422, "PRODUCT_NOT_FOUND", f"Unknown pre-order product: {product_id}")
+        if product.get("commerce", {}).get("status") not in {"PRE_ORDER", "EARLY_ACCESS", "AVAILABLE"}:
+            raise DomainError(422, "PRODUCT_UNAVAILABLE", f"Product is not accepting requests: {product_id}")
         quantity = item.get("quantity")
         if not isinstance(quantity, int) or isinstance(quantity, bool) or quantity < 1 or quantity > 1000:
             raise DomainError(422, "VALIDATION_ERROR", "Each pre-order item quantity must be between 1 and 1000.")
@@ -87,6 +89,18 @@ class CatalogService:
             variant = next((value for value in product.get("variants", []) if value.get("id") == variant_id), None)
             if not variant:
                 raise DomainError(422, "VARIANT_NOT_FOUND", f"Unknown variant for {product['slug']}.")
+        elif len(product.get("variants", [])) == 1:
+            variant = product["variants"][0]
+        else:
+            raise DomainError(422, "VARIANT_REQUIRED", f"Select a variant for {product['slug']}.")
+        if not variant.get("available"):
+            raise DomainError(422, "VARIANT_UNAVAILABLE", f"Variant is not accepting requests: {variant['id']}")
+        minimum = max(product.get("commerce", {}).get("minimumQuantity", 1), variant.get("minimumQuantity", 1))
+        maximum = min(product.get("commerce", {}).get("maximumQuantity", 1000), variant.get("maximumQuantity", 1000))
+        if not minimum <= quantity <= maximum:
+            raise DomainError(
+                422, "QUANTITY_OUT_OF_RANGE", f"Quantity for {variant['id']} must be {minimum}–{maximum}."
+            )
         snapshot = {
             "productId": product["id"],
             "productSlug": product["slug"],
@@ -94,6 +108,11 @@ class CatalogService:
             "quantity": quantity,
             "variantId": variant.get("id") if variant else None,
             "variantName": variant.get("label") if variant else None,
+            "sku": variant.get("sku"),
+            "priceType": variant.get("priceType"),
+            "currency": variant.get("currency"),
+            "quotedPrice": variant.get("price") if variant.get("priceType") == "FIXED" else None,
+            "cancellationPolicyId": variant.get("cancellationPolicyId"),
         }
         for optional in ("giftMessage", "deliveryPreference"):
             if item.get(optional):

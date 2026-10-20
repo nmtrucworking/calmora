@@ -16,6 +16,7 @@ from app.db.schema import (
     submissions,
 )
 from app.db.session import get_engine
+from app.notifications import enqueue_commerce_event
 
 
 class SqlAlchemyRepository:
@@ -49,6 +50,14 @@ class SqlAlchemyRepository:
         with self.engine.begin() as connection:
             row = connection.execute(statement.returning(*submissions.c)).mappings().first()
             if row:
+                if entry["kind"] == "pre-order":
+                    enqueue_commerce_event(
+                        connection,
+                        event="request_received",
+                        event_key=f"request:{entry['id']}",
+                        submission_id=entry["id"],
+                        customer=entry["payload"],
+                    )
                 return _submission(dict(row)), True
             existing = (
                 connection.execute(select(submissions).where(submissions.c.idempotency_key == idempotency_key))

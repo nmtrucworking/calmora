@@ -22,12 +22,14 @@ class PayloadLimitMiddleware:
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
+        path = scope.get("path", "")
+        max_bytes = 10_485_760 if path in {"/api/admin/media", "/api/v1/admin/media"} else self.max_bytes
         content_length = next(
             (value for key, value in scope.get("headers", []) if key.lower() == b"content-length"), None
         )
         if content_length:
             try:
-                too_large = int(content_length) > self.max_bytes
+                too_large = int(content_length) > max_bytes
             except ValueError:
                 too_large = True
             if too_large:
@@ -48,7 +50,7 @@ class PayloadLimitMiddleware:
             message = await receive()
             if message["type"] == "http.request":
                 consumed += len(message.get("body", b""))
-                if consumed > self.max_bytes:
+                if consumed > max_bytes:
                     return {"type": "http.disconnect"}
             return message
 

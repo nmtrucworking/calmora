@@ -1,5 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Handshake, Send } from "lucide-react";
+import { Handshake, Send, Sprout, Package, Sparkles } from "lucide-react";
+
+const cardIcons = [Sprout, Package, Sparkles];
 import { useRouter } from "@app/router/RouterState";
 import { trackEvent } from "@shared/analytics/analytics";
 import { submitForm } from "@shared/api/submissions";
@@ -69,13 +71,21 @@ export default function PartnersPage() {
 
       <section className={styles.formLayout}>
         <div className={styles.cardGrid}>
-          {copy.cards.map(([title, text]) => (
-            <article className={styles.panel} key={title}>
-              <span className={styles.panelLabel}>{copy.partner}</span>
-              <h2>{title}</h2>
-              <p>{text}</p>
-            </article>
-          ))}
+          {copy.cards.map(([title, text], idx) => {
+            const Icon = cardIcons[idx % cardIcons.length];
+            return (
+              <article className={styles.panel} key={title}>
+                <div className="flex items-center justify-between">
+                  <span className={styles.panelLabel}>{copy.partner}</span>
+                  <div className="flex h-7 w-7 items-center justify-center rounded-full border border-border bg-[var(--surface-paper)] text-[var(--accent)]">
+                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                  </div>
+                </div>
+                <h2>{title}</h2>
+                <p>{text}</p>
+              </article>
+            );
+          })}
         </div>
 
         <div className={styles.formPanel}>

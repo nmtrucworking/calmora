@@ -4,6 +4,7 @@ import { LuxuryButton } from "@shared/components/luxury/LuxuryButton";
 import { SectionEyebrow } from "@shared/components/luxury/SectionEyebrow";
 import { heroImageVariants, revealVariants, staggerVariants } from "@shared/motion/animationSystem";
 import type { LuxuryLandingCopy } from "@features/content/luxuryCopy";
+import { publicImageUrl } from "@shared/utils/publicImageUrl";
 
 type LuxuryHeroProps = {
   content: LuxuryLandingCopy["hero"];
@@ -20,7 +21,7 @@ export function LuxuryHero({ content }: LuxuryHeroProps) {
     >
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(16,26,22,0.92)_0%,rgba(16,26,22,0.72)_42%,rgba(16,26,22,0.18)_100%)]" />
       <motion.img
-        src="/assets/products/petal-pack-optimized.jpg"
+        src={publicImageUrl("/assets/products/petal-pack-optimized.jpg")}
         alt={content.imageAlt}
         variants={heroImageVariants}
         className="absolute inset-y-0 right-0 h-full w-[62%] [--hero-image-opacity:0.8] object-cover object-center saturate-[0.72] max-[900px]:w-full max-[900px]:[--hero-image-opacity:0.42]"
@@ -36,7 +37,7 @@ export function LuxuryHero({ content }: LuxuryHeroProps) {
           </motion.div>
           <motion.h1
             variants={revealVariants}
-            className="mt-5 mb-0 font-display text-[clamp(2.7rem,6vw,4.9rem)] font-[420] leading-[1.02] text-text-inverse"
+            className="mt-4 mb-0 font-display text-[clamp(2.3rem,4.8vw,4rem)] font-[420] leading-[1.06] text-text-inverse"
           >
             {content.lines.map((line) => (
               <span key={line} className="block">

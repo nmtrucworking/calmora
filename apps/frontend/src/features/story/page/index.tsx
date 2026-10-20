@@ -1,12 +1,23 @@
-import { ArrowDown } from "lucide-react";
+import {
+  Archive,
+  ArrowDown,
+  ArrowRight,
+  Flower2,
+  Gift,
+  PackageOpen,
+  Sparkles,
+  Sprout,
+  Waves,
+} from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import content from "@features/content/content.json";
 import { imageManifest } from "@features/content/imageManifest";
 import { ResponsiveImage } from "@shared/components/media/ResponsiveImage";
 import { SectionHeading } from "@shared/components/ui/SectionHeading";
-import { InfoCard } from "@shared/components/ui/InfoCard";
 import { useLanguage } from "@app/providers/LanguageContext";
+import { storyContent, type StoryStage, type StoryTimelineItem } from "../data/storyContent";
+import { publicImageUrl } from "@shared/utils/publicImageUrl";
+import { Link } from "@app/router/RouterContext";
 
 const StoryLotusCanvas = lazy(() =>
   import("@shared/components/story/StoryLotusCanvas").then((module) => ({
@@ -14,58 +25,49 @@ const StoryLotusCanvas = lazy(() =>
   })),
 );
 
-const lifeCycleVi = [
-  {
-    label: "01 · Ủ mầm",
-    title: "Bắt đầu trong lớp bùn sâu.",
-    text: "Sen khởi đầu ở nơi chưa ai nhìn thấy. Rễ bám vào đất, giữ lại ký ức của mùa trước để chuẩn bị cho một vòng đời mới.",
-  },
-  {
-    label: "02 · Vươn lên",
-    title: "Đi qua mặt nước để tìm ánh sáng.",
-    text: "Thân sen vươn qua tầng nước, mang theo chất liệu cũ nhưng chọn một hình hài mới — như cách Senova đưa văn hóa trà vào nhịp sống hiện tại.",
-  },
-  {
-    label: "03 · Nở",
-    title: "Từng lớp cánh mở theo nhịp khám phá.",
-    text: "Hoa không nở theo đồng hồ. Mỗi nhịp cuộn mở thêm một lớp cánh, biến hành động xem thành một khoảng dừng để chạm, ngửi và cảm nhận.",
-  },
-  {
-    label: "04 · Trao hạt",
-    title: "Khép một mùa để bắt đầu câu chuyện khác.",
-    text: "Cánh rời hoa, hạt ở lại. Hương sen và câu chuyện được trao từ người này sang người khác, để vòng đời tiếp tục trong một chén trà mới.",
-  },
-];
+function StageIcon({ name }: { name: StoryStage["iconName"] }) {
+  const iconProps = { size: 14, className: "text-accent-strong", "aria-hidden": "true" as const };
+  switch (name) {
+    case "sprout": return <Sprout {...iconProps} />;
+    case "waves": return <Waves {...iconProps} />;
+    case "flower": return <Flower2 {...iconProps} />;
+    case "sparkles": return <Sparkles {...iconProps} />;
+  }
+}
 
-const lifeCycleEn = [
-  { label: "01 · Germinate", title: "Beginning deep in the mud.", text: "The lotus begins where no one can see. Its roots hold the memory of the previous season while preparing for a new cycle." },
-  { label: "02 · Rise", title: "Passing through water in search of light.", text: "The stem rises through the water, carrying old material into a new form — as Senova brings tea culture into contemporary life." },
-  { label: "03 · Bloom", title: "Each layer opens with discovery.", text: "The flower does not bloom by the clock. Each scroll opens another layer, turning viewing into a pause to touch, smell and sense." },
-  { label: "04 · Share seeds", title: "One season closes as another story begins.", text: "Petals fall while seeds remain. Lotus fragrance and story pass from one person to another, continuing the cycle in a new cup of tea." },
-];
-
-const englishStoryData: typeof content.storyPage = {
-  kicker: "Our story / Keep — Open — Share",
-  eyebrow: "A cultural story",
-  title: "A lotus petal opens a Vietnamese story.",
-  description: "From an invitation to tea to the Keep — Open — Share journey, Senova brings lotus culture and tea into a contemporary experience to use and give.",
-  body: "Senova does not attempt to reproduce an ancient ritual in full, nor attach every product to a place simply to appear local. It connects values that can remain alive today: keeping a familiar fragrance, opening a new experience and sharing a meaningful story.",
-  timeline: [
-    { label: "01", title: "Keep", text: "Senova Classic keeps lotus tea as the foundation: an approachable drink for everyday life." },
-    { label: "02", title: "Open", text: "Senova Petal Pack turns one cup into a sequence of opening, sensing, brewing, waiting and enjoying." },
-    { label: "03", title: "Share", text: "Senova Gift Set brings tea, Petal Pack, brewing guidance and story cards into a meaningful gift." },
-  ],
-};
+function PillarIcon({ name }: { name: StoryTimelineItem["iconName"] }) {
+  const iconProps = { size: 16, className: "text-accent-gold", "aria-hidden": "true" as const };
+  switch (name) {
+    case "archive": return <Archive {...iconProps} />;
+    case "package": return <PackageOpen {...iconProps} />;
+    case "gift": return <Gift {...iconProps} />;
+  }
+}
 
 export default function StoryPage() {
   const { language } = useLanguage();
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const lifeCycleRef = useRef<HTMLElement>(null);
-  const storyData = language === "vi" ? content.storyPage : englishStoryData;
-  const lifeCycle = language === "vi" ? lifeCycleVi : lifeCycleEn;
+  const content = storyContent[language];
+
   const ui = language === "vi"
-    ? { scroll: "Cuộn để theo dõi vòng đời của sen", aria: "Vòng đời hoa sen", loading: "Đang dựng bông sen...", progress: "Vòng đời sen", fallbackAlt: "Senova Petal Pack thay thế cho hoạt cảnh vòng đời hoa sen" }
-    : { scroll: "Scroll through the lotus life cycle", aria: "Lotus life cycle", loading: "Rendering the lotus...", progress: "Lotus life cycle", fallbackAlt: "Senova Petal Pack as an alternative to the animated lotus life cycle" };
+    ? {
+        scroll: "Cuộn để theo dõi vòng đời của sen",
+        aria: "Vòng đời hoa sen",
+        loading: "Đang dựng bông sen...",
+        progress: "Vòng đời sen",
+        fallbackAlt: "Senova Petal Pack thay thế cho hoạt cảnh vòng đời hoa sen",
+        explore: "Khám phá tạo tác",
+      }
+    : {
+        scroll: "Scroll through the lotus life cycle",
+        aria: "Lotus life cycle",
+        loading: "Rendering the lotus...",
+        progress: "Lotus life cycle",
+        fallbackAlt: "Senova Petal Pack as an alternative to the animated lotus life cycle",
+        explore: "Explore creation",
+      };
+
   const { scrollYProgress } = useScroll({
     target: lifeCycleRef,
     offset: ["start start", "end end"],
@@ -81,41 +83,42 @@ export default function StoryPage() {
   }, []);
 
   return (
-    <div>
-      <header className="grid min-h-[calc(82svh-6rem)] content-center py-16 max-[760px]:min-h-[72svh] max-[760px]:py-10">
-        <div className="max-w-[48rem]">
-          <p className="mt-0 mb-4 text-[0.75rem] uppercase tracking-[0.26em] text-accent-strong">
-            {storyData.kicker}
+    <div className="pb-20">
+      <header className="grid min-h-[calc(76svh-5rem)] content-center py-12 max-[760px]:min-h-[65svh] max-[760px]:py-8">
+        <div className="max-w-[46rem]">
+          <p className="mt-0 mb-3 text-[0.68rem] font-[700] uppercase tracking-[0.24em] text-accent-strong">
+            {content.kicker}
           </p>
           <SectionHeading
-            eyebrow={storyData.eyebrow}
-            title={storyData.title}
-            description={storyData.description}
+            eyebrow={content.eyebrow}
+            title={content.title}
+            description={content.description}
           />
-          <p className="mt-5 mb-0 max-w-[42rem] text-base leading-[1.8] text-text-muted">
-            {storyData.body}
+          <p className="mt-4 mb-0 max-w-[40rem] text-[0.88rem] leading-[1.75] text-text-muted">
+            {content.body}
           </p>
-          <p className="mt-9 mb-0 inline-flex items-center gap-3 text-[0.7rem] uppercase tracking-[0.2em] text-text-soft">
-            <ArrowDown aria-hidden="true" className="h-4 w-4 animate-bounce motion-reduce:animate-none" />
+          <p className="mt-7 mb-0 inline-flex items-center gap-2 text-[0.68rem] font-[650] uppercase tracking-[0.18em] text-text-soft">
+            <ArrowDown aria-hidden="true" className="h-3.5 w-3.5 animate-bounce motion-reduce:animate-none text-accent-gold" />
             {ui.scroll}
           </p>
         </div>
       </header>
 
+      {/* Lotus Life Cycle Section */}
       <section
         ref={lifeCycleRef}
         className={
           prefersReducedMotion
             ? "grid gap-8 pb-16"
-            : "relative grid grid-cols-[minmax(0,0.88fr)_minmax(24rem,1.12fr)] items-start gap-8 max-[900px]:block"
+            : "relative grid grid-cols-[minmax(0,0.9fr)_minmax(22rem,1.1fr)] items-start gap-8 max-[900px]:block"
         }
         aria-label={ui.aria}
       >
         {!prefersReducedMotion ? (
-          <div className="sticky top-[5.2rem] z-0 col-start-2 row-start-1 h-[calc(100svh-6.4rem)] overflow-hidden rounded-[var(--radius-md)] border border-border bg-[radial-gradient(circle_at_50%_42%,rgba(255,251,242,0.96),rgba(235,230,216,0.72))] max-[900px]:top-[4.2rem] max-[900px]:h-[56svh]">
+          <div className="sticky top-[5.2rem] z-0 col-start-2 row-start-1 h-[calc(100svh-6.4rem)] overflow-hidden rounded-[var(--radius-md)] border border-border bg-[radial-gradient(circle_at_50%_42%,rgba(255,251,242,0.96),rgba(235,230,216,0.72))] max-[900px]:top-[4.2rem] max-[900px]:h-[54svh]">
             <Suspense
               fallback={
-                <div className="grid h-full place-items-center text-text-muted">
+                <div className="grid h-full place-items-center text-text-muted text-xs">
                   {ui.loading}
                 </div>
               }
@@ -131,13 +134,13 @@ export default function StoryPage() {
               className="pointer-events-none absolute top-1/2 right-4 z-10 flex -translate-y-1/2 items-center gap-2"
               aria-hidden="true"
             >
-              <div className="h-28 w-px overflow-hidden bg-[rgba(31,95,68,0.18)]">
+              <div className="h-24 w-px overflow-hidden bg-[rgba(31,95,68,0.18)]">
                 <motion.div
                   className="h-full w-full origin-top bg-accent-strong"
                   style={{ scaleY: progressScale }}
                 />
               </div>
-              <span className="[writing-mode:vertical-rl] text-[0.58rem] uppercase tracking-[0.2em] text-text-soft max-[520px]:hidden">
+              <span className="[writing-mode:vertical-rl] text-[0.55rem] uppercase tracking-[0.2em] text-text-soft max-[520px]:hidden">
                 {ui.progress}
               </span>
             </div>
@@ -158,22 +161,121 @@ export default function StoryPage() {
           className={
             prefersReducedMotion
               ? "grid gap-5"
-              : "col-start-1 row-start-1 max-[900px]:relative max-[900px]:z-10 max-[900px]:-mt-[56svh]"
+              : "col-start-1 row-start-1 max-[900px]:relative max-[900px]:z-10 max-[900px]:-mt-[54svh]"
           }
         >
-          {lifeCycle.map((stage) => (
+          {content.stages.map((stage) => (
             <div
               key={stage.label}
               className={
                 prefersReducedMotion
                   ? ""
-                  : "grid min-h-[calc(100svh-6.4rem)] content-center py-16 max-[900px]:min-h-[100svh] max-[900px]:content-end max-[900px]:pb-12"
+                  : "grid min-h-[calc(100svh-6.4rem)] content-center py-12 max-[900px]:min-h-[92svh] max-[900px]:content-end max-[900px]:pb-8"
               }
             >
-              <div className="max-w-[31rem] rounded-[var(--radius-md)] bg-[rgba(255,253,248,0.9)] p-1 backdrop-blur-[3px] max-[900px]:border-l max-[900px]:border-accent max-[900px]:p-3">
-                <InfoCard label={stage.label} title={stage.title} text={stage.text} />
-              </div>
+              <article className="max-w-[28rem] rounded-[var(--radius-md)] border border-border bg-[rgba(255,253,248,0.95)] p-4 shadow-sm backdrop-blur-[4px] max-[900px]:border-l-2 max-[900px]:border-l-accent-strong">
+                <div className="flex items-center justify-between border-b border-border pb-2.5 mb-2.5">
+                  <div className="flex items-center gap-2">
+                    <span className="grid h-6 w-6 place-items-center rounded-full border border-accent-gold/40 bg-accent-gold/15">
+                      <StageIcon name={stage.iconName} />
+                    </span>
+                    <span className="text-[0.65rem] font-[700] uppercase tracking-[0.16em] text-accent-strong">
+                      {stage.label}
+                    </span>
+                  </div>
+                  <span className="rounded bg-accent-gold/15 px-2 py-0.5 text-[0.62rem] font-[700] uppercase tracking-[0.08em] text-primary-strong">
+                    {stage.tag}
+                  </span>
+                </div>
+
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded border border-border mb-3 bg-surface">
+                  <img
+                    src={publicImageUrl(stage.image)}
+                    alt={stage.title}
+                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+
+                <h3 className="m-0 font-display text-[1.15rem] font-[450] text-primary-strong">
+                  {stage.title}
+                </h3>
+                <p className="mt-1.5 mb-0 text-[0.8rem] leading-relaxed text-text-muted">
+                  {stage.text}
+                </p>
+
+                <div className="mt-3 flex items-center gap-1.5 border-t border-dashed border-border pt-2 text-[0.72rem] text-text-soft">
+                  <span className="h-1 w-1 rounded-full bg-accent-gold shrink-0" />
+                  <span>{stage.detail}</span>
+                </div>
+              </article>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* The Three Pillars Section: Giữ — Mở — Trao */}
+      <section className="mt-20 border-t border-border pt-16">
+        <div className="mb-10 max-w-[36rem]">
+          <span className="text-[0.62rem] font-[700] uppercase tracking-[0.22em] text-accent-gold">
+            SEN / 03 PILLARS
+          </span>
+          <h2 className="mt-2 mb-0 font-display text-[clamp(1.5rem,2.8vw,2.2rem)] font-[400] text-primary-strong">
+            {content.pillarTitle}
+          </h2>
+          <p className="mt-2 mb-0 text-[0.84rem] leading-relaxed text-text-muted">
+            {content.pillarSubtitle}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-3 gap-6 max-[880px]:grid-cols-1">
+          {content.pillars.map((pillar) => (
+            <article
+              key={pillar.step}
+              className="group flex flex-col justify-between overflow-hidden border border-border bg-surface-strong p-5 transition-shadow hover:shadow-md"
+            >
+              <div>
+                <div className="flex items-center justify-between border-b border-border pb-3 mb-3">
+                  <div className="flex items-center gap-2">
+                    <span className="grid h-7 w-7 place-items-center rounded-full border border-accent-gold/40 bg-accent-gold/15">
+                      <PillarIcon name={pillar.iconName} />
+                    </span>
+                    <span className="text-[0.68rem] font-[750] uppercase tracking-[0.18em] text-accent-strong">
+                      {pillar.step} · {pillar.role}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded border border-border mb-4 bg-surface">
+                  <img
+                    src={publicImageUrl(pillar.image)}
+                    alt={pillar.title}
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+
+                <h3 className="m-0 font-display text-[1.25rem] font-[450] text-primary-strong">
+                  {pillar.title}
+                </h3>
+                <p className="mt-1 mb-2 font-display text-[0.85rem] font-[400] italic text-accent-strong">
+                  {pillar.tagline}
+                </p>
+                <p className="m-0 text-[0.8rem] leading-relaxed text-text-muted">
+                  {pillar.text}
+                </p>
+              </div>
+
+              <div className="mt-6 border-t border-border pt-4">
+                <Link
+                  href={pillar.href}
+                  className="inline-flex items-center gap-1.5 text-[0.72rem] font-[650] uppercase tracking-[0.14em] text-primary hover:text-accent-strong transition-colors no-underline"
+                >
+                  {ui.explore}
+                  <ArrowRight size={13} aria-hidden="true" />
+                </Link>
+              </div>
+            </article>
           ))}
         </div>
       </section>

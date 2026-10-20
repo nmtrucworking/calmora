@@ -15,7 +15,7 @@ type LuxuryButtonProps = {
 };
 
 const baseClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-sm)] border px-5 py-3 text-[0.88rem] font-[700] no-underline transition-[background,border-color,color,box-shadow,transform] duration-[var(--motion-base)] ease-[var(--ease-luxury)] hover:-translate-y-px active:translate-y-0 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-55 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+  "inline-flex min-h-9 md:min-h-10 items-center justify-center gap-2 rounded-[var(--radius-sm)] border px-4 md:px-5 py-2 text-[0.72rem] md:text-[0.75rem] font-[600] uppercase tracking-[0.14em] no-underline transition-[background,border-color,color,box-shadow,transform] duration-[var(--motion-base)] ease-[var(--ease-luxury)] hover:-translate-y-px active:translate-y-0 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-55 motion-reduce:transition-none motion-reduce:hover:translate-y-0 cursor-pointer";
 
 const variantClass = {
   primary:

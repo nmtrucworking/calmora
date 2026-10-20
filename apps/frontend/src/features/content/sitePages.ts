@@ -9,6 +9,11 @@ export type InfoBlock = {
   label?: string;
   title: string;
   text: string;
+  image?: string;
+  imageAlt?: string;
+  iconName?: "eye" | "sparkles" | "flame" | "clock" | "droplets" | "sun" | "feather" | "leaf" | "compass" | "shield" | "flower" | "gift" | "heart" | "check";
+  tag?: string;
+  detail?: string;
 };
 
 export type StandardPageContent = {
@@ -248,32 +253,62 @@ export const standardPages: Record<string, StandardPageContent> = {
       {
         label: "01 / Nhìn",
         title: "Quan sát trước khi mở",
-        text: "Nhìn hình dáng sản phẩm, chất liệu và cách đóng gói trước khi bắt đầu thao tác.",
+        text: "Nhìn hình dáng sản phẩm, chất liệu giấy mộc và cách niêm phong trước khi bắt đầu thao tác.",
+        image: "/assets/tea-ritual/step-1.png",
+        imageAlt: "Quan sát tạo hình cánh sen và giấy gói mộc",
+        iconName: "eye",
+        tag: "Thị giác · Tạo hình",
+        detail: "Cấu trúc cánh hoa gấp thủ công định hình sự chú ý",
       },
       {
         label: "02 / Mở",
         title: "Mở nhẹ, không vội",
         text: "Với Petal Pack, tách nhẹ cánh sen để cảm nhận hình dáng và hương, theo đúng hướng dẫn của phiên bản sản phẩm.",
+        image: "/assets/UX/petal-pack/open.png",
+        imageAlt: "Mở nhẹ lớp cánh hoa giấy",
+        iconName: "sparkles",
+        tag: "Xúc giác · Nếp gấp",
+        detail: "Mở từng lớp cánh hoa theo chiều kim đồng hồ",
       },
       {
         label: "03 / Cảm nhận",
         title: "Ghi nhận giác quan",
-        text: "Nhận biết hình dáng, chất liệu và hương trước khi rót nước.",
+        text: "Nhận biết hình dáng búp trà, hạt gạo sen trắng muốt và hương sen thanh khiết trước khi rót nước.",
+        image: "/assets/UX/petal-pack/sense.png",
+        imageAlt: "Cảm nhận hương hoa sen tự nhiên",
+        iconName: "feather",
+        tag: "Khứu giác · Hương mộc",
+        detail: "Hương hoa ngát tự nhiên, không tẩm ướp hương liệu",
       },
       {
         label: "04 / Pha",
         title: "Pha theo thông số bao bì",
-        text: "Dùng lượng nước và thời gian được in trên bao bì của đúng phiên bản sản phẩm.",
+        text: "Dùng nước sôi 85°C – 90°C để giữ trọn vẹn hương hoa thanh tao mà không làm cháy búp trà shan tuyết cổ thụ.",
+        image: "/assets/tea-ritual/step-3.png",
+        imageAlt: "Rót nước sôi nhiệt độ chuẩn vào chén trà",
+        iconName: "flame",
+        tag: "Nhiệt độ 85°C – 90°C",
+        detail: "150ml – 180ml nước khoáng tinh khiết",
       },
       {
         label: "05 / Chờ",
         title: "Để hương vị hiện ra",
-        text: "Dành thời gian để hương sen và vị trà dần ổn định trước khi uống.",
+        text: "Dành 3–5 phút để từng hạt gạo sen bung nở, hương thơm ngấm sâu vào từng sợi trà trước khi rót.",
+        image: "/assets/tea-ritual/step-4.png",
+        imageAlt: "Đợi trà ngấm và bung tỏa hương vị",
+        iconName: "clock",
+        tag: "Thời gian 3–5 phút",
+        detail: "Một khoảng dừng trọn vẹn trong ngày",
       },
       {
         label: "06 / Thưởng thức",
         title: "Quan sát màu nước, hương và vị",
-        text: "Thưởng thức chậm, sau đó có thể gửi phản hồi để Senova cải tiến sản phẩm.",
+        text: "Thưởng thức từng ngụm chậm rãi, cảm nhận nước trà vàng óng ánh hổ phách và hậu vị ngọt sâu lưu luyến nơi cuống họng.",
+        image: "/assets/UX/petal-pack/enjoy.png",
+        imageAlt: "Thưởng thức chén trà sen ấm nóng",
+        iconName: "droplets",
+        tag: "Vị giác · Hậu vị sâu",
+        detail: "Nước trà vàng sáng, ngọt hậu kéo dài",
       },
     ],
     cta: {
@@ -292,19 +327,34 @@ export const standardPages: Record<string, StandardPageContent> = {
       "Không gian nội dung theo mùa của Senova, nơi bối cảnh văn hóa được giới thiệu mà không biến địa danh thành nhãn trang trí cho sản phẩm.",
     blocks: [
       {
-        label: "Bối cảnh",
-        title: "Mùa như một nhịp kể",
-        text: "Senova dùng mùa sen để mở rộng câu chuyện về hương, ký ức và thói quen thưởng trà trong hiện tại.",
+        label: "Bối cảnh · Mùa sen Tây Hồ",
+        title: "Bình minh đầm Trị & Quảng Bá",
+        text: "Mỗi năm, hoa sen Bách Diệp chỉ nở rộ từ tháng 5 đến tháng 7. Những bông sen trăm cánh được người chèo thuyền hái từ 4h30 sáng khi vừa hé nhụy, giữ trọn vẹn lớp gạo sen ngậm sương đêm.",
+        image: "/assets/brand/about/calmora-material-hero-1440.webp",
+        imageAlt: "Đầm sen Tây Hồ lúc bình minh",
+        iconName: "sun",
+        tag: "Tháng 5 – Tháng 7",
+        detail: "Sen Bách Diệp trăm cánh thu hái lúc rạng đông",
       },
       {
-        label: "Biên tập",
-        title: "Không tuyệt đối hóa biểu tượng",
-        text: "Nội dung theo mùa được biên tập như chất liệu văn hóa tham khảo, tránh biến sen thành cam kết lịch sử hoặc nhãn trang trí.",
+        label: "Nghệ thuật · 7 lần ướp sấy",
+        title: "Kỳ công chắt chiu từng hạt gạo sen",
+        text: "Để tạo ra 1kg trà sen Senova, nghệ nhân cần từ 1.000 đến 1.400 bông hoa sen tươi. Trà và gạo sen được ủ đan xen qua 7 chu kỳ ướp và sấy lửa than củi thoang thoảng suốt gần một tháng.",
+        image: "/assets/tea-ritual/step-2.png",
+        imageAlt: "Nghệ nhân tách gạo sen thủ công",
+        iconName: "sparkles",
+        tag: "Di sản thủ công",
+        detail: "1.000 – 1.400 bông sen cho 1kg trà thượng phẩm",
       },
       {
-        label: "Ứng dụng",
-        title: "Phiên bản thử nghiệm theo dịp",
-        text: "Gift Set và nội dung QR có thể được điều chỉnh theo mùa, dịp trao tặng hoặc bối cảnh sự kiện.",
+        label: "Ứng dụng · Trao gửi tao nhã",
+        title: "Món quà văn hóa theo mùa",
+        text: "Senova chuyển tải tinh hoa mùa sen vào những hộp quà sơn mài và bao bì lụa thủ công. Mỗi món quà trao đi là một lời chúc bình an và nhịp sống thư thái gửi tới người trân quý.",
+        image: "/assets/products/gift-set-1440.webp",
+        imageAlt: "Bộ quà tặng trà sen Senova cao cấp",
+        iconName: "gift",
+        tag: "Phiên bản giới hạn",
+        detail: "Bao bì lụa và thiệp viết tay độc bản",
       },
     ],
     cta: {

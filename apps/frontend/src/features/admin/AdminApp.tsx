@@ -33,8 +33,10 @@ import { Link } from "@app/router/RouterContext";
 import { useRouter } from "@app/router/RouterState";
 import { AdminStoreProvider, useAdminStore } from "./AdminStore";
 import { AdminQrCode } from "./AdminQrCode";
+import CommerceAdminPage from "./CommerceAdmin";
 import { getPublicRouteUrl } from "./adminQrUrl";
 import { getRegisteredWebsiteRoutes, type WebsiteRouteGroup } from "@app/router/registeredRoutes";
+import { publicImageUrl } from "@shared/utils/publicImageUrl";
 /* eslint-disable react-hooks/exhaustive-deps, react-hooks/set-state-in-effect */
 import {
   getAdminSession,
@@ -44,6 +46,8 @@ import {
   saveAdminQrContent,
   saveAdminQrOverride,
   setAdminQrOverrideStatus,
+  listAdminMedia,
+  uploadAdminMedia,
 } from "./adminApi";
 import { filterProducts, getAdminRedirect, validateProduct, type ProductValidationErrors } from "./adminLogic";
 import {
@@ -156,6 +160,7 @@ const navItems = [
   { href: "/admin/site-qr", label: "QR website", icon: Globe2, permission: "qr.manage" },
   { href: "/admin/qr-content", label: "Nội dung QR", icon: FileText, permission: "qr.read" },
   { href: "/admin/submissions", label: "Khách hàng tiềm năng", icon: Users, permission: "submissions.read" },
+  { href: "/admin/orders", label: "Đơn hàng & báo giá", icon: Package, permission: "submissions.read" },
   { href: "/admin/analytics", label: "Phân tích", icon: BarChart3, permission: "analytics.read" },
 ];
 
@@ -171,6 +176,7 @@ function pageLabel(pathname: string) {
   if (pathname.startsWith("/admin/qr")) return "Mã QR";
   if (pathname.match(/^\/admin\/submissions\/[^/]+$/)) return "Chi tiết yêu cầu";
   if (pathname.startsWith("/admin/submissions")) return "Khách hàng tiềm năng";
+  if (pathname.startsWith("/admin/orders")) return "Đơn hàng & báo giá";
   if (pathname.startsWith("/admin/analytics")) return "Phân tích";
   return "Không tìm thấy";
 }
@@ -278,7 +284,7 @@ function ProductsPage() {
           <label className="adminSearch"><Search size={16} /><input aria-label="Tìm sản phẩm" placeholder="Tìm theo tên, slug hoặc dòng..." value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} /></label>
           <select className="adminSelect" aria-label="Lọc trạng thái" value={status} onChange={(event) => { setStatus(event.target.value); setPage(1); }}><option value="all">Tất cả trạng thái</option><option value="active">Đang hoạt động</option><option value="draft">Bản nháp</option><option value="archived">Đã lưu trữ</option></select>
         </div>
-        {visible.length ? <div className="adminTableWrap"><table className="adminTable"><thead><tr><th>Sản phẩm</th><th>Dòng / Vai trò</th><th>Giá hiển thị</th><th>Trạng thái</th><th>Cập nhật</th><th><span className="sr-only">Thao tác</span></th></tr></thead><tbody>{visible.map((product) => <tr key={product.id}><td><div className="adminTable__primary"><img src={product.image} alt="" /><div><Link href={`/admin/products/${product.id}`} className="adminTable__link">{product.name}</Link><small>/{product.slug} · {product.variants.length} biến thể</small></div></div></td><td>{product.line} / {product.role}</td><td>{product.priceLabel}</td><td><StatusBadge status={product.status} /></td><td>{formatDate(product.updatedAt)}</td><td><div className="adminRowActions"><Link href={`/admin/products/${product.id}`} aria-label={`Sửa ${product.name}`}><Edit3 size={15} /></Link></div></td></tr>)}</tbody></table></div> : <EmptyState title="Không tìm thấy sản phẩm" description="Hãy thay đổi từ khóa hoặc bộ lọc để xem kết quả khác." />}
+        {visible.length ? <div className="adminTableWrap"><table className="adminTable"><thead><tr><th>Sản phẩm</th><th>Dòng / Vai trò</th><th>Giá hiển thị</th><th>Trạng thái</th><th>Cập nhật</th><th><span className="sr-only">Thao tác</span></th></tr></thead><tbody>{visible.map((product) => <tr key={product.id}><td><div className="adminTable__primary"><img src={publicImageUrl(product.image)} alt="" /><div><Link href={`/admin/products/${product.id}`} className="adminTable__link">{product.name}</Link><small>/{product.slug} · {product.variants.length} biến thể</small></div></div></td><td>{product.line} / {product.role}</td><td>{product.priceLabel}</td><td><StatusBadge status={product.status} /></td><td>{formatDate(product.updatedAt)}</td><td><div className="adminRowActions"><Link href={`/admin/products/${product.id}`} aria-label={`Sửa ${product.name}`}><Edit3 size={15} /></Link></div></td></tr>)}</tbody></table></div> : <EmptyState title="Không tìm thấy sản phẩm" description="Hãy thay đổi từ khóa hoặc bộ lọc để xem kết quả khác." />}
         <Pagination page={page} pageCount={pageCount} total={filtered.length} onPage={setPage} />
       </section>
     </>
@@ -293,10 +299,39 @@ function ProductFormPage({ id }: { id?: string }) {
   const [form, setForm] = useState<AdminProduct>(existing ?? empty);
   const [errors, setErrors] = useState<ProductValidationErrors>({});
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [mediaOpen, setMediaOpen] = useState(false);
+  const [mediaImages, setMediaImages] = useState<{ key: string; url: string }[]>([]);
+  const [mediaCursor, setMediaCursor] = useState<string | undefined>();
   const [confirm, setConfirm] = useState<ProductStatus | null>(null);
   const isNew = !existing;
   const canWrite = useAdminPermission("catalog.write");
   const canPublish = useAdminPermission("catalog.publish");
+
+  const browseMedia = async (cursor?: string) => {
+    try {
+      const result = await listAdminMedia(cursor);
+      setMediaImages((previous) => cursor ? [...previous, ...result.images] : result.images);
+      setMediaCursor(result.nextCursor);
+      setMediaOpen(true);
+    } catch (error) {
+      notify(error instanceof Error ? error.message : "Không mở được thư viện ảnh.", "error");
+    }
+  };
+  const uploadMedia = async (file?: File) => {
+    if (!file) return;
+    setUploading(true);
+    try {
+      const image = await uploadAdminMedia(file);
+      setForm((current) => ({ ...current, image: image.url }));
+      setMediaImages((previous) => [{ key: image.key, url: image.url }, ...previous]);
+      notify("Đã tải ảnh lên R2. Lưu sản phẩm để xuất bản ảnh này.");
+    } catch (error) {
+      notify(error instanceof Error ? error.message : "Không tải được ảnh.", "error");
+    } finally {
+      setUploading(false);
+    }
+  };
 
   useEffect(() => { loadInBackground(loadProducts()); }, []);
   useEffect(() => { if (existing) setForm(existing); }, [existing]);
@@ -352,7 +387,9 @@ function ProductFormPage({ id }: { id?: string }) {
               <div className="adminField adminField--full"><label htmlFor="product-tagline">Tagline <span>*</span></label><input id="product-tagline" className={errors.tagline ? "is-error" : ""} value={form.tagline} onChange={(event) => update("tagline", event.target.value)} />{errors.tagline ? <small className="adminField__error">{errors.tagline}</small> : null}</div>
               <div className="adminField adminField--full"><label htmlFor="product-description">Mô tả ngắn <span>*</span></label><textarea id="product-description" className={errors.shortDescription ? "is-error" : ""} value={form.shortDescription} onChange={(event) => update("shortDescription", event.target.value)} />{errors.shortDescription ? <small className="adminField__error">{errors.shortDescription}</small> : null}</div>
               <div className="adminField"><label htmlFor="product-price">Giá hiển thị</label><input id="product-price" value={form.priceLabel} onChange={(event) => update("priceLabel", event.target.value)} /></div>
-              <div className="adminField"><label htmlFor="product-image">Đường dẫn ảnh</label><input id="product-image" value={form.image} onChange={(event) => update("image", event.target.value)} /></div>
+              <div className="adminField"><label htmlFor="product-image">Đường dẫn ảnh public</label><input id="product-image" value={form.image} onChange={(event) => update("image", event.target.value)} /></div>
+              <div className="adminField adminField--full"><label htmlFor="product-image-upload">Ảnh trên R2</label><div className="adminMediaActions"><input id="product-image-upload" type="file" accept="image/jpeg,image/png,image/webp" disabled={!canWrite || uploading} onChange={(event) => { void uploadMedia(event.target.files?.[0]); event.target.value = ""; }} /><button type="button" className="adminButton adminButton--secondary" onClick={() => void browseMedia()}>{uploading ? "Đang tải ảnh..." : "Duyệt thư viện"}</button></div><small>JPEG, PNG hoặc WebP · tối đa 8 MB. Ảnh được lưu trên R2 và dùng URL public.</small></div>
+              {mediaOpen ? <div className="adminField adminField--full"><div className="adminMediaHeader"><strong>Thư viện ảnh public</strong><button type="button" onClick={() => setMediaOpen(false)}>Đóng</button></div><div className="adminMediaGrid">{mediaImages.map((image) => <button type="button" key={image.key} className={form.image === image.url ? "is-selected" : ""} onClick={() => { update("image", image.url); setMediaOpen(false); }}><img src={image.url} alt="" loading="lazy" /><span>{image.key.split("/").pop()}</span></button>)}</div>{mediaCursor ? <button type="button" className="adminButton adminButton--secondary" onClick={() => void browseMedia(mediaCursor)}>Xem thêm</button> : null}</div> : null}
               <div className="adminField adminField--full"><label htmlFor="product-availability">Thông tin khả dụng</label><input id="product-availability" value={form.availability} onChange={(event) => update("availability", event.target.value)} /></div>
             </div>
             <div className="adminSectionTitle"><h3>Biến thể sản phẩm</h3><button type="button" className="adminButton adminButton--secondary" onClick={addVariant}><Plus size={14} />Thêm biến thể</button></div>
@@ -362,7 +399,7 @@ function ProductFormPage({ id }: { id?: string }) {
           </div>
         </section>
         <aside className="adminFormAside">
-          <section className="adminCard"><div className="adminCard__header"><h2>Xuất bản</h2>{!isNew ? <StatusBadge status={form.status} /> : null}</div><div className="adminCard__body"><img className="adminPreviewImage" src={form.image} alt="Xem trước sản phẩm" /><ul className="adminMetaList"><li><span>Trạng thái</span><strong>{isNew ? "Bản nháp" : <StatusBadge status={form.status} />}</strong></li><li><span>Cập nhật</span><strong>{formatDate(form.updatedAt, true)}</strong></li><li><span>Biến thể</span><strong>{form.variants.length}</strong></li></ul>{!isNew && canPublish ? <div className="adminFormActions">{form.status !== "active" ? <button type="button" className="adminButton adminButton--secondary" onClick={() => setConfirm("active")}>Kích hoạt</button> : <button type="button" className="adminButton adminButton--ghost" onClick={() => setConfirm("draft")}>Chuyển về nháp</button>}{form.status !== "archived" ? <button type="button" className="adminButton adminButton--danger" onClick={() => setConfirm("archived")}>Lưu trữ</button> : null}</div> : null}</div></section>
+          <section className="adminCard"><div className="adminCard__header"><h2>Xuất bản</h2>{!isNew ? <StatusBadge status={form.status} /> : null}</div><div className="adminCard__body"><img className="adminPreviewImage" src={publicImageUrl(form.image)} alt="Xem trước sản phẩm" /><ul className="adminMetaList"><li><span>Trạng thái</span><strong>{isNew ? "Bản nháp" : <StatusBadge status={form.status} />}</strong></li><li><span>Cập nhật</span><strong>{formatDate(form.updatedAt, true)}</strong></li><li><span>Biến thể</span><strong>{form.variants.length}</strong></li></ul>{!isNew && canPublish ? <div className="adminFormActions">{form.status !== "active" ? <button type="button" className="adminButton adminButton--secondary" onClick={() => setConfirm("active")}>Kích hoạt</button> : <button type="button" className="adminButton adminButton--ghost" onClick={() => setConfirm("draft")}>Chuyển về nháp</button>}{form.status !== "archived" ? <button type="button" className="adminButton adminButton--danger" onClick={() => setConfirm("archived")}>Lưu trữ</button> : null}</div> : null}</div></section>
         </aside>
       </form>
       <ConfirmDialog open={Boolean(confirm)} title="Thay đổi trạng thái sản phẩm?" description="Thao tác này chỉ thay đổi dữ liệu trong phiên prototype hiện tại." confirmLabel="Cập nhật" danger={confirm === "archived"} onCancel={() => setConfirm(null)} onConfirm={changeStatus} />
@@ -679,6 +716,7 @@ function AdminRoutes() {
   if (normalized === "/admin/qr-content") return <QrContentPage />;
   if (normalized.startsWith("/admin/qr/")) return <QrFormPage id={normalized.split("/")[3]} />;
   if (normalized === "/admin/submissions") return <SubmissionsPage />;
+  if (normalized === "/admin/orders") return <CommerceAdminPage />;
   if (normalized.startsWith("/admin/submissions/")) return <SubmissionDetailPage id={normalized.split("/")[3]} />;
   if (normalized === "/admin/analytics") return <AnalyticsPage />;
   return <NotFoundPage />;

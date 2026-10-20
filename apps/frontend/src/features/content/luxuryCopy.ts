@@ -1,6 +1,104 @@
 import type { Language } from "@app/providers/LanguageContext";
 import type { ProductId } from "@features/products/data/products";
 
+export type CraftsmanshipPillar = {
+  title: string;
+  tagline: string;
+  text: string;
+  image: string;
+  iconName: "flower" | "sparkles" | "compass" | "shield";
+  tag: string;
+};
+
+export const craftsmanshipPillars: Record<
+  Language,
+  {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    pillars: CraftsmanshipPillar[];
+  }
+> = {
+  vi: {
+    eyebrow: "Quy chuẩn chế tác",
+    title: "Nghệ thuật ướp sen di sản Thăng Long.",
+    subtitle: "Mỗi tạo tác Senova tuân thủ những chuẩn mực khắt khe nhất của nghề ướp trà sen truyền thống.",
+    pillars: [
+      {
+        title: "Sen Bách Diệp Đầm Trị",
+        tagline: "Trăm cánh hoa ngậm sương mai hồ Tây",
+        text: "Chỉ thu hái lúc 4h30 sáng khi cánh hoa vừa hé, giữ lại toàn bộ hạt gạo sen thanh khiết nhất.",
+        image: "/assets/brand/about/calmora-material-hero-720.webp",
+        iconName: "flower",
+        tag: "Nguyên liệu tuyển chọn",
+      },
+      {
+        title: "7 Chu kỳ ướp sấy",
+        tagline: "Kỳ công một tháng ròng lửa than thoang thoảng",
+        text: "Cần từ 1.000 đến 1.400 bông sen cho 1kg trà, lặp lại 7 lần ướp và sấy chậm để hương ngấm vào tim trà.",
+        image: "/assets/tea-ritual/step-2.png",
+        iconName: "sparkles",
+        tag: "Nghề thủ công di sản",
+      },
+      {
+        title: "Nghi thức mở cánh",
+        tagline: "Đánh thức trọn vẹn thị giác và xúc giác",
+        text: "Thiết kế Petal Pack mở từng lớp giấy mộc tinh xảo, biến hành vi pha trà thành một khoảng dừng an yên.",
+        image: "/assets/UX/petal-pack/open.png",
+        iconName: "compass",
+        tag: "Tạo hình độc bản",
+      },
+      {
+        title: "Bảo chứng nguồn gốc",
+        tagline: "Minh bạch chuỗi cung ứng bằng mã QR",
+        text: "Mỗi sản phẩm mang mã định danh riêng, cho phép tra cứu vùng nguyên liệu, thợ ướp trà và chứng nhận.",
+        image: "/assets/brand/about/calmora-process-01-720.webp",
+        iconName: "shield",
+        tag: "Minh bạch xuất xứ",
+      },
+    ],
+  },
+  en: {
+    eyebrow: "Artisan Standards",
+    title: "Heritage lotus scenting art of Hanoi.",
+    subtitle: "Each Senova creation adheres to the exacting standards of ancestral lotus tea scenting.",
+    pillars: [
+      {
+        title: "Hundred-Petal Bach Diep Lotus",
+        tagline: "Gathered at dawn over West Lake mist",
+        text: "Harvested strictly at 4:30 AM as petals first part, preserving pristine morning dew on fragrant lotus rice.",
+        image: "/assets/brand/about/calmora-material-hero-720.webp",
+        iconName: "flower",
+        tag: "Curated Terroir",
+      },
+      {
+        title: "Seven Patient Scenting Cycles",
+        tagline: "A month of gentle charcoal baking",
+        text: "Requiring 1,000 to 1,400 blossoms per 1kg of tea, repeated seven times until aroma permeates the core.",
+        image: "/assets/tea-ritual/step-2.png",
+        iconName: "sparkles",
+        tag: "Ancestral Heritage",
+      },
+      {
+        title: "Petal Unfolding Ritual",
+        tagline: "Awakening sight and touch",
+        text: "Petal Pack's origami structure unfolds layer by layer, turning simple tea making into a mindful pause.",
+        image: "/assets/UX/petal-pack/open.png",
+        iconName: "compass",
+        tag: "Iconic Design",
+      },
+      {
+        title: "Certified Origin & Purity",
+        tagline: "Traceable provenance via unique QR",
+        text: "Every item bears an authenticated identification code tracking harvest pond, artisan, and safety testings.",
+        image: "/assets/brand/about/calmora-process-01-720.webp",
+        iconName: "shield",
+        tag: "Transparent Heritage",
+      },
+    ],
+  },
+};
+
 type LinkCopy = {
   label: string;
   href: string;
@@ -137,7 +235,7 @@ export const luxuryLayoutCopy: Record<Language, LuxuryLayoutCopy> = {
       {
         title: "Dịch vụ & chính sách",
         links: [
-          { label: "Đặt trước", href: "/order-request" },
+          { label: "Chọn sản phẩm", href: "/products" },
           { label: "Quà tặng", href: "/gifting" },
           { label: "Giao hàng", href: "/shipping" },
           { label: "Đổi trả", href: "/returns" },
@@ -187,7 +285,7 @@ export const luxuryLayoutCopy: Record<Language, LuxuryLayoutCopy> = {
       {
         title: "Service & policies",
         links: [
-          { label: "Pre-order", href: "/order-request" },
+          { label: "Choose a product", href: "/products" },
           { label: "Gifting", href: "/gifting" },
           { label: "Shipping", href: "/shipping" },
           { label: "Returns", href: "/returns" },

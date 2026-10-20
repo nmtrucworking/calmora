@@ -294,3 +294,13 @@
 @media (prefers-reduced-motion: reduce) {
   .adminRoot *, .adminRoot *::before, .adminRoot *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+.adminMediaActions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.adminMediaActions input[type="file"] { flex: 1 1 220px; }
+.adminMediaHeader { display: flex; align-items: center; justify-content: space-between; margin: 12px 0; }
+.adminMediaHeader button { border: 0; background: transparent; color: #355a49; cursor: pointer; }
+.adminMediaGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; max-height: 350px; overflow: auto; margin-bottom: 12px; }
+.adminMediaGrid button { display: grid; gap: 5px; min-width: 0; padding: 5px; border: 2px solid transparent; border-radius: 7px; background: #f5f2e9; cursor: pointer; text-align: left; }
+.adminMediaGrid button:hover, .adminMediaGrid button.is-selected { border-color: #927735; }
+.adminMediaGrid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+.adminMediaGrid span { overflow: hidden; color: #43584d; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }

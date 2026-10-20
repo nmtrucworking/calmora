@@ -4,6 +4,10 @@ FastAPI backend cho website Calmora và trải nghiệm sản phẩm Senova. Phi
 
 ## Chạy local
 
+Khuyến nghị chạy toàn bộ website, API và PostgreSQL từ [root repository](../../README.md) bằng `npm run dev`. Lệnh này cài dependency khi cần, tạo `.env` còn thiếu, chạy migration/seed và khởi động hai web server. `npm run check` chạy quality gate của cả hai ứng dụng.
+
+Nếu chỉ làm việc với backend, dùng các lệnh bên dưới sau khi đã cấp PostgreSQL và `DATABASE_URL`. File `.env.example` chứa URL trùng với PostgreSQL trong `compose.yaml` tại root. Chạy `docker compose up -d db` từ root để bật database này.
+
 ```powershell
 cd apps/backend
 python -m pip install -r requirements.txt
@@ -52,7 +56,7 @@ Cấu hình Web Service với các giá trị sau:
 - Root Directory: `apps/backend`
 - Build Command: `./render-build.sh`
 - Start Command: `python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-- Health Check Path: `/api/v1/health/ready`
+- Health Check Path: `/api/v1/health`
 
 Build script cài dependency, chạy Alembic migration và import seed idempotent trước khi Render khởi động web process. File `.python-version` ghim runtime ở Python 3.12, cùng phiên bản với CI.
 
@@ -65,11 +69,11 @@ cd apps/backend
 python -m pytest -q
 ```
 
-Quality gate đầy đủ:
+Quality gate đầy đủ (bao gồm script quản lý ảnh R2):
 
 ```powershell
-python -m ruff format --check app migrations tests
-python -m ruff check app migrations tests
+python -m ruff format --check app migrations tests scripts
+python -m ruff check app migrations tests scripts
 python -m mypy app
 python -m pytest -q
 ```
@@ -83,3 +87,7 @@ python -m pytest -q
 - Lead status canonical là `new → contacted → qualified → closed`. Mapping legacy được khóa trong `app/modules/lead_status.py`; migration dữ liệu được thực hiện ở BE-106 và phải báo lỗi với giá trị lạ.
 
 Xem contract và ghi chú vận hành tại [`docs/02-current-implementation.md`](./docs/02-current-implementation.md).
+
+## Ảnh public trên Cloudflare R2
+
+Admin có thể upload, tìm và duyệt ảnh public qua API media. Cấu hình bucket, custom domain và các biến `R2_*` theo [hướng dẫn R2](./docs/public-images-r2.md). Chỉ bật upload trên môi trường đã đặt đủ thông tin R2; không commit access key vào repository.

@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from app.admin_repository import AdminRepository
+from app.commerce_repository import CommerceRepository
 from app.content_repository import ContentRepository
 from app.core.config import Settings
 from app.core.rate_limit import InMemoryRateLimiter
@@ -26,6 +27,7 @@ class Services:
     admin: AdminService | None
     content: ContentRepository | None
     trace: TraceService | None
+    commerce: CommerceRepository | None
 
 
 def build_services(settings: Settings, repository: Any, seed_dir: Path) -> Services:
@@ -50,4 +52,5 @@ def build_services(settings: Settings, repository: Any, seed_dir: Path) -> Servi
         admin=AdminService(AdminRepository(repository), settings.app_env) if hasattr(repository, "_engine") else None,
         content=ContentRepository(repository) if hasattr(repository, "_engine") else None,
         trace=TraceService(TraceRepository(repository), settings) if hasattr(repository, "_engine") else None,
+        commerce=CommerceRepository(repository) if hasattr(repository, "_engine") else None,
     )

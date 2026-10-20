@@ -126,6 +126,126 @@ def test_submission_idempotency_is_safe_under_concurrency():
     assert len(set(stored_ids)) == 1
 
 
+def test_assisted_commerce_quote_acceptance_and_order_state():
+    app = create_app(
+        Settings(app_env="test", database_url=_psycopg_url(), receipt_secret="integration-secret"),
+        SqlAlchemyRepository(),
+    )
+    with TestClient(app) as client:
+        request = client.post(
+            "/api/submissions",
+            json={
+                "kind": "pre-order",
+                "payload": {
+                    "schemaVersion": 2,
+                    "name": "Commerce Test",
+                    "email": "commerce@example.com",
+                    "phone": "0900000000",
+                    "zalo": "0900000000",
+                    "policyConsent": True,
+                    "deliveryMethod": "SHIP",
+                    "paymentPreference": "COD_AFTER_CONFIRMATION",
+                    "shippingAddress": {
+                        "recipientName": "Commerce Test",
+                        "recipientPhone": "0900000000",
+                        "province": "Hà Nội",
+                        "district": "Ba Đình",
+                        "ward": "Điện Biên",
+                        "street": "1 Đường ABC",
+                        "country": "VN",
+                    },
+                    "items": [{"productId": "classic", "variantId": "daily-box", "quantity": 2}],
+                },
+            },
+            headers={"Idempotency-Key": "commerce-integration-001"},
+        )
+        assert request.status_code == 200
+        receipt = request.json()["data"]
+        request_id = receipt["id"]
+        token = receipt["receiptToken"]
+        assert client.get(f"/api/submissions/{request_id}?receiptToken={token}").json()["data"]["quote"] is None
+        login = client.post(
+            "/api/v1/auth/login", json={"email": "admin@senova.test", "password": "Very-Secure-Password-2026"}
+        )
+        assert login.status_code == 200
+        csrf = client.cookies.get(CSRF_COOKIE)
+        quote_payload = {
+            "unitPrices": {"classic:daily-box": 150000},
+            "shippingAmount": 30000,
+            "stockConfirmed": True,
+            "note": "Giao trong tuần tới",
+            "expiresDays": 7,
+        }
+        assert client.post(f"/api/v1/admin/submissions/{request_id}/quote", json=quote_payload).status_code == 403
+        quote_response = client.post(
+            f"/api/v1/admin/submissions/{request_id}/quote",
+            json=quote_payload,
+            headers={"X-CSRF-Token": csrf},
+        )
+        assert quote_response.status_code == 200
+        quote = quote_response.json()["data"]
+        assert quote["totalAmount"] == 330000
+        assert quote["items"][0]["lineTotal"] == 300000
+        assert client.get(f"/api/submissions/{request_id}?receiptToken={token}").json()["data"]["quote"]["version"] == 1
+        accept_payload = {"receiptToken": token, "quoteVersion": 1, "paymentMethod": "COD"}
+        assert (
+            client.post(
+                f"/api/submissions/{request_id}/accept-quote", json={**accept_payload, "quoteVersion": 2}
+            ).status_code
+            == 409
+        )
+        first = client.post(f"/api/submissions/{request_id}/accept-quote", json=accept_payload)
+        second = client.post(f"/api/submissions/{request_id}/accept-quote", json=accept_payload)
+        assert first.status_code == second.status_code == 200
+        order = first.json()["data"]
+        assert second.json()["data"]["id"] == order["id"]
+        assert order["totalAmount"] == 330000
+        assert (
+            client.post(
+                f"/api/submissions/{request_id}/accept-quote", json={**accept_payload, "paymentMethod": "BANK_TRANSFER"}
+            ).status_code
+            == 409
+        )
+        assert (
+            client.get(f"/api/submissions/{request_id}?receiptToken={token}").json()["data"]["order"]["id"]
+            == order["id"]
+        )
+        assert any(item["id"] == order["id"] for item in client.get("/api/v1/admin/orders").json()["data"])
+        assert (
+            client.patch(
+                f"/api/v1/admin/orders/{order['id']}",
+                json={"status": "delivered", "paymentStatus": "unpaid"},
+                headers={"X-CSRF-Token": csrf},
+            ).status_code
+            == 409
+        )
+        confirmed = client.patch(
+            f"/api/v1/admin/orders/{order['id']}",
+            json={"status": "confirmed", "paymentStatus": "unpaid", "note": "Đã kiểm tra hàng"},
+            headers={"X-CSRF-Token": csrf},
+        )
+        assert confirmed.status_code == 200
+        assert confirmed.json()["data"]["status"] == "confirmed"
+        notices = client.get("/api/v1/admin/notifications")
+        assert notices.status_code == 200
+        commerce_notices = [item for item in notices.json()["data"] if item["recipient"] == "commerce@example.com"]
+        assert {item["eventType"] for item in commerce_notices} == {
+            "request_received",
+            "quote_sent",
+            "quote_accepted",
+            "order_updated",
+        }
+        assert all(item["status"] == "pending" for item in commerce_notices)
+        with psycopg.connect(_psycopg_url()) as connection:
+            assert (
+                connection.execute(
+                    "SELECT count(*) FROM notification_outbox WHERE payload->>'submissionId'=%s",
+                    (request_id,),
+                ).fetchone()[0]
+                == 8
+            )
+
+
 def test_admin_auth_csrf_rbac_audit_and_session_revoke():
     repository = SqlAlchemyRepository()
     admin_repository = AdminRepository(repository)

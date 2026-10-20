@@ -202,7 +202,7 @@
 }
 
 .tvcButton:hover {
-  background: #e5be5a;
+  background: var(--senova-gold-500);
   transform: translateY(-2px);
   box-shadow: 0 6px 24px rgb(201 169 77 / 40%);
 }
@@ -331,7 +331,7 @@
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 10%);
   border-radius: 0.6rem;
-  background: #000;
+  background: var(--senova-forest-black);
   cursor: pointer;
 }
 
@@ -417,7 +417,7 @@
 .tvcProgressBar {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent-gold), #fff);
+  background: linear-gradient(90deg, var(--accent-gold), var(--senova-ivory-50));
   transition: width 0.2s linear;
 }
 

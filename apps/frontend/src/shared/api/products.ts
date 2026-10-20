@@ -48,6 +48,18 @@ export async function fetchProducts(signal?: AbortSignal): Promise<SenovaProduct
   return result.data;
 }
 
+export async function fetchProductForSelection(slug: string): Promise<SenovaProduct> {
+  const response = await fetch(`${getApiBaseUrl()}/api/v1/products/${encodeURIComponent(slug)}`, { cache: "no-store" });
+  const result = (await response.json()) as ApiResponse<SenovaProduct>;
+  if (!response.ok || !result.success || !result.data) {
+    throw new CatalogApiError(
+      result.error?.code ?? "PRODUCT_UNAVAILABLE",
+      result.error?.message ?? "Product availability could not be confirmed.",
+    );
+  }
+  return result.data;
+}
+
 export async function fetchCancellationPolicy(
   policyId: string,
   signal?: AbortSignal,

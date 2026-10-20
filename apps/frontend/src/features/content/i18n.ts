@@ -404,7 +404,16 @@ const productCopy: Record<Language, Record<ProductId, ProductCopy>> = {
 };
 
 export function getLocalizedProduct(product: SenovaProduct, language: Language): LocalizedProduct {
-  return { ...product, ...productCopy[language][product.slug] };
+  const copy = productCopy[language][product.slug];
+  return {
+    ...product,
+    ...copy,
+    priceLabel: language === "vi" ? product.priceLabel : "Price confirmed after consultation",
+    variants: product.variants.map((variant) => ({
+      ...variant,
+      note: copy.variants.find((localized) => localized.id === variant.id)?.note ?? variant.note,
+    })),
+  };
 }
 
 export function getLocalizedProducts(products: SenovaProduct[], language: Language): LocalizedProduct[] {
