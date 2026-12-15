@@ -1,4 +1,5 @@
 import { publicImageUrl, resolveTvcVideoConfig } from "@shared/utils/publicImageUrl";
+import { acquireBodyScrollLock } from "@shared/utils/scrollLock";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, Film, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 import { useLanguage } from "@app/providers/LanguageContext";
@@ -188,10 +189,9 @@ export function WebsiteEntryExperience({
   }, [enterWebsite]);
 
   useEffect(() => {
-    if (hasEntered) return;
+    if (hasEntered || suppressAudio) return;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const releaseScrollLock = acquireBodyScrollLock();
     enterButtonRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -217,10 +217,10 @@ export function WebsiteEntryExperience({
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      releaseScrollLock();
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [entryMode, enterWebsite, hasEntered, toggleTvcMute, toggleTvcPlayback]);
+  }, [entryMode, enterWebsite, hasEntered, suppressAudio, toggleTvcMute, toggleTvcPlayback]);
 
   useEffect(() => () => window.clearTimeout(exitTimerRef.current), []);
 

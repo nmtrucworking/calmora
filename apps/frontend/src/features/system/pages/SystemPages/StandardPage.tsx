@@ -2,7 +2,6 @@ import { Link } from "@app/router/RouterContext";
 import type { StandardPageContent } from "@features/content/sitePages";
 import { useLanguage } from "@app/providers/LanguageContext";
 import { useProductCatalog } from "@app/providers/ProductCatalogContext";
-import { ContentSourceBadge } from "@shared/components/ui/ContentSourceBadge";
 import { resolvePublicProduct, sortCatalogProducts } from "@features/products/utils/resolvePublicProduct";
 import { LuxuryEditorialPage } from "@shared/components/editorial/LuxuryEditorialPage";
 import { PublicEditorialPage } from "@shared/components/editorial/PublicEditorialPage";
@@ -41,9 +40,6 @@ export default function StandardPage({ content, showProducts = false }: { conten
         className="mx-auto mb-[clamp(3rem,6vh,5rem)] grid w-[min(100%-4rem,82rem)] gap-4"
         aria-label={language === "vi" ? "Sản phẩm liên quan" : "Related products"}
       >
-        <div className="flex justify-end">
-          <ContentSourceBadge mode={catalogSource === "api" ? "admin-live" : "mock-fallback"} />
-        </div>
         <div
           className={`grid gap-4 max-[760px]:grid-cols-1 ${
             activeProducts.length === 1

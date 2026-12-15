@@ -189,7 +189,7 @@ export const pageSeo: Record<string, SeoContent> = {
   },
   "/returns": {
     title: "Đổi trả | Senova by Calmora",
-    description: "Chinh sach doi tra mock cho giai doan concierge preorder Senova.",
+    description: "Chinh sach doi tra cho giai doan concierge preorder Senova.",
   },
   "/faq": {
     title: "FAQ Senova | Calmora",
@@ -201,7 +201,7 @@ export const pageSeo: Record<string, SeoContent> = {
   },
   "/account": {
     title: "Tai khoan Senova | Calmora",
-    description: "Ho so khach hang mock cho wishlist va inquiry Senova.",
+    description: "Ho so khach hang cho wishlist va inquiry Senova.",
     robots: "noindex,follow",
   },
   "/account/orders": {
@@ -211,12 +211,12 @@ export const pageSeo: Record<string, SeoContent> = {
   },
   "/account/wishlist": {
     title: "Wishlist tai khoan Senova | Calmora",
-    description: "San pham Senova da luu trong tai khoan mock.",
+    description: "San pham Senova da luu trong tai khoan.",
     robots: "noindex,follow",
   },
   "/order-status": {
     title: "Theo doi yeu cau Senova | Calmora",
-    description: "Tra cuu trang thai inquiry Senova bang ma mau.",
+    description: "Tra cuu trang thai inquiry Senova bang ma yeu cau.",
     robots: "noindex,follow",
   },
   "/journal": {

@@ -3,7 +3,6 @@ import { DarkSection } from "@shared/components/luxury/DarkSection";
 import { ImageReveal } from "@shared/components/luxury/ImageReveal";
 import { LuxuryButton } from "@shared/components/luxury/LuxuryButton";
 import { ProductStatement } from "@shared/components/luxury/ProductStatement";
-import { ContentSourceBadge } from "@shared/components/ui/ContentSourceBadge";
 import { useLanguage } from "@app/providers/LanguageContext";
 import { useProductCatalog } from "@app/providers/ProductCatalogContext";
 import { resolvePublicProduct } from "@features/products/utils/resolvePublicProduct";
@@ -34,12 +33,6 @@ export function GiftExperience({ content }: GiftExperienceProps) {
     <DarkSection className="bg-[var(--surface-dark-soft)]">
       <div className="grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] items-center gap-[clamp(1.75rem,5vw,4rem)] max-[900px]:grid-cols-1">
         <div>
-          <div className="mb-2">
-            <ContentSourceBadge
-              mode={catalogSource === "mock-fallback" ? "mock-fallback" : "hybrid-product"}
-              inverse
-            />
-          </div>
           <ProductStatement eyebrow={content.eyebrow} title={displayTitle} text={displayText} dark />
           <div className="mt-6 flex flex-wrap gap-4">
             <LuxuryButton href={content.primary.href} variant="dark">

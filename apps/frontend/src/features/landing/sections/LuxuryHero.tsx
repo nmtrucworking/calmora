@@ -2,7 +2,6 @@ import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { LuxuryButton } from "@shared/components/luxury/LuxuryButton";
 import { SectionEyebrow } from "@shared/components/luxury/SectionEyebrow";
-import { ContentSourceBadge } from "@shared/components/ui/ContentSourceBadge";
 import { useLanguage } from "@app/providers/LanguageContext";
 import { useProductCatalog } from "@app/providers/ProductCatalogContext";
 import { resolvePublicProduct, sortCatalogProducts } from "@features/products/utils/resolvePublicProduct";
@@ -16,7 +15,7 @@ type LuxuryHeroProps = {
 
 export function LuxuryHero({ content }: LuxuryHeroProps) {
   const { language } = useLanguage();
-  const { products, catalogSource, isLoading, getProductBySlug } = useProductCatalog();
+  const { products, catalogSource, getProductBySlug } = useProductCatalog();
   const petalPack = getProductBySlug("petal-pack");
   const fallbackActive = sortCatalogProducts(products)[0];
   const heroProduct = petalPack
@@ -61,16 +60,10 @@ export function LuxuryHero({ content }: LuxuryHeroProps) {
 
       <div className="relative z-10 mx-auto grid min-h-[calc(100svh-7rem)] max-w-[var(--page-max)] items-end pb-5">
         <div className="max-w-[42rem]">
-          <motion.div variants={revealVariants} className="flex flex-wrap items-center gap-2.5">
+          <motion.div variants={revealVariants}>
             <SectionEyebrow className="text-accent-gold">
               {petalPack || !heroProduct ? content.eyebrow : `${heroProduct.name} · Senova`}
             </SectionEyebrow>
-            {!isLoading ? (
-              <ContentSourceBadge
-                mode={catalogSource === "api" ? "hybrid-product" : "mock-fallback"}
-                inverse
-              />
-            ) : null}
           </motion.div>
           <motion.h1
             variants={revealVariants}

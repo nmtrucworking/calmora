@@ -2,7 +2,6 @@ import { EditorialSection } from "@shared/components/luxury/EditorialSection";
 import { ImageReveal } from "@shared/components/luxury/ImageReveal";
 import { ProductStatement } from "@shared/components/luxury/ProductStatement";
 import { RitualStep } from "@shared/components/luxury/RitualStep";
-import { ContentSourceBadge } from "@shared/components/ui/ContentSourceBadge";
 import { StaggerContainer, StaggerItem } from "@shared/components/ui/ZenMotion";
 import type { LuxuryLandingCopy } from "@features/content/luxuryCopy";
 import { productLuxuryCopy } from "@features/content/luxuryCopy";
@@ -17,10 +16,7 @@ export function TeaRitual({ content, language }: TeaRitualProps) {
   return (
     <EditorialSection className="bg-[var(--surface)]">
       <div className="grid gap-7">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <ProductStatement eyebrow={content.eyebrow} title={content.title} text={content.text} />
-          <ContentSourceBadge mode="editorial-static" />
-        </div>
+        <ProductStatement eyebrow={content.eyebrow} title={content.title} text={content.text} />
         <StaggerContainer
           className={`grid gap-5 max-[1020px]:grid-cols-2 max-[640px]:grid-cols-1 ${
             content.steps.length === 6 ? "grid-cols-3" : "grid-cols-4"

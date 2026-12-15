@@ -4,6 +4,7 @@ import { Link } from "@app/router/RouterContext";
 import { findMockBatchRecord, findMockUnitRecord } from "@features/trace/data/petalPackTraceMock";
 import styles from "./PetalPackExperience.module.css";
 import { useLanguage } from "@app/providers/LanguageContext";
+import { acquireBodyScrollLock } from "@shared/utils/scrollLock";
 
 type TraceabilitySheetProps = {
   batchCode: string;
@@ -33,8 +34,7 @@ export function TraceabilitySheet({ batchCode, traceCode, isOpen, onClose }: Tra
 
   useEffect(() => {
     if (!isOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const releaseScrollLock = acquireBodyScrollLock();
     closeButtonRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -42,7 +42,7 @@ export function TraceabilitySheet({ batchCode, traceCode, isOpen, onClose }: Tra
     };
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      releaseScrollLock();
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [isOpen, onClose]);

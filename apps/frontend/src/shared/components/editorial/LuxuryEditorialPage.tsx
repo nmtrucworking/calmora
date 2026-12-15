@@ -18,7 +18,6 @@ import {
 import { Link } from "@app/router/RouterContext";
 import { useLanguage } from "@app/providers/LanguageContext";
 import { useProductCatalog } from "@app/providers/ProductCatalogContext";
-import { ContentSourceBadge } from "@shared/components/ui/ContentSourceBadge";
 import { getImageAssetByPath } from "@features/content/imageManifest";
 import { resolvePublicProduct, sortCatalogProducts } from "@features/products/utils/resolvePublicProduct";
 import styles from "./LuxuryEditorialPage.module.css";
@@ -130,10 +129,7 @@ export function LuxuryEditorialPage({
     <article className={styles.page} data-variant={variant}>
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
-          <div className="mb-2 flex flex-wrap items-center gap-2">
-            <p className={styles.eyebrow}>{eyebrow}</p>
-            <ContentSourceBadge mode="editorial-static" inverse />
-          </div>
+          <p className={styles.eyebrow}>{eyebrow}</p>
           <h1>{title}</h1>
           <p className={styles.heroDescription}>{description}</p>
         </div>
@@ -215,12 +211,7 @@ export function LuxuryEditorialPage({
         activeProducts.length > 0 ? (
           <section className={styles.productEdit}>
             <header>
-              <div>
-                <p className={styles.eyebrow}>{copy.editEyebrow}</p>
-                <div className="mt-2">
-                  <ContentSourceBadge mode={catalogSource === "api" ? "admin-live" : "mock-fallback"} />
-                </div>
-              </div>
+              <p className={styles.eyebrow}>{copy.editEyebrow}</p>
               <h2>{copy.editTitle}</h2>
             </header>
             <div

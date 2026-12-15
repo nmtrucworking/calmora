@@ -9,6 +9,7 @@ import styles from "./PetalPackExperience.module.css";
 import { useLanguage } from "@app/providers/LanguageContext";
 import { getLocalizedProduct } from "@features/content/i18n";
 import { publicImageUrl } from "@shared/utils/publicImageUrl";
+import { acquireBodyScrollLock } from "@shared/utils/scrollLock";
 
 const ASSET_ROOT = "/assets/UX/petal-pack";
 const SCENE_IMAGES = ["FM.png", "touch.png", "open.png", "sense.png", "brew.png", "wait.png", "enjoy.png"];
@@ -139,14 +140,9 @@ export function PetalPackExperience({
   useEffect(() => {
     const background = backgroundAudioRef.current;
     const story = storyAudioRef.current;
-    const previousBodyOverflow = document.body.style.overflow;
-    const previousBodyOverscroll = document.body.style.overscrollBehavior;
-    const previousHtmlOverflow = document.documentElement.style.overflow;
 
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-    document.body.style.overflow = "hidden";
-    document.body.style.overscrollBehavior = "none";
-    document.documentElement.style.overflow = "hidden";
+    const releaseScrollLock = acquireBodyScrollLock({ lockHtml: true, disableOverscroll: true });
 
     SCENE_IMAGES.forEach((filename) => {
       const image = new Image();
@@ -156,9 +152,7 @@ export function PetalPackExperience({
       if (aromaAdvanceRef.current) window.clearTimeout(aromaAdvanceRef.current);
       background?.pause();
       story?.pause();
-      document.body.style.overflow = previousBodyOverflow;
-      document.body.style.overscrollBehavior = previousBodyOverscroll;
-      document.documentElement.style.overflow = previousHtmlOverflow;
+      releaseScrollLock();
     };
   }, []);
 

@@ -1,7 +1,6 @@
 import { EditorialSection } from "@shared/components/luxury/EditorialSection";
 import { ImageReveal } from "@shared/components/luxury/ImageReveal";
 import { ProductStatement } from "@shared/components/luxury/ProductStatement";
-import { ContentSourceBadge } from "@shared/components/ui/ContentSourceBadge";
 import { StaggerContainer, StaggerItem } from "@shared/components/ui/ZenMotion";
 import { useLanguage } from "@app/providers/LanguageContext";
 import { useProductCatalog } from "@app/providers/ProductCatalogContext";
@@ -40,11 +39,6 @@ export function SignatureProduct({ content }: SignatureProductProps) {
           loading="eager"
         />
         <div>
-          <div className="mb-2">
-            <ContentSourceBadge
-              mode={catalogSource === "mock-fallback" ? "mock-fallback" : "hybrid-product"}
-            />
-          </div>
           <ProductStatement eyebrow={content.eyebrow} title={displayTitle} text={displayText} />
           <StaggerContainer className="mt-6 grid gap-2" staggerDelay={0.08}>
             {content.steps.map((step, index) => (

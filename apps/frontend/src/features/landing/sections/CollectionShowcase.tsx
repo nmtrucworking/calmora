@@ -2,7 +2,6 @@ import { ArrowRight } from "lucide-react";
 import { EditorialSection } from "@shared/components/luxury/EditorialSection";
 import { LuxuryButton } from "@shared/components/luxury/LuxuryButton";
 import { ProductStatement } from "@shared/components/luxury/ProductStatement";
-import { ContentSourceBadge } from "@shared/components/ui/ContentSourceBadge";
 import { StaggerContainer, StaggerItem } from "@shared/components/ui/ZenMotion";
 import type { LuxuryLandingCopy } from "@features/content/luxuryCopy";
 import type { Language } from "@app/providers/LanguageContext";
@@ -44,11 +43,6 @@ export function CollectionShowcase({ content, language }: CollectionShowcaseProp
       <div className="grid gap-8">
         <div className="grid grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)] gap-6 max-[900px]:grid-cols-1">
           <div>
-            <div className="mb-2">
-              <ContentSourceBadge
-                mode={catalogSource === "api" ? "admin-live" : "mock-fallback"}
-              />
-            </div>
             <ProductStatement eyebrow={content.eyebrow} title={content.title} text={content.text} />
           </div>
           <div className="self-end justify-self-end max-[900px]:justify-self-start">
@@ -89,20 +83,9 @@ export function CollectionShowcase({ content, language }: CollectionShowcaseProp
                   </div>
                   <div className="grid content-between gap-5 p-5">
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-[0.68rem] font-[650] uppercase tracking-[0.2em] text-accent-strong">
-                          {product.role}
-                        </span>
-                        <ContentSourceBadge
-                          mode={
-                            catalogSource === "mock-fallback"
-                              ? "mock-fallback"
-                              : product.hasEditorialTemplate
-                                ? "hybrid-product"
-                                : "admin-live"
-                          }
-                        />
-                      </div>
+                      <span className="text-[0.68rem] font-[650] uppercase tracking-[0.2em] text-accent-strong">
+                        {product.role}
+                      </span>
                       <h3 className="mt-2 mb-0 font-display text-[clamp(1.35rem,2.1vw,1.9rem)] font-[430] leading-[1.08] text-primary-strong">
                         {product.name}
                       </h3>

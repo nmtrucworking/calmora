@@ -8,6 +8,7 @@ import { useRouter } from "@app/router/RouterState";
 import { getLocalizedProduct } from "@features/content/i18n";
 import { publicImageUrl } from "@shared/utils/publicImageUrl";
 import { cx } from "@shared/utils/classNames";
+import { acquireBodyScrollLock } from "@shared/utils/scrollLock";
 
 export function CartPopover() {
   const { language } = useLanguage();
@@ -37,14 +38,8 @@ export function CartPopover() {
 
   // Prevent background scroll when cart drawer is open
   useEffect(() => {
-    if (isCartOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
+    if (!isCartOpen) return;
+    return acquireBodyScrollLock();
   }, [isCartOpen]);
 
   if (!isCartOpen) return null;

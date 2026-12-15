@@ -14,7 +14,6 @@ import { ImageStatusLabel } from "@shared/components/media/ImageStatusLabel";
 import { ResponsiveImage } from "@shared/components/media/ResponsiveImage";
 import { productTrustItems, servicePromise, trustStatusLabel } from "@features/content/trustContent";
 import { useInquiryBag } from "@app/providers/InquiryBagContext";
-import { ContentSourceBadge } from "@shared/components/ui/ContentSourceBadge";
 import { publicImageUrl } from "@shared/utils/publicImageUrl";
 import {
   resolvePublicProduct,
@@ -166,13 +165,7 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
 
           <div className="mt-4 grid grid-cols-[minmax(0,1fr)_minmax(0,0.82fr)] items-center gap-[clamp(1.5rem,3.5vw,3rem)] max-[900px]:grid-cols-1">
             <div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <SectionEyebrow className="text-accent-gold">{product.eyebrow}</SectionEyebrow>
-                <ContentSourceBadge
-                  mode={catalogSource === "api" ? "admin-live" : "mock-fallback"}
-                  inverse
-                />
-              </div>
+              <SectionEyebrow className="text-accent-gold">{product.eyebrow}</SectionEyebrow>
               <h1 className="mt-3 mb-0 max-w-[14ch] font-display text-[clamp(1.75rem,3.2vw,2.5rem)] font-[380] leading-[1.08]">
                 {product.name}
               </h1>
@@ -265,17 +258,6 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
       <EditorialSection>
         <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-[clamp(2rem,6vw,5rem)] max-[900px]:grid-cols-1">
           <div>
-            <div className="mb-2">
-              <ContentSourceBadge
-                mode={
-                  catalogSource === "mock-fallback"
-                    ? "mock-fallback"
-                    : product.hasEditorialTemplate
-                      ? "hybrid-product"
-                      : "admin-live"
-                }
-              />
-            </div>
             <ProductStatement eyebrow={product.role} title={product.tagline} text={product.shortDescription} />
           </div>
           <div className="grid gap-5">
@@ -290,9 +272,6 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
       </EditorialSection>
 
       <EditorialSection className="bg-[var(--surface)]">
-        <div className="mb-4 flex justify-end">
-          <ContentSourceBadge mode="editorial-static" />
-        </div>
         <div className="grid grid-cols-2 gap-6 max-[900px]:grid-cols-1">
           <section className="border border-border bg-[var(--surface-paper)] p-6">
             <SectionEyebrow>{copy.included}</SectionEyebrow>
@@ -324,14 +303,11 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
       </EditorialSection>
 
       <EditorialSection>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <ProductStatement
-            eyebrow={language === "vi" ? "Bằng chứng & trạng thái" : "Evidence & status"}
-            title={language === "vi" ? "Thông tin được công bố theo mức độ xác nhận." : "Information is published with an explicit confidence level."}
-            text={language === "vi" ? "Các chi tiết đang kiểm chứng hoặc hoàn thiện không được trình bày như cam kết thương mại cuối cùng." : "Items under validation or development are not presented as final commercial claims."}
-          />
-          <ContentSourceBadge mode="editorial-static" />
-        </div>
+        <ProductStatement
+          eyebrow={language === "vi" ? "Bằng chứng & trạng thái" : "Evidence & status"}
+          title={language === "vi" ? "Thông tin được công bố theo mức độ xác nhận." : "Information is published with an explicit confidence level."}
+          text={language === "vi" ? "Các chi tiết đang kiểm chứng hoặc hoàn thiện không được trình bày như cam kết thương mại cuối cùng." : "Items under validation or development are not presented as final commercial claims."}
+        />
         <div className="mt-9 grid grid-cols-2 gap-px border border-border bg-border max-[720px]:grid-cols-1">
           {trustItems.map((item) => (
             <article key={item.id} className="bg-[var(--surface-paper)] p-6">
@@ -354,10 +330,7 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
       </EditorialSection>
 
       <EditorialSection>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <ProductStatement eyebrow={copy.ritual} title={product.tagline} text={product.culturalNote} />
-          <ContentSourceBadge mode="editorial-static" />
-        </div>
+        <ProductStatement eyebrow={copy.ritual} title={product.tagline} text={product.culturalNote} />
         <div
           className={`mt-7 grid gap-5 max-[1000px]:grid-cols-2 max-[620px]:grid-cols-1 ${
             product.experienceSteps.length === 3 || product.experienceSteps.length === 6
@@ -384,10 +357,7 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
           <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-6 border border-border bg-[var(--surface-paper)] p-6 max-[900px]:grid-cols-1">
             <QrCode aria-hidden="true" className="h-10 w-10 text-accent-strong" />
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <SectionEyebrow>{copy.culturalStory}</SectionEyebrow>
-                <ContentSourceBadge mode="editorial-static" />
-              </div>
+              <SectionEyebrow>{copy.culturalStory}</SectionEyebrow>
               <h2 className="mt-3 mb-0 font-display text-[clamp(1.6rem,3.2vw,2.4rem)] font-[430] text-text">
                 {copy.qrTitle}
               </h2>
@@ -406,18 +376,15 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
 
       {relatedProducts.length > 0 ? (
         <EditorialSection>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <ProductStatement
-              eyebrow={copy.related}
-              title={language === "vi" ? "Những nhịp còn lại đang công khai trong hệ Senova." : "Other published expressions in Senova."}
-              text={
-                language === "vi"
-                  ? "Chỉ hiển thị các sản phẩm đang ở trạng thái Hoạt động trong Quản trị."
-                  : "Showing only products currently marked Active in Admin."
-              }
-            />
-            <ContentSourceBadge mode={catalogSource === "api" ? "admin-live" : "mock-fallback"} />
-          </div>
+          <ProductStatement
+            eyebrow={copy.related}
+            title={language === "vi" ? "Những nhịp còn lại trong hệ Senova." : "Other expressions in Senova."}
+            text={
+              language === "vi"
+                ? "Khám phá các cấu hình khác cho nhịp trà hằng ngày, nghi thức mở búp sen hoặc hộp quà trao tặng."
+                : "Explore complementary configurations for daily rituals, whole-bud brewing, or curated gifting."
+            }
+          />
           <div
             className={`mt-8 grid gap-5 max-[760px]:grid-cols-1 ${
               relatedProducts.length === 1 ? "max-w-[34rem] grid-cols-1" : "grid-cols-2"

@@ -14,7 +14,6 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { imageManifest } from "@features/content/imageManifest";
 import { ResponsiveImage } from "@shared/components/media/ResponsiveImage";
 import { SectionHeading } from "@shared/components/ui/SectionHeading";
-import { ContentSourceBadge } from "@shared/components/ui/ContentSourceBadge";
 import { useLanguage } from "@app/providers/LanguageContext";
 import { useProductCatalog } from "@app/providers/ProductCatalogContext";
 import { resolvePublicProduct } from "@features/products/utils/resolvePublicProduct";
@@ -110,12 +109,9 @@ export default function StoryPage() {
     <div className="pb-20">
       <header className="grid min-h-[calc(76svh-5rem)] content-center py-12 max-[760px]:min-h-[65svh] max-[760px]:py-8">
         <div className="max-w-[46rem]">
-          <div className="mb-3 flex flex-wrap items-center gap-2.5">
-            <p className="m-0 text-[0.68rem] font-[700] uppercase tracking-[0.24em] text-accent-strong">
-              {content.kicker}
-            </p>
-            <ContentSourceBadge mode="editorial-static" />
-          </div>
+          <p className="mb-3 m-0 text-[0.68rem] font-[700] uppercase tracking-[0.24em] text-accent-strong">
+            {content.kicker}
+          </p>
           <SectionHeading
             eyebrow={content.eyebrow}
             title={content.title}
@@ -244,21 +240,16 @@ export default function StoryPage() {
       {/* The Three Pillars Section: Giữ — Mở — Trao (hides pillars whose products are moved to Draft) */}
       {visiblePillars.length > 0 ? (
         <section className="mt-12 border-t border-border pt-12">
-          <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-[36rem]">
-              <span className="text-[0.62rem] font-[700] uppercase tracking-[0.22em] text-accent-gold">
-                SEN / 03 PILLARS
-              </span>
-              <h2 className="mt-2 mb-0 font-display text-[clamp(1.5rem,2.5vw,2.05rem)] font-[400] text-primary-strong">
-                {content.pillarTitle}
-              </h2>
-              <p className="mt-2 mb-0 text-[0.84rem] leading-relaxed text-text-muted">
-                {content.pillarSubtitle}
-              </p>
-            </div>
-            <ContentSourceBadge
-              mode={catalogSource === "mock-fallback" ? "mock-fallback" : "hybrid-product"}
-            />
+          <div className="mb-7 max-w-[36rem]">
+            <span className="text-[0.62rem] font-[700] uppercase tracking-[0.22em] text-accent-gold">
+              SEN / 03 PILLARS
+            </span>
+            <h2 className="mt-2 mb-0 font-display text-[clamp(1.5rem,2.5vw,2.05rem)] font-[400] text-primary-strong">
+              {content.pillarTitle}
+            </h2>
+            <p className="mt-2 mb-0 text-[0.84rem] leading-relaxed text-text-muted">
+              {content.pillarSubtitle}
+            </p>
           </div>
 
           <div

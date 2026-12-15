@@ -12,7 +12,6 @@ import { Link } from "@app/router/RouterContext";
 import { getImageAssetByPath } from "@features/content/imageManifest";
 import { ResponsiveImage } from "@shared/components/media/ResponsiveImage";
 import { ImageStatusLabel } from "@shared/components/media/ImageStatusLabel";
-import { ContentSourceBadge } from "@shared/components/ui/ContentSourceBadge";
 import {
   resolvePublicProduct,
   sortCatalogProducts,
@@ -27,14 +26,13 @@ const pillarIcons = {
 
 export default function ProductsPage() {
   const { language } = useLanguage();
-  const { products, catalogSource, isLoading } = useProductCatalog();
+  const { products, catalogSource } = useProductCatalog();
   const activeProducts = sortCatalogProducts(products).map((item) =>
     resolvePublicProduct(item, language, catalogSource),
   );
   const featuredProduct =
     activeProducts.find((item) => item.slug === "petal-pack") ?? activeProducts[0];
   const featuredAsset = featuredProduct ? getImageAssetByPath(featuredProduct.image) : undefined;
-  const catalogBadgeMode = catalogSource === "api" ? "admin-live" : "mock-fallback";
 
   const copy = {
     vi: {
@@ -45,8 +43,8 @@ export default function ProductsPage() {
           : `${featuredProduct.name} dẫn dắt danh mục Senova hiện tại.`
         : "Danh mục sản phẩm đang ở chế độ bản nháp.",
       text: featuredProduct
-        ? "Danh mục dưới đây hiển thị trực tiếp các sản phẩm đang ở trạng thái Hoạt động trong Quản trị. Khi một sản phẩm được chuyển về Bản nháp hoặc Lưu trữ, sản phẩm và các khối nội dung đi kèm sẽ tự động ẩn đi."
-        : "Hiện chưa có sản phẩm nào ở trạng thái Hoạt động công khai. Bạn có thể kích hoạt lại sản phẩm từ trang Quản trị (/admin/products) hoặc liên hệ đội ngũ Senova để nhận tư vấn.",
+        ? "Mỗi tạo tác Senova kết nối búp sen An Giang, trà xanh Lâm Đồng cùng Liên Trà Hoà Thức — phục vụ cả khoảnh khắc tĩnh tại cá nhân lẫn nghệ thuật quà tặng đương đại."
+        : "Danh mục sản phẩm đang được đội ngũ Senova hoàn thiện. Vui lòng liên hệ để nhận tư vấn cấu hình riêng.",
       signature: featuredProduct?.slug === "petal-pack" ? "Sản phẩm chủ đạo" : "Sản phẩm tiêu điểm",
       explore: "Khám phá",
       preorder: "Đặt trước",
@@ -66,8 +64,8 @@ export default function ProductsPage() {
           : `${featuredProduct.name} anchors the active Senova collection.`
         : "All products are currently in draft mode.",
       text: featuredProduct
-        ? "This catalogue renders active products synced from Admin. Moving any product to Draft or Archived immediately hides it and its associated content blocks from public pages."
-        : "No products are currently marked Active for public display. Publish a product in Admin (/admin/products) or contact Senova for private consultation.",
+        ? "Each Senova expression pairs An Giang lotus buds, Lam Dong green tea, and Liên Trà Hoà Thức for quiet personal moments and contemporary gifting."
+        : "Our product catalogue is currently being curated. Contact Senova for private consultation.",
       signature: featuredProduct?.slug === "petal-pack" ? "Signature product" : "Featured product",
       explore: "Explore",
       preorder: "Pre-order",
@@ -113,10 +111,7 @@ export default function ProductsPage() {
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(16,26,22,0.94)_0%,rgba(16,26,22,0.7)_48%,rgba(16,26,22,0.18)_100%)]" />
         <div className="relative z-10 mx-auto grid min-h-[20rem] max-w-[var(--page-max)] items-end">
           <div className="max-w-[42rem]">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <SectionEyebrow className="text-accent-gold">{copy.eyebrow}</SectionEyebrow>
-              {!isLoading ? <ContentSourceBadge mode={catalogBadgeMode} inverse /> : null}
-            </div>
+            <SectionEyebrow className="text-accent-gold">{copy.eyebrow}</SectionEyebrow>
             <h1 className="mt-3 mb-0 font-display text-[clamp(1.75rem,3.2vw,2.5rem)] font-[380] leading-[1.08]">
               {copy.title}
             </h1>
@@ -155,17 +150,6 @@ export default function ProductsPage() {
               loading="eager"
             />
             <div>
-              <div className="mb-2 flex flex-wrap items-center gap-2">
-                <ContentSourceBadge
-                  mode={
-                    catalogSource === "mock-fallback"
-                      ? "mock-fallback"
-                      : featuredProduct.hasEditorialTemplate
-                        ? "hybrid-product"
-                        : "admin-live"
-                  }
-                />
-              </div>
               <ProductStatement eyebrow={copy.signature} title={featuredProduct.name} text={featuredProduct.description} />
               <div className="mt-6 grid gap-2.5">
                 {featuredProduct.highlights.map((highlight) => (
@@ -182,22 +166,19 @@ export default function ProductsPage() {
       {activeProducts.length > 0 ? (
         <EditorialSection className="bg-[var(--surface)]">
           <div className="grid gap-8">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <ProductStatement
-                eyebrow={copy.compare}
-                title={
-                  language === "vi"
-                    ? `${activeProducts.length} dòng sản phẩm đang công khai.`
-                    : `${activeProducts.length} active product ${activeProducts.length === 1 ? "line" : "lines"} published.`
-                }
-                text={
-                  language === "vi"
-                    ? "Tên, vai trò, giá hiển thị, ảnh và trạng thái xuất bản được đồng bộ từ Quản trị; sản phẩm ở trạng thái Bản nháp được ẩn tự động."
-                    : "Name, role, price label, imagery and publish status sync from Admin; Draft items are automatically hidden."
-                }
-              />
-              <ContentSourceBadge mode={catalogBadgeMode} />
-            </div>
+            <ProductStatement
+              eyebrow={copy.compare}
+              title={
+                language === "vi"
+                  ? "Ba nhịp Giữ — Mở — Trao trong hệ sinh thái Senova."
+                  : "Keep — Open — Share across the Senova collection."
+              }
+              text={
+                language === "vi"
+                  ? "Mỗi dòng sản phẩm đảm nhận một khoảnh khắc thưởng trà riêng, từ nếp trà hằng ngày đến nghi thức búp sen và hộp quà trao tặng."
+                  : "Each expression serves a distinct tea moment, from daily quietude to the whole-bud ritual and curated gifting."
+              }
+            />
             <div className={gridClass}>
               {activeProducts.map((product) => {
                 const asset = getImageAssetByPath(product.image);
@@ -228,20 +209,9 @@ export default function ProductsPage() {
                     </div>
                     <div className="grid gap-5 p-5">
                       <div>
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-[0.68rem] font-[650] uppercase tracking-[0.2em] text-accent-strong">
-                            {product.role}
-                          </span>
-                          <ContentSourceBadge
-                            mode={
-                              catalogSource === "mock-fallback"
-                                ? "mock-fallback"
-                                : product.hasEditorialTemplate
-                                  ? "hybrid-product"
-                                  : "admin-live"
-                            }
-                          />
-                        </div>
+                        <span className="text-[0.68rem] font-[650] uppercase tracking-[0.2em] text-accent-strong">
+                          {product.role}
+                        </span>
                         <h2 className="mt-2 mb-0 font-display text-[clamp(1.35rem,2.1vw,1.9rem)] font-[430] leading-[1.08] text-text">
                           {product.name}
                         </h2>
@@ -265,14 +235,11 @@ export default function ProductsPage() {
       {activeProducts.length > 0 ? (
         <EditorialSection>
           <div className="grid gap-8">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <ProductStatement
-                eyebrow={craftsmanshipPillars[language].eyebrow}
-                title={craftsmanshipPillars[language].title}
-                text={craftsmanshipPillars[language].subtitle}
-              />
-              <ContentSourceBadge mode="editorial-static" />
-            </div>
+            <ProductStatement
+              eyebrow={craftsmanshipPillars[language].eyebrow}
+              title={craftsmanshipPillars[language].title}
+              text={craftsmanshipPillars[language].subtitle}
+            />
             <div className="grid grid-cols-2 gap-6 max-[850px]:grid-cols-1">
               {craftsmanshipPillars[language].pillars.map((pillar) => {
                 const Icon = pillarIcons[pillar.iconName];

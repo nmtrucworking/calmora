@@ -10,6 +10,7 @@ import { cx } from "@shared/utils/classNames";
 import styles from "./SiteLayout.module.css";
 import { useInquiryBag } from "@app/providers/InquiryBagContext";
 import { CartPopover } from "@features/commerce/components/CartPopover";
+import { acquireBodyScrollLock } from "@shared/utils/scrollLock";
 
 type SiteLayoutProps = {
   children: ReactNode;
@@ -63,12 +64,9 @@ export function SiteLayout({
   }, [isLanding]);
 
   useEffect(() => {
-    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    if (!isMenuOpen) return;
 
-    if (!isMenuOpen) return () => {
-      document.body.style.overflow = "";
-    };
-
+    const releaseScrollLock = acquireBodyScrollLock();
     const drawer = mobileNavigationRef.current;
     const focusable = drawer?.querySelectorAll<HTMLElement>(
       'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
@@ -97,7 +95,7 @@ export function SiteLayout({
     document.addEventListener("keydown", onKeyDown);
 
     return () => {
-      document.body.style.overflow = "";
+      releaseScrollLock();
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [isMenuOpen]);

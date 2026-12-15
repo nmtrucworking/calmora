@@ -114,7 +114,7 @@ export const services: Record<string, ServiceContent> = {
     eyebrow: "Private tasting",
     title: "Dat mot khoang thu tra rieng cho nhom nho.",
     description:
-      "UI booking mock cho tasting ca nhan, doi tac hoac su kien nho, tap trung vao nghi thuc mo - pha - ke chuyen.",
+      "Dat lich tasting cho ca nhan, doi tac hoac su kien nho, tap trung vao nghi thuc mo - pha - ke chuyen.",
     ctaLabel: "Yeu cau lich tasting",
     ctaHref: "/order-request?intent=private-tasting",
     blocks: [
@@ -141,7 +141,7 @@ export const policies: Record<string, PolicyContent> = {
     path: "/returns",
     eyebrow: "Returns",
     title: "Doi tra can duoc xu ly binh tinh va ro rang.",
-    description: "Trang chinh sach mock cho giai doan preorder, uu tien lien he concierge truoc khi xu ly.",
+    description: "Chinh sach ho tro cho giai doan preorder, uu tien lien he concierge truoc khi xu ly.",
     blocks: [
       { title: "San pham loi", text: "Ghi nhan hinh anh, ma lo va tinh trang dong goi de duoc ho tro." },
       { title: "Gift Set", text: "Don ca nhan hoa se duoc xac nhan dieu kien doi tra truoc khi san xuat." },

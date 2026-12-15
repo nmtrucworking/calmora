@@ -1,6 +1,5 @@
 import { DarkSection } from "@shared/components/luxury/DarkSection";
 import { ProductStatement } from "@shared/components/luxury/ProductStatement";
-import { ContentSourceBadge } from "@shared/components/ui/ContentSourceBadge";
 import { StaggerContainer, StaggerItem } from "@shared/components/ui/ZenMotion";
 import type { LuxuryLandingCopy } from "@features/content/luxuryCopy";
 
@@ -13,9 +12,6 @@ export function CulturalMaterial({ content }: CulturalMaterialProps) {
     <DarkSection>
       <div className="grid grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)] gap-[clamp(1.75rem,5vw,4rem)] max-[900px]:grid-cols-1">
         <div>
-          <div className="mb-2">
-            <ContentSourceBadge mode="editorial-static" inverse />
-          </div>
           <ProductStatement eyebrow={content.eyebrow} title={content.title} text={content.text} dark />
         </div>
         <StaggerContainer className="grid gap-3" staggerDelay={0.08}>

@@ -4,7 +4,6 @@ import { useProductCatalog } from "@app/providers/ProductCatalogContext";
 import { productTrustItems, trustStatusLabel } from "@features/content/trustContent";
 import { EditorialSection } from "@shared/components/luxury/EditorialSection";
 import { ProductStatement } from "@shared/components/luxury/ProductStatement";
-import { ContentSourceBadge } from "@shared/components/ui/ContentSourceBadge";
 
 const statusIcon = {
   confirmed: CheckCircle2,
@@ -33,10 +32,7 @@ export function ProductProof({ language }: { language: Language }) {
 
   return (
     <EditorialSection className="bg-[var(--page-bg)]">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <ProductStatement {...heading} />
-        <ContentSourceBadge mode="editorial-static" />
-      </div>
+      <ProductStatement {...heading} />
       <div className="mt-7 grid grid-cols-3 gap-px border border-border bg-border max-[980px]:grid-cols-2 max-[640px]:grid-cols-1">
         {visibleItems.map((item) => {
           const Icon = statusIcon[item.status];
