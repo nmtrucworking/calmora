@@ -315,7 +315,7 @@ export const standardPages: Record<string, StandardPageContent> = {
       title: "Bước vào Liên Trà Hoà Thức theo nhịp sống của bạn",
       text: "Petal Pack mở trọn sáu thức giao hoà; Classic giữ hương sen cho nhịp thường nhật; Gift Set trao gửi trọn vẹn câu chuyện văn hoá.",
       primary: { label: "Khám phá bộ sản phẩm", href: "/products" },
-      secondary: { label: "Mở Liên Trà Hoà Thức (QR)", href: "/experience/petal-pack" },
+      secondary: { label: "Đặt trước Petal Pack", href: "/order-request?product=petal-pack" },
     },
     seo: pageSeo["/ritual"],
   },

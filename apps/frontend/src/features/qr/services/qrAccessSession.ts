@@ -142,10 +142,24 @@ function safeRemoveItem(key: string): void {
   memoryStorage.delete(key);
 }
 
+export function saveTraceCodeAccess(code: string, batchCode?: string, now = Date.now()): void {
+  const normCode = code.trim().toUpperCase();
+  if (!normCode) return;
+  const payload = JSON.stringify({ expiresAt: now + MAX_TICKET_AGE_MS });
+  safeSetItem(`senova_trace_access_${normCode}`, payload);
+  if (batchCode) {
+    const normBatch = batchCode.trim().toUpperCase();
+    if (normBatch) {
+      safeSetItem(`senova_trace_access_${normBatch}`, payload);
+    }
+  }
+}
+
 export function saveQrAccessGrant(grant: QrAccessGrant): void {
   const key = `senova_qr_access_${grant.productSlug}`;
   safeSetItem(key, JSON.stringify(grant));
   safeSetItem("senova_qr_active_product", grant.productSlug);
+  saveTraceCodeAccess(grant.code, grant.batchCode, grant.grantedAt);
 }
 
 export function getStoredQrAccessGrant(productSlug?: string, now = Date.now()): QrAccessGrant | null {
@@ -182,13 +196,87 @@ export function clearQrAccess(productSlug?: string): void {
       safeRemoveItem(`senova_qr_access_${active}`);
       safeRemoveItem("senova_qr_active_product");
     }
+    for (const slug of ["petal-pack", "gift-set", "classic"]) {
+      safeRemoveItem(`senova_qr_access_${slug}`);
+    }
+    for (const key of Array.from(memoryStorage.keys())) {
+      if (key.startsWith("senova_trace_access_")) {
+        safeRemoveItem(key);
+      }
+    }
+    try {
+      if (typeof window !== "undefined" && window.sessionStorage) {
+        const toRemove: string[] = [];
+        for (let i = 0; i < window.sessionStorage.length; i++) {
+          const k = window.sessionStorage.key(i);
+          if (k && k.startsWith("senova_trace_access_")) {
+            toRemove.push(k);
+          }
+        }
+        toRemove.forEach((k) => window.sessionStorage.removeItem(k));
+      }
+    } catch {
+      // sessionStorage unavailable
+    }
   }
+}
+
+export function hasValidTraceCodeAccess(
+  targetCode: string | undefined,
+  searchString: string,
+  now = Date.now(),
+): boolean {
+  const normTarget = (targetCode ?? "").trim().toUpperCase();
+  if (!normTarget) return false;
+
+  if (searchString) {
+    const params = new URLSearchParams(searchString);
+    const ticket = params.get("ticket");
+    if (ticket) {
+      const verification = verifyQrAccessTicket(ticket, undefined, now);
+      if (verification.valid && verification.grant) {
+        saveQrAccessGrant(verification.grant);
+        if (
+          verification.grant.code.toUpperCase() === normTarget ||
+          verification.grant.batchCode.toUpperCase() === normTarget
+        ) {
+          return true;
+        }
+      }
+    }
+  }
+
+  const rawTrace = safeGetItem(`senova_trace_access_${normTarget}`);
+  if (rawTrace) {
+    try {
+      const parsed = JSON.parse(rawTrace) as { expiresAt: number };
+      if (now <= parsed.expiresAt) {
+        return true;
+      }
+      safeRemoveItem(`senova_trace_access_${normTarget}`);
+    } catch {
+      safeRemoveItem(`senova_trace_access_${normTarget}`);
+    }
+  }
+
+  for (const slug of ["petal-pack", "gift-set", "classic"]) {
+    const grant = getStoredQrAccessGrant(slug, now);
+    if (
+      grant &&
+      (grant.code.toUpperCase() === normTarget || grant.batchCode.toUpperCase() === normTarget)
+    ) {
+      return true;
+    }
+  }
+
+  return false;
 }
 
 export function hasValidQrAccess(
   productSlug: string | undefined,
   searchString: string,
   now = Date.now(),
+  options?: { requireUrlTicket?: boolean },
 ): { hasAccess: boolean; grant: QrAccessGrant | null } {
   if (!productSlug) {
     return { hasAccess: false, grant: null };
@@ -207,7 +295,11 @@ export function hasValidQrAccess(
     }
   }
 
-  // 2. Check session storage grant
+  if (options?.requireUrlTicket) {
+    return { hasAccess: false, grant: null };
+  }
+
+  // 2. Check session storage grant (for secondary post-ritual routes such as /feedback/:slug)
   const stored = getStoredQrAccessGrant(productSlug, now);
   if (stored) {
     return { hasAccess: true, grant: stored };

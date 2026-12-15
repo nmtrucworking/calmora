@@ -2,6 +2,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "@app/providers/LanguageContext";
 import { RouterContext } from "@app/router/RouterState";
+import {
+  clearQrAccess,
+  saveTraceCodeAccess,
+} from "@features/qr/services/qrAccessSession";
 import { ProvenanceMap } from "@features/trace/components/ProvenanceMap";
 import { buildSupplyChainWaypoints, matchTerroirRegion } from "@features/trace/data/terroirAtlas";
 import { resolveQr } from "@shared/api/qr";
@@ -9,6 +13,7 @@ import TracePage from "./index";
 import TraceSupportPage from "../TraceSupportPage";
 
 afterEach(() => {
+  clearQrAccess();
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
@@ -39,7 +44,7 @@ describe("TracePage, ProvenanceMap & TraceSupportPage SSR rendering", () => {
     expect(mapMarkup).toContain("10.5216°N, 105.1259°E");
   });
 
-  it("renders manual code lookup view at /trace when publicCode is empty", () => {
+  it("renders manual code lookup view at /trace when publicCode is empty without exposing mock scenario cards", () => {
     const markup = renderToStaticMarkup(
       <LanguageProvider>
         <RouterContext.Provider value={{ pathname: "/trace", search: "", navigate: () => undefined }}>
@@ -50,9 +55,20 @@ describe("TracePage, ProvenanceMap & TraceSupportPage SSR rendering", () => {
 
     expect(markup).toContain("Kiểm tra nguồn gốc &amp; xác thực sản phẩm");
     expect(markup).toContain("Tra cứu mã");
-    expect(markup).toContain("Bộ kịch bản giả lập thực tế chuỗi cung ứng Senova Petal Pack");
-    expect(markup).toContain("/trace/U7K9M4C8Q2");
-    expect(markup).toContain("/q/PP-2612-HCM01");
+    expect(markup).not.toContain("Bộ kịch bản giả lập thực tế chuỗi cung ứng Senova Petal Pack");
+  });
+
+  it("requires QR scan or code entry before viewing /trace/:code directly", () => {
+    clearQrAccess();
+    const gatedMarkup = renderToStaticMarkup(
+      <LanguageProvider>
+        <RouterContext.Provider value={{ pathname: "/trace/U7K9M4C8Q2", search: "", navigate: () => undefined }}>
+          <TracePage publicCode="U7K9M4C8Q2" />
+        </RouterContext.Provider>
+      </LanguageProvider>,
+    );
+
+    expect(gatedMarkup).toContain("Yêu cầu quét mã QR hoặc nhập mã truy xuất");
   });
 
   it("maps QR codes in production build mode even when API is cold-starting or static", async () => {
@@ -67,7 +83,8 @@ describe("TracePage, ProvenanceMap & TraceSupportPage SSR rendering", () => {
     expect(resolvedUnit.traceUrl).toBe("/trace/U7K9M4C8Q2");
   });
 
-  it("renders loading skeleton state while resolving a trace code without leaking fake status", () => {
+  it("renders loading skeleton state while resolving an authorized trace code without leaking fake status", () => {
+    saveTraceCodeAccess("U7K9M4C8Q2");
     const markup = renderToStaticMarkup(
       <LanguageProvider>
         <RouterContext.Provider value={{ pathname: "/trace/U7K9M4C8Q2", search: "", navigate: () => undefined }}>

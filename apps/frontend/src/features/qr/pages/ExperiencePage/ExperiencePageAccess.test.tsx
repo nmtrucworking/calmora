@@ -13,9 +13,11 @@ import FeedbackPage from "../FeedbackPage";
 
 describe("QR Experience access restrictions", () => {
   const product = getProductBySlug("petal-pack")!;
+  const giftSet = getProductBySlug("gift-set")!;
 
   beforeEach(() => {
     clearQrAccess("petal-pack");
+    clearQrAccess("gift-set");
     clearQrAccess();
   });
 
@@ -63,7 +65,7 @@ describe("QR Experience access restrictions", () => {
     expect(markup).toContain("/trace/PP-2601-A");
   });
 
-  it("permits access to ExperiencePage when a valid session exists in storage", () => {
+  it("keeps bare /experience/:slug gated even when an older session grant exists in storage (requires URL ticket)", () => {
     saveQrAccessGrant({
       code: "PP-2601-A",
       productSlug: "petal-pack",
@@ -87,10 +89,8 @@ describe("QR Experience access restrictions", () => {
       </LanguageProvider>,
     );
 
-    expect(markup).not.toContain("Yêu cầu quét mã QR trên bao bì sản phẩm");
-    expect(markup).toContain("Petal Pack");
-    expect(markup).toContain("Truy xuất nguồn gốc ngay");
-    expect(markup).toContain("/trace/PP-2601-A");
+    expect(markup).toContain("Yêu cầu quét mã QR trên bao bì sản phẩm");
+    expect(markup).not.toContain("Truy xuất nguồn gốc ngay");
   });
 
   it("blocks direct URL access to FeedbackPage and renders the QR gate", () => {
@@ -138,5 +138,42 @@ describe("QR Experience access restrictions", () => {
 
     expect(markup).not.toContain("Yêu cầu quét mã QR trên bao bì sản phẩm");
     expect(markup).toContain("Phản hồi");
+  });
+
+  it("renders product-specific code placeholder on Gift Set QR gate and opens fullscreen 6-movement Liên Trà Hoà Thức when unlocked", () => {
+    const gatedMarkup = renderToStaticMarkup(
+      <LanguageProvider>
+        <RouterContext.Provider
+          value={{
+            pathname: "/experience/gift-set",
+            search: "",
+            navigate: () => undefined,
+          }}
+        >
+          <ExperiencePage product={giftSet} />
+        </RouterContext.Provider>
+      </LanguageProvider>,
+    );
+    expect(gatedMarkup).toContain("Nhập mã, ví dụ: GS-2601-A");
+
+    const ticket = createQrAccessTicket("GS-2601-A", "gift-set", "GS-2601-A");
+    const unlockedMarkup = renderToStaticMarkup(
+      <LanguageProvider>
+        <RouterContext.Provider
+          value={{
+            pathname: "/experience/gift-set",
+            search: `?batch=GS-2601-A&source=qr&ticket=${ticket}`,
+            navigate: () => undefined,
+          }}
+        >
+          <ExperiencePage product={giftSet} />
+        </RouterContext.Provider>
+      </LanguageProvider>,
+    );
+
+    expect(unlockedMarkup).not.toContain("Yêu cầu quét mã QR trên bao bì sản phẩm");
+    expect(unlockedMarkup).toContain("Senova Gift Set");
+    expect(unlockedMarkup).toContain("Lục thức giao hoà");
+    expect(unlockedMarkup).toContain("/trace/GS-2601-A");
   });
 });

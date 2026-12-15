@@ -233,11 +233,6 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
                     {language === "vi" ? "Tạm ngừng nhận đặt trước" : "Preorders temporarily paused"}
                   </span>
                 )}
-                {hasQrExperience ? (
-                  <LuxuryButton href={`/experience/${baseProduct.slug}`} variant="light">
-                    {language === "vi" ? "Mở Liên Trà Hoà Thức" : "Open Liên Trà Hoà Thức"}
-                  </LuxuryButton>
-                ) : null}
               </div>
             </div>
 
@@ -362,14 +357,14 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
                 {copy.qrTitle}
               </h2>
               <p className="mt-3 mb-0 leading-[1.75] text-text-muted">{copy.qrText}</p>
-              <p className="mt-2 text-xs font-semibold tracking-wider uppercase text-accent-strong">
-                {language === "vi" ? "✦ Kích hoạt độc quyền bằng mã QR trên bao bì vật lý" : "✦ Exclusively activated via physical packaging QR code"}
+              <p className="mt-2 mb-0 text-xs font-semibold tracking-wider uppercase text-accent-strong">
+                {language === "vi" ? "✦ Đặc quyền chỉ mở khi quét mã QR in bên trong hộp trà vật lý" : "✦ Exclusively unlocked by scanning the physical QR code inside your box"}
               </p>
             </div>
-            <LuxuryButton href={`/experience/${baseProduct.slug}`} variant="primary">
-              {product.primaryAction.label}
-              <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </LuxuryButton>
+            <div className="inline-flex min-h-11 items-center gap-2 border border-border-strong bg-[var(--surface)] px-4 py-2.5 text-[0.7rem] font-[700] uppercase tracking-[0.16em] text-primary-strong">
+              <QrCode aria-hidden="true" className="h-3.5 w-3.5 text-accent-strong" />
+              <span>{language === "vi" ? "QR Bao bì vật lý" : "Physical Package QR"}</span>
+            </div>
           </div>
         </EditorialSection>
       ) : null}

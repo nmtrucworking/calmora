@@ -162,8 +162,25 @@ class QrService:
                 if not trace_url or not trace_url.startswith("/trace/"):
                     raise DomainError(500, "QR_DESTINATION_INVALID", "QR trace destination is not allowed.")
                 batch = record.get("batchCode") or record["code"]
-                ticket = self.create_ticket(record["code"], record["productSlug"], batch)
-                result.update({"redirectUrl": None, "traceUrl": trace_url, "ticket": ticket})
+                slug = record.get("productSlug") or "petal-pack"
+                ticket = self.create_ticket(record["code"], slug, batch)
+                params = {
+                    "batch": batch,
+                    "code": record["code"],
+                    "source": "qr",
+                    "content": result["contentViewed"],
+                    "version": record.get("contentVersion", "v1"),
+                    "ticket": ticket,
+                }
+                destination = record.get("destination") or f"/experience/{slug}"
+                result.update(
+                    {
+                        "destination": destination,
+                        "redirectUrl": f"{destination}?{urlencode(params)}",
+                        "traceUrl": trace_url,
+                        "ticket": ticket,
+                    }
+                )
                 return result
             destination = record.get("destination", "")
             if not destination.startswith("/experience/"):

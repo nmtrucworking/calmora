@@ -134,12 +134,12 @@ export const products: SenovaProduct[] = [
     giftOptions: ["Thêm thiệp lời nhắn", "Gói giấy lụa", "Lên lịch giao theo ngày"],
     badges: ["Everyday ritual", "Single serve", "Preorder"],
     primaryAction: {
-      label: "Mở trải nghiệm Classic",
-      href: "/experience/classic",
-    },
-    secondaryAction: {
       label: "Đăng ký đặt trước",
       href: "/order-request?product=classic",
+    },
+    secondaryAction: {
+      label: "Tìm hiểu nghi thức",
+      href: "/ritual",
     },
     heroAlt: "Hộp trà hương sen Senova Classic",
     suitableFor: [
@@ -229,12 +229,12 @@ export const products: SenovaProduct[] = [
     giftOptions: ["Thiệp cá nhân hóa", "QR lời nhắn", "Gói riêng từng khách mời"],
     badges: ["Signature experience", "QR story", "Limited batch"],
     primaryAction: {
-      label: "Khởi mở Liên Trà Hoà Thức",
-      href: "/experience/petal-pack",
+      label: "Đặt trước Petal Pack",
+      href: "/order-request?product=petal-pack",
     },
     secondaryAction: {
-      label: "Gửi phản hồi",
-      href: "/feedback/petal-pack",
+      label: "Tìm hiểu nghi thức",
+      href: "/ritual",
     },
     batchLabel: "Lô thử nghiệm PP-2601-A",
     heroAlt: "Senova Petal Pack búp sen sấy khô nguyên bông với phần trà bên trong",

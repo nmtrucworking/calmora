@@ -23,7 +23,7 @@ describe("ProductDetailPage", () => {
 
     expect(markup).toContain(product.name);
     expect(markup).toContain("Thêm vào danh sách chọn");
-    expect(markup).toContain(`/experience/${product.slug}`);
+    expect(markup).not.toContain(`/experience/${product.slug}`);
     expect(markup).not.toContain("data-content-source=");
     expect(markup).not.toContain("This product page is being prepared.");
   });

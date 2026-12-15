@@ -18,13 +18,18 @@ import { Link } from "@app/router/RouterContext";
 import { useRouter } from "@app/router/RouterState";
 import { useLanguage, type Language } from "@app/providers/LanguageContext";
 import { getLocalizedProduct } from "@features/content/i18n";
-import { createQrAccessTicket, saveQrAccessGrant } from "@features/qr/services/qrAccessSession";
+import { QrAccessRequiredGate } from "@features/qr/components/QrAccessRequiredGate";
+import {
+  createQrAccessTicket,
+  hasValidTraceCodeAccess,
+  saveQrAccessGrant,
+  saveTraceCodeAccess,
+} from "@features/qr/services/qrAccessSession";
 import { getQrRecord } from "@features/qr/services/qrRegistry";
 import { getProductBySlug as getSeedProductBySlug, type ProductId, type SenovaProduct } from "@features/products/data/products";
 import { ProvenanceMap } from "@features/trace/components/ProvenanceMap";
 import {
   activateMockUnit,
-  findMockUnitRecord,
   getMockBatchTrace,
   getMockUnitTrace,
 } from "@features/trace/data/petalPackTraceMock";
@@ -276,7 +281,11 @@ export default function TracePage({ publicCode }: { publicCode: string }) {
 
 function TracePageContent({ normalizedCode }: { normalizedCode: string }) {
   const { language } = useLanguage();
-  const { navigate } = useRouter();
+  const { navigate, search } = useRouter();
+  const hasTraceAccess = useMemo(
+    () => !normalizedCode || hasValidTraceCodeAccess(normalizedCode, search),
+    [normalizedCode, search],
+  );
   const localeTag = language === "vi" ? "vi-VN" : "en-US";
   const ui = language === "vi"
     ? {
@@ -478,7 +487,7 @@ function TracePageContent({ normalizedCode }: { normalizedCode: string }) {
   const [reloadNonce, setReloadNonce] = useState(0);
   const [mobileSection, setMobileSection] = useState<"ingredients" | "quality" | "timeline">("ingredients");
   const statusHeadingRef = useRef<HTMLHeadingElement>(null);
-  const loading = Boolean(normalizedCode) && resolvedNonce !== reloadNonce;
+  const loading = Boolean(normalizedCode) && hasTraceAccess && resolvedNonce !== reloadNonce;
 
   const resolveFallbackDossier = useCallback((code: string): ResolvedRecord | null => {
     const mockUnit = getMockUnitTrace(code, language);
@@ -569,7 +578,7 @@ function TracePageContent({ normalizedCode }: { normalizedCode: string }) {
   }, [resolveFallbackDossier, ui.networkError, ui.notFound]);
 
   useEffect(() => {
-    if (!normalizedCode) return;
+    if (!normalizedCode || !hasTraceAccess) return;
     let current = true;
     const targetNonce = reloadNonce;
     void fetchTraceRecord(normalizedCode).then(({ nextRecord, nextError, nextErrorKind }) => {
@@ -582,12 +591,13 @@ function TracePageContent({ normalizedCode }: { normalizedCode: string }) {
     return () => {
       current = false;
     };
-  }, [fetchTraceRecord, normalizedCode, reloadNonce]);
+  }, [fetchTraceRecord, hasTraceAccess, normalizedCode, reloadNonce]);
 
   function handleLookupSubmit(event: FormEvent) {
     event.preventDefault();
     const cleaned = lookupInput.trim().toUpperCase();
     if (!cleaned) return;
+    saveTraceCodeAccess(cleaned);
     navigate(`/trace/${encodeURIComponent(cleaned)}`);
   }
 
@@ -668,111 +678,9 @@ function TracePageContent({ normalizedCode }: { normalizedCode: string }) {
   }
 
   if (!normalizedCode) {
-    const simCards = language === "vi"
-      ? [
-          {
-            code: "U7K9M4C8Q2",
-            tag: "Tem đơn vị · Chưa bóc tem",
-            title: "Hộp 3 búp tại Tasting Space Quận 1, TP.HCM",
-            body: "Búp sen sấy khô nguyên bông An Giang + Trà xanh Lâm Đồng. Sẵn sàng thử nghiệm kích hoạt niêm phong lần đầu.",
-            secret: "SENV-2601-HCM9",
-            qrHref: "/q/U7K9M4C8Q2",
-          },
-          {
-            code: "PP2612SG9H5Q",
-            tag: "Tem đơn vị · Boutique TP.HCM",
-            title: "Hộp 9 búp tại Cultural Boutique Thảo Điền, TP.HCM",
-            body: "Lô mùa lễ hội PP-2612-HCM01 phân phối xe mát nội thành TP. Thủ Đức – TP.HCM.",
-            secret: "SENV-2612-TD09",
-            qrHref: "/q/PP2612SG9H5Q",
-          },
-          {
-            code: "PP26HCM2B9M4",
-            tag: "Tem đơn vị · Đã xác thực",
-            title: "Hộp đã mở tem xác thực tại P. Bến Nghé, Quận 1",
-            body: "Minh họa trạng thái đơn vị đã được khách hàng đầu tiên đối chiếu HMAC-SHA256 thành công.",
-            secret: null,
-            qrHref: "/q/PP26HCM2B9M4",
-          },
-          {
-            code: "PP-2601-A",
-            tag: "Hồ sơ lô · SEN-PET-03",
-            title: "Lô phát hành giới hạn TP.HCM (Hộp 3 búp)",
-            body: "7 mốc hành trình từ Bảo Lộc – Cầu Đất (Lâm Đồng) & Sông Hậu (An Giang) hội tụ về xưởng TP.HCM.",
-            secret: null,
-            qrHref: "/q/PP-2601-A",
-          },
-          {
-            code: "PP-2612-HCM01",
-            tag: "Hồ sơ lô · SEN-PET-09",
-            title: "Lô Boutique & Tasting TP.HCM (Hộp 9 búp)",
-            body: "Phân phối Quận 1, Quận 3, Thảo Điền & Phú Mỹ Hưng Quận 7 · Điểm cảm quan QA 94/100.",
-            secret: null,
-            qrHref: "/q/PP-2612-HCM01",
-          },
-          {
-            code: "PP26HCM4X8V3",
-            tag: "Chống giả · Cảnh báo rủi ro",
-            title: "Mô phỏng cảnh báo quét bất thường đa thiết bị",
-            body: "Kiểm thử cơ chế phát hiện mã bị quét/nhập sai vượt ngưỡng an toàn trên kênh bán lẻ TP.HCM.",
-            secret: null,
-            qrHref: "/q/PP26HCM4X8V3",
-          },
-        ]
-      : [
-          {
-            code: "U7K9M4C8Q2",
-            tag: "Unit Seal · Unactivated",
-            title: "3-Bud Box at District 1 Tasting Space, HCMC",
-            body: "Whole dried An Giang lotus bud + Lam Dong green tea. Ready for live one-time seal activation.",
-            secret: "SENV-2601-HCM9",
-            qrHref: "/q/U7K9M4C8Q2",
-          },
-          {
-            code: "PP2612SG9H5Q",
-            tag: "Unit Seal · HCMC Boutique",
-            title: "9-Bud Box at Thao Dien Cultural Boutique, HCMC",
-            body: "Seasonal batch PP-2612-HCM01 delivered via climate-controlled transit in Ho Chi Minh City.",
-            secret: "SENV-2612-TD09",
-            qrHref: "/q/PP2612SG9H5Q",
-          },
-          {
-            code: "PP26HCM2B9M4",
-            tag: "Unit Seal · Verified",
-            title: "Activated Box in Ben Nghe Ward, District 1, HCMC",
-            body: "Demonstrates post-activation state after first-owner HMAC-SHA256 verification.",
-            secret: null,
-            qrHref: "/q/PP26HCM2B9M4",
-          },
-          {
-            code: "PP-2601-A",
-            tag: "Batch Dossier · SEN-PET-03",
-            title: "HCMC Limited Release Batch (3-Bud Box)",
-            body: "7 signed milestones converging from Lam Dong Highlands & An Giang Wetlands to HCMC Atelier.",
-            secret: null,
-            qrHref: "/q/PP-2601-A",
-          },
-          {
-            code: "PP-2612-HCM01",
-            tag: "Batch Dossier · SEN-PET-09",
-            title: "HCMC Boutique & Hosting Batch (9-Bud Box)",
-            body: "Distributed across District 1, District 3, Thao Dien & Phu My Hung · QA score 94/100.",
-            secret: null,
-            qrHref: "/q/PP-2612-HCM01",
-          },
-          {
-            code: "PP26HCM4X8V3",
-            tag: "Anti-Abuse · Anomaly Alert",
-            title: "Multi-device unusual scan frequency simulation",
-            body: "Demonstrates automated risk flagging when a code exhibits abnormal scan bursts.",
-            secret: null,
-            qrHref: "/q/PP26HCM4X8V3",
-          },
-        ];
-
     return (
       <main className={styles.page}>
-        <section className={styles.heroSection}>
+        <section className={styles.heroSection} style={{ minHeight: "calc(100svh - 4rem)", display: "grid", alignItems: "center" }}>
           <div className={styles.heroInner}>
             <p className={styles.goldEyebrow}>{ui.dossierEyebrow}</p>
             <div className={styles.badgeRow}>
@@ -795,66 +703,12 @@ function TracePageContent({ normalizedCode }: { normalizedCode: string }) {
             </form>
           </div>
         </section>
-
-        {isTraceSimulationEnabled() ? (
-          <section className={styles.simulationLabSection} aria-labelledby="simulation-lab-heading">
-            <header className={styles.simulationHeader}>
-              <div>
-                <p className={styles.darkEyebrow}>
-                  {language === "vi"
-                    ? "Ánh xạ Production · Sen An Giang · Trà Lâm Đồng · Mở bán TP.HCM"
-                    : "Production Simulation · An Giang Lotus · Lam Dong Tea · HCMC Retail"}
-                </p>
-                <h2 id="simulation-lab-heading" className={styles.simulationTitle}>
-                  {language === "vi"
-                    ? "Bộ kịch bản giả lập thực tế chuỗi cung ứng Senova Petal Pack"
-                    : "Interactive provenance scenarios for Senova Petal Pack"}
-                </h2>
-                <p className={styles.simulationLead}>
-                  {language === "vi"
-                    ? "Chọn một mã hộp hoặc mã lô bên dưới để mô phỏng trực tiếp hành trình khách hàng tại TP. Hồ Chí Minh quét mã QR bao bì (/q/MÃ), kiểm tra bản đồ thổ nhưỡng, bóc tem xác thực một lần và mở nghi thức pha trà."
-                    : "Select a live unit seal or batch code below to simulate the end-to-end Ho Chi Minh City customer journey from physical QR scan (/q/CODE) to terroir verification, seal activation, and brewing ritual."}
-                </p>
-              </div>
-              <span className={styles.simulationFlowBadge}>
-                <ShieldCheck size={14} aria-hidden="true" />
-                <span>/q/&lt;CODE&gt; → /trace/&lt;CODE&gt; → /experience/petal-pack</span>
-              </span>
-            </header>
-
-            <div className={styles.simulationGrid}>
-              {simCards.map((card) => (
-                <article className={styles.simulationCard} key={card.code}>
-                  <div>
-                    <div className={styles.simulationCardTop}>
-                      <span className={styles.simulationCodePill}>{card.code}</span>
-                      <span className={styles.simulationStatusTag}>{card.tag}</span>
-                    </div>
-                    <h3 className={styles.simulationCardTitle}>{card.title}</h3>
-                    <p className={styles.simulationCardBody}>{card.body}</p>
-                  </div>
-                  {card.secret ? (
-                    <p className={styles.simulationSecretHint}>
-                      {language === "vi" ? "Mã bí mật dưới tem mẫu: " : "Demo under-seal secret: "}
-                      <strong>{card.secret}</strong>
-                    </p>
-                  ) : null}
-                  <div className={styles.simulationCardActions}>
-                    <Link className={styles.simulationActionPrimary} href={`/trace/${encodeURIComponent(card.code)}`}>
-                      <span>{language === "vi" ? "Mở hồ sơ truy xuất" : "Inspect dossier"}</span>
-                      <ExternalLink size={13} aria-hidden="true" />
-                    </Link>
-                    <Link className={styles.simulationActionSecondary} href={card.qrHref}>
-                      <span>{language === "vi" ? "Giả lập quét QR (/q)" : "Simulate QR scan (/q)"}</span>
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        ) : null}
       </main>
     );
+  }
+
+  if (!hasTraceAccess) {
+    return <QrAccessRequiredGate mode="trace" />;
   }
 
   if (loading) {
@@ -986,12 +840,20 @@ function TracePageContent({ normalizedCode }: { normalizedCode: string }) {
       : record.kind === "batch"
         ? record.data.proof
         : undefined;
-  const experiencePath =
+  const baseExperiencePath =
     record.kind === "unit"
       ? record.data.content.experiencePath
       : record.kind === "batch"
         ? record.data.content?.experiencePath ?? `/experience/${productSlug}`
         : `/experience/${productSlug}`;
+  const experienceTicket = createQrAccessTicket(normalizedCode, productSlug, batchCode);
+  const experienceQuery = new URLSearchParams({
+    batch: batchCode,
+    code: normalizedCode,
+    source: "qr",
+    ticket: experienceTicket,
+  });
+  const experiencePath = `${baseExperiencePath.split("?")[0]}?${experienceQuery.toString()}`;
 
   const unitStatus = record.kind === "unit" ? record.data.verification.status : undefined;
   const unitCopy = unitStatus ? STATUS_COPY[language][unitStatus] : undefined;
@@ -1337,28 +1199,6 @@ function TracePageContent({ normalizedCode }: { normalizedCode: string }) {
               <p className={styles.darkEyebrow}>{ui.activationEyebrow}</p>
               <h2 className={styles.dossierCardTitle}>{ui.activationTitle}</h2>
               <p className={styles.noticeBody}>{ui.activationText}</p>
-              {isTraceSimulationEnabled() && findMockUnitRecord(normalizedCode)?.demoSecretCode ? (
-                <div className={styles.demoSealBox}>
-                  <p className={styles.demoSealText}>
-                    {language === "vi"
-                      ? `Giả lập tem vật lý trên hộp mẫu (${normalizedCode}): mã ẩn dưới lớp phủ là `
-                      : `Physical seal simulation (${normalizedCode}): under-seal code is `}
-                    <strong>{findMockUnitRecord(normalizedCode)?.demoSecretCode}</strong>
-                  </p>
-                  <button
-                    type="button"
-                    className={styles.demoSealAutofillBtn}
-                    onClick={() => {
-                      const demoCode = findMockUnitRecord(normalizedCode)?.demoSecretCode ?? "";
-                      setSecret(demoCode);
-                      setSealOpened(true);
-                      setActivationError("");
-                    }}
-                  >
-                    {language === "vi" ? "Điền nhanh mã tem mẫu" : "Autofill demo seal code"}
-                  </button>
-                </div>
-              ) : null}
               <form className={styles.form} onSubmit={(event) => { void handleActivate(event); }} noValidate>
                 <div>
                   <label htmlFor="secret-code" style={{ display: "block", fontWeight: 700, fontSize: "0.8rem", marginBottom: "0.35rem" }}>

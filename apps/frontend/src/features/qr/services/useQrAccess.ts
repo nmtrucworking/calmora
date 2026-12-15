@@ -5,10 +5,17 @@ import {
   type QrAccessGrant,
 } from "./qrAccessSession";
 
-export function useQrAccess(productSlug: string | undefined): {
+export function useQrAccess(
+  productSlug: string | undefined,
+  options?: { requireUrlTicket?: boolean },
+): {
   hasAccess: boolean;
   grant: QrAccessGrant | null;
 } {
   const { search } = useRouter();
-  return useMemo(() => hasValidQrAccess(productSlug, search), [productSlug, search]);
+  const requireUrlTicket = options?.requireUrlTicket ?? false;
+  return useMemo(
+    () => hasValidQrAccess(productSlug, search, undefined, { requireUrlTicket }),
+    [productSlug, requireUrlTicket, search],
+  );
 }

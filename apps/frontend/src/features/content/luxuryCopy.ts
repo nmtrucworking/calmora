@@ -549,8 +549,8 @@ export const productLuxuryCopy: Record<Language, Record<ProductId, ProductLuxury
       availability: "Lô trải nghiệm PP-2601-A đang nhận yêu cầu",
       image: "/assets/products/petal-pack-optimized.jpg",
       heroAlt: "Senova Petal Pack búp sen sấy khô nguyên bông với phần trà bên trong",
-      primaryAction: { label: "Khởi mở Liên Trà Hoà Thức", href: "/experience/petal-pack" },
-      secondaryAction: { label: "Đặt trước Petal Pack", href: "/order-request?product=petal-pack" },
+      primaryAction: { label: "Đặt trước Petal Pack", href: "/order-request?product=petal-pack" },
+      secondaryAction: { label: "Xem chi tiết Petal Pack", href: "/products/petal-pack" },
       variants: [
         { id: "petal-single", label: "Set 6 Petal Pack", note: "Trải nghiệm cá nhân" },
         { id: "petal-hosting", label: "Set 18 Petal Pack", note: "Cho buổi thử trà và quầy trải nghiệm" },
@@ -604,8 +604,8 @@ export const productLuxuryCopy: Record<Language, Record<ProductId, ProductLuxury
       availability: "Mở danh sách đặt trước theo lô nhỏ",
       image: "/assets/products/classic-pack-optimized.jpg",
       heroAlt: "Hộp trà hương sen Senova Classic",
-      primaryAction: { label: "Mở trải nghiệm Classic", href: "/experience/classic" },
-      secondaryAction: { label: "Đặt trước Classic", href: "/order-request?product=classic" },
+      primaryAction: { label: "Đặt trước Classic", href: "/order-request?product=classic" },
+      secondaryAction: { label: "Xem chi tiết Classic", href: "/products/classic" },
       variants: [
         { id: "daily-box", label: "Hộp 12 gói", note: "Nhịp thưởng trà hằng ngày" },
         { id: "trial-set", label: "Bộ thử 3 gói", note: "Dành cho lần chạm đầu tiên" },
@@ -690,8 +690,8 @@ export const productLuxuryCopy: Record<Language, Record<ProductId, ProductLuxury
       availability: "Trial batch PP-2601-A is open for inquiry",
       image: "/assets/products/petal-pack-optimized.jpg",
       heroAlt: "Senova Petal Pack whole dried lotus bud with portioned tea inside",
-      primaryAction: { label: "Begin Liên Trà Hoà Thức", href: "/experience/petal-pack" },
-      secondaryAction: { label: "Pre-order Petal Pack", href: "/order-request?product=petal-pack" },
+      primaryAction: { label: "Pre-order Petal Pack", href: "/order-request?product=petal-pack" },
+      secondaryAction: { label: "Explore Petal Pack", href: "/products/petal-pack" },
       variants: [
         { id: "petal-single", label: "Set of 6 Petal Packs", note: "Personal tasting" },
         { id: "petal-hosting", label: "Set of 18 Petal Packs", note: "For tasting sessions and booths" },
@@ -734,8 +734,8 @@ export const productLuxuryCopy: Record<Language, Record<ProductId, ProductLuxury
       availability: "Small-batch preorder list open",
       image: "/assets/products/classic-pack-optimized.jpg",
       heroAlt: "Senova Classic lotus tea box",
-      primaryAction: { label: "Open the Classic experience", href: "/experience/classic" },
-      secondaryAction: { label: "Pre-order Classic", href: "/order-request?product=classic" },
+      primaryAction: { label: "Pre-order Classic", href: "/order-request?product=classic" },
+      secondaryAction: { label: "Explore Classic", href: "/products/classic" },
       variants: [
         { id: "daily-box", label: "Box of 12 sachets", note: "Everyday tea rhythm" },
         { id: "trial-set", label: "3-sachet trial set", note: "For the first touchpoint" },

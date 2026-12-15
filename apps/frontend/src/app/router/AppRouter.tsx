@@ -14,6 +14,7 @@ import { trackEvent } from "@shared/analytics/analytics";
 import { publicRoutePaths } from "@app/router/registeredRoutes";
 import { WebsiteEntryExperience } from "@app/entry/WebsiteEntryExperience";
 import { getQrRecord } from "@features/qr/services/qrRegistry";
+import { useQrAccess } from "@features/qr/services/useQrAccess";
 import { publicImageUrl } from "@shared/utils/publicImageUrl";
 
 const landingPath = publicRoutePaths.home;
@@ -333,18 +334,27 @@ function PublicRoutes() {
   );
 
   const isTraceRoute = normalizedPath === "/trace" || normalizedPath.startsWith("/trace/");
+  const isExperienceRoute = normalizedPath.startsWith("/experience/") && Boolean(product);
+  const { hasAccess: hasProductQrAccess } = useQrAccess(product?.slug, {
+    requireUrlTicket: isExperienceRoute,
+  });
+  const isGatedFeedbackRoute =
+    normalizedPath.startsWith("/feedback/") && Boolean(product) && !hasProductQrAccess;
   const isFullBleedContent =
     isTraceRoute ||
+    isExperienceRoute ||
+    isGatedFeedbackRoute ||
     normalizedPath === publicRoutePaths.about ||
     normalizedPath === publicRoutePaths.team ||
     normalizedPath === "/products" ||
     (normalizedPath.startsWith("/products/") && Boolean(product)) ||
     normalizedPath === "/ritual" ||
-    normalizedPath === "/gifting" ||
-    normalizedPath === "/experience/petal-pack";
-  const isImmersiveExperience = normalizedPath === "/experience/petal-pack";
+    normalizedPath === "/gifting";
+  const isImmersiveExperience = isExperienceRoute && hasProductQrAccess;
   const hasDarkHero =
     isTraceRoute ||
+    isExperienceRoute ||
+    isGatedFeedbackRoute ||
     normalizedPath === publicRoutePaths.about ||
     normalizedPath === publicRoutePaths.team ||
     normalizedPath === "/ritual" ||

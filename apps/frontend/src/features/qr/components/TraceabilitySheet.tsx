@@ -9,12 +9,20 @@ import { acquireBodyScrollLock } from "@shared/utils/scrollLock";
 type TraceabilitySheetProps = {
   batchCode: string;
   traceCode?: string;
+  productName?: string;
   isOpen: boolean;
   onClose: () => void;
 };
 
-export function TraceabilitySheet({ batchCode, traceCode, isOpen, onClose }: TraceabilitySheetProps) {
+export function TraceabilitySheet({
+  batchCode,
+  traceCode,
+  productName,
+  isOpen,
+  onClose,
+}: TraceabilitySheetProps) {
   const { language } = useLanguage();
+  const displayProductName = productName || "Senova Petal Pack";
   const localeTag = language === "vi" ? "vi-VN" : "en-US";
   const targetCode = (traceCode || batchCode).trim().toUpperCase();
   const mockUnit = findMockUnitRecord(targetCode);
@@ -28,8 +36,8 @@ export function TraceabilitySheet({ batchCode, traceCode, isOpen, onClose }: Tra
     ? (mockUnit?.retailPointHcm ?? "TP. Hồ Chí Minh (Senova Concierge & Tasting Space)")
     : (mockUnit?.retailPointHcmEn ?? "Ho Chi Minh City (Senova Concierge & Tasting Spaces)");
   const copy = language === "vi"
-    ? { info: "Thông tin sản phẩm", title: "Nguồn gốc & lô Petal Pack", close: "Đóng thông tin sản phẩm", line: "Dòng sản phẩm", pack: "Mã tra cứu", packValue: traceCode && traceCode !== batchCode ? traceCode : "QR theo lô · chưa định danh đơn vị", batch: "Mã lô", packed: "Ngày đóng gói", updating: packedLabel, status: "Trạng thái hồ sơ", experimental: mockBatch ? "Đã phê duyệt QA · Neo sổ cái SHA-256" : "Hướng dẫn thử nghiệm", retail: "Khu vực mở bán", retailValue: retailMarketLabel, region: "Vùng nguyên liệu công bố", regionValue: "Trà xanh Lâm Đồng · Búp sen sấy khô An Giang", notice: "Bạn có thể mở hồ sơ truy xuất đầy đủ để kiểm tra trạng thái kích hoạt tem, hành trình lô và bằng chứng dữ liệu bất biến.", details: "Mở trang truy xuất nguồn gốc" }
-    : { info: "Product information", title: "Petal Pack origin & batch", close: "Close product information", line: "Product line", pack: "Lookup code", packValue: traceCode && traceCode !== batchCode ? traceCode : "Batch-level QR · no unit identifier", batch: "Batch code", packed: "Packed on", updating: packedLabel, status: "Dossier status", experimental: mockBatch ? "QA Approved · SHA-256 Anchored" : "Experimental guidance", retail: "Retail distribution", retailValue: retailMarketLabel, region: "Declared ingredient region", regionValue: "Lam Dong green tea · An Giang dried lotus bud", notice: "Open the full traceability record to check seal activation status, batch milestones and immutable data proof.", details: "Open full traceability record" };
+    ? { info: "Thông tin sản phẩm", title: `Nguồn gốc & lô ${displayProductName}`, close: "Đóng thông tin sản phẩm", line: "Dòng sản phẩm", pack: "Mã tra cứu", packValue: traceCode && traceCode !== batchCode ? traceCode : "QR theo lô · chưa định danh đơn vị", batch: "Mã lô", packed: "Ngày đóng gói", updating: packedLabel, status: "Trạng thái hồ sơ", experimental: mockBatch ? "Đã phê duyệt QA · Neo sổ cái SHA-256" : "Đã xác thực lô · Senova QA", retail: "Khu vực mở bán", retailValue: retailMarketLabel, region: "Vùng nguyên liệu công bố", regionValue: "Trà xanh Lâm Đồng · Búp sen sấy khô An Giang", notice: "Bạn có thể mở hồ sơ truy xuất đầy đủ để kiểm tra trạng thái kích hoạt tem, hành trình lô và bằng chứng dữ liệu bất biến.", details: "Mở trang truy xuất nguồn gốc" }
+    : { info: "Product information", title: `${displayProductName} origin & batch`, close: "Close product information", line: "Product line", pack: "Lookup code", packValue: traceCode && traceCode !== batchCode ? traceCode : "Batch-level QR · no unit identifier", batch: "Batch code", packed: "Packed on", updating: packedLabel, status: "Dossier status", experimental: mockBatch ? "QA Approved · SHA-256 Anchored" : "Verified Batch · Senova QA", retail: "Retail distribution", retailValue: retailMarketLabel, region: "Declared ingredient region", regionValue: "Lam Dong green tea · An Giang dried lotus bud", notice: "Open the full traceability record to check seal activation status, batch milestones and immutable data proof.", details: "Open full traceability record" };
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -70,7 +78,7 @@ export function TraceabilitySheet({ batchCode, traceCode, isOpen, onClose }: Tra
         </header>
 
         <dl className={styles.traceList}>
-          <div><dt>{copy.line}</dt><dd>Senova Petal Pack</dd></div>
+          <div><dt>{copy.line}</dt><dd>{displayProductName}</dd></div>
           <div><dt>{copy.pack}</dt><dd>{copy.packValue}</dd></div>
           <div><dt>{copy.batch}</dt><dd>{batchCode}</dd></div>
           <div><dt>{copy.packed}</dt><dd>{copy.updating}</dd></div>

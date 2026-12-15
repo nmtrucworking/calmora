@@ -144,7 +144,7 @@ const englishStandardPages: Record<string, StandardPageContent> = {
       title: "Enter Liên Trà Hoà Thức in your own rhythm",
       text: "Petal Pack unfolds all six movements; Classic keeps lotus aroma in daily life; Gift Set shares the complete cultural journey.",
       primary: { label: "Explore products", href: "/products" },
-      secondary: { label: "Open Liên Trà Hoà Thức (QR)", href: "/experience/petal-pack" },
+      secondary: { label: "Pre-order Petal Pack", href: "/order-request?product=petal-pack" },
     },
     seo: englishSeo["/ritual"],
   },
