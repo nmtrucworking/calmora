@@ -13,6 +13,7 @@ Use `apps/frontend` as the Vercel root directory, `npm ci` as install command, `
 | `VITE_ENABLE_TRACE_SIMULATION` | Defaults to `true`. Enables production simulation fallback and interactive scenario cards on `/trace` for Senova Petal Pack (An Giang Lotus · Lam Dong Tea · HCMC Retail). Set to `false` to disable simulation cards. |
 | `VITE_ENABLE_ANALYTICS` | Set to `false` for previews without browser analytics. |
 | `VITE_R2_PUBLIC_BASE_URL` | Public R2 custom domain after copying `/public/assets` under the bucket's `assets/` prefix. See [R2 setup](../../backend/docs/public-images-r2.md). |
+| `VITE_TVC_VIDEO_URL` | Optional HTTPS URL (e.g. Cloudflare R2 `https://media.example.com/media/tvc.mp4`) for the welcome-screen TVC video. Keep large `.mp4` files on R2/CDN rather than Git or Git LFS; when unset and `/media/tvc.mp4` is absent on R2, the TVC button hides automatically. |
 
 Add the deployed frontend origin to backend `FRONTEND_ORIGINS`. The frontend and API must use HTTPS in production so admin session cookies work correctly. Configure the backend's [R2 settings](../../backend/docs/public-images-r2.md) before using admin image uploads.
 

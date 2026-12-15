@@ -1,4 +1,4 @@
-import { publicImageUrl } from "@shared/utils/publicImageUrl";
+import { publicImageUrl, resolveTvcVideoConfig } from "@shared/utils/publicImageUrl";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, Film, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 import { useLanguage } from "@app/providers/LanguageContext";
@@ -66,12 +66,36 @@ export function WebsiteEntryExperience({
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
 
   // Before-access layer mode: "WELCOME" | "TVC"
+  const [tvcConfig] = useState(resolveTvcVideoConfig);
+  const [resolvedTvcUrl, setResolvedTvcUrl] = useState<string | null>(() =>
+    tvcConfig.requiresProbe ? null : tvcConfig.url
+  );
   const [entryMode, setEntryMode] = useState<"WELCOME" | "TVC">("WELCOME");
   const [isTvcPlaying, setIsTvcPlaying] = useState(false);
   const [isTvcMuted, setIsTvcMuted] = useState(false);
   const [tvcProgress, setTvcProgress] = useState(0);
   const [tvcCurrentTime, setTvcCurrentTime] = useState(0);
   const [tvcDuration, setTvcDuration] = useState(0);
+
+  useEffect(() => {
+    if (hasEntered || suppressAudio || !tvcConfig.requiresProbe || !tvcConfig.url) {
+      return;
+    }
+
+    const controller = new AbortController();
+    const candidateUrl = tvcConfig.url;
+
+    void fetch(candidateUrl, { method: "HEAD", signal: controller.signal })
+      .then((response) => {
+        const contentType = (response.headers.get("content-type") ?? "").toLowerCase();
+        if (response.ok && (!contentType || contentType.startsWith("video/") || contentType === "application/octet-stream")) {
+          setResolvedTvcUrl(candidateUrl);
+        }
+      })
+      .catch(() => undefined);
+
+    return () => controller.abort();
+  }, [hasEntered, suppressAudio, tvcConfig.requiresProbe, tvcConfig.url]);
 
   const playMusic = useCallback(async () => {
     const audio = audioRef.current;
@@ -112,6 +136,7 @@ export function WebsiteEntryExperience({
   }, [isLeaving, playMusic]);
 
   const startTvcExperience = useCallback(() => {
+    if (!resolvedTvcUrl) return;
     pauseMusic();
     setEntryMode("TVC");
     setIsTvcPlaying(true);
@@ -121,7 +146,13 @@ export function WebsiteEntryExperience({
         void videoRef.current.play().catch(() => setIsTvcPlaying(false));
       }
     }, 100);
-  }, [pauseMusic]);
+  }, [pauseMusic, resolvedTvcUrl]);
+
+  const handleTvcError = useCallback(() => {
+    setIsTvcPlaying(false);
+    setResolvedTvcUrl(null);
+    setEntryMode("WELCOME");
+  }, []);
 
   const toggleTvcPlayback = useCallback(() => {
     const video = videoRef.current;
@@ -266,15 +297,17 @@ export function WebsiteEntryExperience({
               <p className={styles.body}>{text.body}</p>
 
               <div className={styles.actionGroup}>
-                <button
-                  type="button"
-                  className={styles.tvcButton}
-                  onClick={startTvcExperience}
-                  disabled={isLeaving}
-                >
-                  <Film size={16} aria-hidden="true" />
-                  <span>{text.watchTvc}</span>
-                </button>
+                {resolvedTvcUrl ? (
+                  <button
+                    type="button"
+                    className={styles.tvcButton}
+                    onClick={startTvcExperience}
+                    disabled={isLeaving}
+                  >
+                    <Film size={16} aria-hidden="true" />
+                    <span>{text.watchTvc}</span>
+                  </button>
+                ) : null}
 
                 <button
                   ref={enterButtonRef}
@@ -319,11 +352,12 @@ export function WebsiteEntryExperience({
               <div className={styles.tvcViewport} onClick={toggleTvcPlayback}>
                 <video
                   ref={videoRef}
-                  src="/media/tvc.mp4"
+                  src={resolvedTvcUrl ?? undefined}
                   className={styles.tvcVideo}
                   playsInline
                   onTimeUpdate={handleTvcTimeUpdate}
                   onEnded={handleTvcEnded}
+                  onError={handleTvcError}
                   onPlay={() => setIsTvcPlaying(true)}
                   onPause={() => setIsTvcPlaying(false)}
                 />
