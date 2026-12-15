@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     admin_name: str = "Senova Administrator"
     admin_password: str = Field(default="", repr=False)
     trace_secret_pepper: str = Field(default="local-trace-secret-pepper-change-me", repr=False)
+    enable_trace_simulation_seed: bool = True
     ledger_adapter: Literal["database", "evm", "fabric"] = "database"
     ledger_network: str = "database-local"
     ledger_rpc_url: str = ""

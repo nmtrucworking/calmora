@@ -4,7 +4,7 @@
 }
 
 .hero {
-  min-height: min(44rem, 90svh);
+  min-height: min(36rem, 84svh);
   background: var(--senova-forest-900);
   color: var(--text-inverse);
 }
@@ -25,8 +25,8 @@
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: stretch;
-  min-height: min(44rem, 90svh);
-  padding-top: 6.5rem;
+  min-height: min(36rem, 84svh);
+  padding-top: 5.5rem;
 }
 
 .heroCopy {
@@ -122,7 +122,8 @@
 
 .heroFigure {
   position: relative;
-  min-height: 38rem;
+  min-height: 22rem;
+  max-height: 76svh;
   margin: 0;
   overflow: hidden;
 }

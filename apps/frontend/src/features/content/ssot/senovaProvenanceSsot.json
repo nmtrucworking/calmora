@@ -1,0 +1,882 @@
+{
+  "$schemaVersion": "1.1.0",
+  "datasetId": "senova-provenance-taxonomy-ssot",
+  "updatedAt": "2026-12-15",
+  "canonicalIngredientTruth": {
+    "lotus": {
+      "regionId": "an-giang",
+      "regionName": { "vi": "An Giang", "en": "An Giang" },
+      "cultivarId": "lotus-hong-phu-sa-an-giang",
+      "materialFormId": "part-bup-sen-say-kho",
+      "materialFormLabel": {
+        "vi": "Búp sen sấy khô nguyên bông (Sen An Giang)",
+        "en": "Whole dried lotus bud (An Giang Lotus)"
+      },
+      "terminologyRule": "Sử dụng chính xác 'búp sen sấy khô' / 'búp sen sấy khô nguyên bông'; KHÔNG sử dụng 'cánh sen sấy tạo hình búp'."
+    },
+    "tea": {
+      "regionId": "lam-dong",
+      "regionName": { "vi": "Lâm Đồng", "en": "Lam Dong Highlands" },
+      "teaId": "tea-green-lam-dong",
+      "teaLabel": {
+        "vi": "Trà xanh Lâm Đồng (Cao nguyên Bảo Lộc – Cầu Đất)",
+        "en": "Lam Dong Highland Green Tea (Bao Loc – Cau Dat)"
+      },
+      "terminologyRule": "Trà nền chính thức của hệ sản phẩm Senova là Trà xanh Lâm Đồng."
+    },
+    "craftAtelier": {
+      "regionId": "senova-hcm",
+      "facilityCode": "FACILITY-HCM-01",
+      "facilityLabel": {
+        "vi": "Senova Craft & QA Atelier · TP. Hồ Chí Minh",
+        "en": "Senova Craft & QA Atelier · Ho Chi Minh City"
+      }
+    }
+  },
+  "brandContext": {
+    "parentBrand": "Calmora",
+    "productBrand": "Senova",
+    "positioning": {
+      "vi": "Dự án trà sen trải nghiệm kết nối sản phẩm, nghi thức thưởng trà và câu chuyện văn hóa Việt Nam",
+      "en": "Experiential Vietnamese lotus tea house connecting product, mindful ritual, and cultural storytelling"
+    },
+    "narrativePillars": [
+      {
+        "code": "GIU",
+        "label": { "vi": "Giữ", "en": "Keep" },
+        "productSlug": "classic"
+      },
+      {
+        "code": "MO",
+        "label": { "vi": "Mở", "en": "Open" },
+        "productSlug": "petal-pack"
+      },
+      {
+        "code": "TRAO",
+        "label": { "vi": "Trao", "en": "Give / Share" },
+        "productSlug": "gift-set"
+      }
+    ],
+    "governanceRules": [
+      {
+        "id": "GOV-01",
+        "principle": {
+          "vi": "Nguyên liệu cốt lõi chuẩn hóa toàn hệ thống: Búp sen sấy khô An Giang kết hợp cùng Trà xanh Lâm Đồng.",
+          "en": "System-wide canonical core ingredients: Whole dried An Giang lotus bud paired with Lam Dong green tea."
+        },
+        "source": "canonicalIngredientTruth"
+      },
+      {
+        "id": "GOV-02",
+        "principle": {
+          "vi": "Không biến địa danh văn hóa khác thành nhãn xuất xứ sản phẩm khi lô thương mại sử dụng Sen An Giang và Trà Lâm Đồng.",
+          "en": "Never attribute commercial product origin to decorative place names outside verified batch provenance."
+        },
+        "source": "apps/frontend/src/features/about/data/aboutContent.ts"
+      },
+      {
+        "id": "GOV-03",
+        "principle": {
+          "vi": "Mô tả đúng cấu trúc vật lý của Petal Pack là búp sen thật sấy khô nguyên bông ôm lấy phần trà túi lọc định lượng, tuyệt đối không mô tả là cánh sen rời tạo hình lại.",
+          "en": "Accurately describe Petal Pack as a real whole dried lotus bud cradling a portioned filter tea sachet, never as loose petals reshaped into a bud."
+        },
+        "source": "apps/frontend/src/features/products/data/products.ts"
+      }
+    ]
+  },
+  "locations": {
+    "terroirAndCraftNodes": [
+      {
+        "id": "an-giang",
+        "isoCode": "VN-AG",
+        "nodeType": "lotus_terroir",
+        "claimStatus": "canonical_primary",
+        "aliases": [
+          "an giang",
+          "vn-ag",
+          "long xuyen",
+          "chau doc",
+          "thoai son",
+          "tri ton",
+          "song hau"
+        ],
+        "lat": 10.5216,
+        "lng": 105.1259,
+        "name": {
+          "vi": "An Giang",
+          "en": "An Giang"
+        },
+        "subregion": {
+          "vi": "Đầm sen phù sa đầu nguồn sông Hậu",
+          "en": "Upper Hau River alluvial lotus wetlands"
+        },
+        "subLocalities": [
+          "Đầu nguồn sông Hậu",
+          "Long Xuyên",
+          "Châu Đốc",
+          "Thoại Sơn",
+          "Tri Tôn"
+        ],
+        "elevation": {
+          "vi": "2 – 8m · Đồng bằng phù sa ngọt",
+          "en": "2 – 8m · Freshwater alluvial basin"
+        },
+        "terroir": {
+          "vi": "Phù sa cổ giàu khoáng chất ven sông Hậu cùng biên độ nắng sớm dịu giúp búp sen có cấu trúc đài – cánh dày, đều và giữ nguyên hình thái búp cùng hương thanh ngọt khi sấy khô nguyên bông.",
+          "en": "Mineral-rich Hau River alluvium and gentle morning sunlight nurture dense, symmetrical lotus buds that retain full blossom structure and clean floral sweetness after whole-bud drying."
+        },
+        "protocol": {
+          "vi": "Thu hái thủ công búp sen hàm tiếu từ 04:30 – 06:30 sáng khi vừa hé sương; sấy khô nguyên búp ở nhiệt độ thấp kiểm soát để giữ trọn hình hài và hương tự nhiên.",
+          "en": "Hand-harvested half-open buds between 04:30 – 06:30 AM at dew-break, followed by controlled low-temperature whole-bud drying."
+        },
+        "linkedEntityIds": ["lotus-hong-phu-sa-an-giang", "part-bup-sen-say-kho"],
+        "occurrences": [
+          "PostgreSQL trace_batches (PP-2601-A sourceSummary.lotusRegion)",
+          "apps/backend/app/seed/products.json",
+          "apps/frontend/src/features/products/data/products.ts",
+          "apps/frontend/src/features/qr/components/TraceabilitySheet.tsx",
+          "apps/frontend/src/features/trace/data/terroirAtlas.ts",
+          "apps/frontend/src/features/trace/pages/TracePage/index.tsx",
+          "apps/frontend/src/features/admin/TraceAdmin.tsx"
+        ]
+      },
+      {
+        "id": "lam-dong",
+        "isoCode": "VN-LD",
+        "nodeType": "tea_terroir",
+        "claimStatus": "canonical_primary",
+        "aliases": [
+          "lam dong",
+          "vn-ld",
+          "bao loc",
+          "cau dat",
+          "da lat",
+          "di linh"
+        ],
+        "lat": 11.5479,
+        "lng": 107.8077,
+        "name": {
+          "vi": "Lâm Đồng",
+          "en": "Lam Dong Highlands"
+        },
+        "subregion": {
+          "vi": "Cao nguyên Bảo Lộc – Cầu Đất",
+          "en": "Bao Loc – Cau Dat tea plateau"
+        },
+        "subLocalities": [
+          "Bảo Lộc",
+          "Cầu Đất",
+          "Đà Lạt",
+          "Di Linh"
+        ],
+        "elevation": {
+          "vi": "850 – 1.500m · Sương mù cao nguyên",
+          "en": "850 – 1,500m · Misty highland plateau"
+        },
+        "terroir": {
+          "vi": "Đất đỏ bazan thoát nước tốt kết hợp sương mù sáng – chiều và nhiệt độ 18–22°C giúp búp trà xanh Lâm Đồng tích lũy L-theanine cao, vị thanh mượt, ít chát gắt, tôn trọn hương sen An Giang.",
+          "en": "Well-drained basaltic soil and year-round highland mist (18–22°C) yield high L-theanine green tea with a silky, low-astringency body that elevates An Giang lotus aroma."
+        },
+        "protocol": {
+          "vi": "Hái chuẩn 1 tôm 2 lá non vào buổi sáng sau khi tan sương; diệt men nhẹ và sao khô kiểm soát độ ẩm < 5% để làm nền hòa quyện cùng búp sen sấy khô.",
+          "en": "One-bud-two-leaves morning plucking; gentle pan-firing stabilized below 5% moisture to harmonize with whole dried lotus buds."
+        },
+        "linkedEntityIds": ["tea-green-lam-dong"],
+        "occurrences": [
+          "PostgreSQL trace_batches (PP-2601-A sourceSummary.teaRegion)",
+          "apps/backend/app/seed/products.json",
+          "apps/frontend/src/features/products/data/products.ts",
+          "apps/frontend/src/features/qr/components/TraceabilitySheet.tsx",
+          "apps/frontend/src/features/trace/data/terroirAtlas.ts",
+          "apps/frontend/src/features/trace/pages/TracePage/index.tsx",
+          "apps/frontend/src/features/admin/TraceAdmin.tsx"
+        ]
+      },
+      {
+        "id": "senova-hcm",
+        "isoCode": "VN-SG",
+        "facilityCode": "FACILITY-HCM-01",
+        "nodeType": "craft_facility",
+        "claimStatus": "canonical_primary",
+        "aliases": [
+          "hcm",
+          "tp.hcm",
+          "tp. ho chi minh",
+          "ho chi minh",
+          "saigon",
+          "vn-sg",
+          "facility-hcm",
+          "facility-hcm-01",
+          "senova craft",
+          "senova atelier",
+          "calmora"
+        ],
+        "lat": 10.7769,
+        "lng": 106.7009,
+        "name": {
+          "vi": "TP. Hồ Chí Minh",
+          "en": "Ho Chi Minh City"
+        },
+        "subregion": {
+          "vi": "Senova Craft & QA Atelier",
+          "en": "Senova Craft & QA Atelier"
+        },
+        "subLocalities": [
+          "Senova Craft & QA Atelier (FACILITY-HCM-01)",
+          "Nội thành TP. Hồ Chí Minh"
+        ],
+        "elevation": {
+          "vi": "Phòng sạch kiểm soát 20–22°C · RH < 50%",
+          "en": "Controlled room 20–22°C · RH < 50%"
+        },
+        "terroir": {
+          "vi": "Trung tâm hội tụ trà xanh Lâm Đồng và búp sen sấy khô An Giang, hoàn thiện định lượng túi lọc trong lòng búp sen, khóa hương nhiệt độ thấp (42–45°C) và kiểm định QA trước khi đóng gói.",
+          "en": "Finishing atelier uniting Lam Dong green tea and whole dried An Giang lotus buds for low-temperature aroma locking (42–45°C), sensory QA, and security-seal packaging."
+        },
+        "protocol": {
+          "vi": "Kiểm định độ ẩm thành phẩm < 5%, đối chiếu cảm quan 3 bước, niêm phong mã định danh và neo mã băm SHA-256 lên sổ cái.",
+          "en": "Final moisture check (< 5%), 3-stage sensory cupping, tamper-evident sealing and SHA-256 ledger anchoring."
+        },
+        "linkedEntityIds": ["craft-whole-bud-low-temp-lock"],
+        "occurrences": [
+          "apps/frontend/src/features/products/data/products.ts",
+          "apps/backend/app/seed/products.json",
+          "apps/frontend/src/app/layout/SiteLayout.tsx",
+          "apps/frontend/src/features/trace/data/terroirAtlas.ts",
+          "apps/frontend/src/features/admin/TraceAdmin.tsx"
+        ]
+      },
+      {
+        "id": "dong-thap",
+        "isoCode": "VN-DT",
+        "nodeType": "lotus_terroir",
+        "claimStatus": "map_reference_only",
+        "aliases": [
+          "dong thap",
+          "vn-dt",
+          "thap muoi",
+          "cao lanh",
+          "sa dec"
+        ],
+        "lat": 10.5359,
+        "lng": 105.6882,
+        "name": {
+          "vi": "Đồng Tháp",
+          "en": "Dong Thap"
+        },
+        "subregion": {
+          "vi": "Vùng đầm sen Tháp Mười (Dữ liệu bản đồ tham chiếu)",
+          "en": "Thap Muoi wetland basin (Map reference)"
+        },
+        "subLocalities": ["Tháp Mười", "Cao Lãnh", "Sa Đéc"],
+        "elevation": {
+          "vi": "2 – 5m · Trũng ngập nước ngọt tự nhiên",
+          "en": "2 – 5m · Natural freshwater wetland"
+        },
+        "terroir": {
+          "vi": "Tọa độ tham chiếu bản đồ vùng sen Đồng bằng sông Cửu Long; không phải nguồn sen mặc định của sản phẩm Senova (nguồn chuẩn là An Giang).",
+          "en": "Mekong Delta cartographic reference node; not Senova's default lotus source (canonical source is An Giang)."
+        },
+        "protocol": {
+          "vi": "Chỉ hiển thị khi có mã lô thử nghiệm khai báo riêng.",
+          "en": "Displayed only if explicitly declared on a dedicated trial batch."
+        },
+        "linkedEntityIds": [],
+        "occurrences": [
+          "apps/frontend/src/features/commerce/pages/RequestFlow.tsx"
+        ]
+      },
+      {
+        "id": "thai-nguyen",
+        "isoCode": "VN-TN",
+        "nodeType": "tea_terroir",
+        "claimStatus": "map_reference_only",
+        "aliases": [
+          "thai nguyen",
+          "vn-tn",
+          "tan cuong",
+          "la bang",
+          "dai tu",
+          "tam dao"
+        ],
+        "lat": 21.5671,
+        "lng": 105.7725,
+        "name": {
+          "vi": "Thái Nguyên",
+          "en": "Thai Nguyen"
+        },
+        "subregion": {
+          "vi": "Vùng trà trung du Tân Cương (Dữ liệu bản đồ tham chiếu)",
+          "en": "Tan Cuong midland tea hills (Map reference)"
+        },
+        "subLocalities": ["Tân Cương", "La Bằng", "Đại Từ"],
+        "elevation": {
+          "vi": "200 – 350m · Sườn đồi trung du",
+          "en": "200 – 350m · Midland foothills"
+        },
+        "terroir": {
+          "vi": "Tọa độ tham chiếu bản đồ vùng trà phía Bắc; đã được thay thế bằng Trà xanh Lâm Đồng làm trà nền chuẩn của Senova.",
+          "en": "Northern tea cartographic reference node; superseded by Lam Dong green tea as Senova's canonical base tea."
+        },
+        "protocol": {
+          "vi": "Chỉ hiển thị khi có mã lô chuyên biệt khai báo riêng.",
+          "en": "Displayed only if explicitly declared on a dedicated batch."
+        },
+        "linkedEntityIds": [],
+        "occurrences": [
+          "apps/frontend/src/features/commerce/pages/RequestFlow.tsx"
+        ]
+      },
+      {
+        "id": "ha-noi",
+        "isoCode": "VN-HN",
+        "nodeType": "lotus_terroir",
+        "claimStatus": "editorial_heritage_reference",
+        "aliases": [
+          "ha noi",
+          "hanoi",
+          "vn-hn",
+          "ho tay",
+          "tay ho",
+          "west lake",
+          "dam tri",
+          "quang ba",
+          "quang an",
+          "thang long",
+          "song hong"
+        ],
+        "lat": 21.0583,
+        "lng": 105.8235,
+        "name": {
+          "vi": "Hồ Tây · Hà Nội",
+          "en": "West Lake · Hanoi"
+        },
+        "subregion": {
+          "vi": "Đầm Trị – Quảng Bá – Quảng An (Bối cảnh văn hóa tham chiếu)",
+          "en": "Tri Pond, Quang Ba & Quang An (Cultural heritage context)"
+        },
+        "subLocalities": [
+          "Hồ Tây (Tây Hồ)",
+          "Đầm Trị",
+          "Quảng Bá",
+          "Quảng An",
+          "Sông Hồng",
+          "Thăng Long – Hà Nội"
+        ],
+        "elevation": {
+          "vi": "12 – 18m · Vi khí hậu hồ lớn",
+          "en": "12 – 18m · Micro-climate lagoon"
+        },
+        "terroir": {
+          "vi": "Không gian di sản văn hóa trà sen Việt được giới thiệu trong chuyên mục câu chuyện & mùa sen; không dùng làm nhãn xuất xứ cho lô sản phẩm dùng Sen An Giang.",
+          "en": "Vietnamese lotus tea heritage context featured in editorial stories; not claimed as commercial batch origin for An Giang lotus products."
+        },
+        "protocol": {
+          "vi": "Tham chiếu văn hóa nghề ướp trà sen cổ truyền.",
+          "en": "Cultural reference for ancestral Vietnamese lotus tea craft."
+        },
+        "linkedEntityIds": ["lotus-bach-diep-ho-tay", "craft-heritage-7-cycle-charcoal"],
+        "occurrences": [
+          "apps/frontend/src/features/content/sitePages.ts",
+          "apps/frontend/src/features/content/publicI18n.ts",
+          "apps/frontend/src/features/story/data/storyContent.ts",
+          "apps/frontend/src/app/layout/SiteLayout.tsx"
+        ]
+      },
+      {
+        "id": "hue",
+        "isoCode": "VN-26",
+        "nodeType": "lotus_terroir",
+        "claimStatus": "map_reference_only",
+        "aliases": [
+          "hue",
+          "co do hue",
+          "thua thien hue",
+          "vn-26",
+          "tinh tam",
+          "ho tinh tam"
+        ],
+        "lat": 16.4756,
+        "lng": 107.575,
+        "name": {
+          "vi": "Cố đô Huế",
+          "en": "Imperial Hue"
+        },
+        "subregion": {
+          "vi": "Hồ Tịnh Tâm (Dữ liệu bản đồ tham chiếu)",
+          "en": "Tinh Tam Lake (Map reference)"
+        },
+        "subLocalities": ["Hồ Tịnh Tâm", "Thừa Thiên Huế"],
+        "elevation": {
+          "vi": "10 – 15m · Hồ cổ nội thành",
+          "en": "10 – 15m · Heritage royal pond"
+        },
+        "terroir": {
+          "vi": "Tọa độ tham chiếu bản đồ miền Trung trên hệ thống truy xuất.",
+          "en": "Central Vietnam cartographic reference node."
+        },
+        "protocol": {
+          "vi": "Chỉ hiển thị khi có mã lô chuyên biệt khai báo riêng.",
+          "en": "Displayed only if explicitly declared on a dedicated batch."
+        },
+        "linkedEntityIds": [],
+        "occurrences": [
+          "apps/frontend/src/features/commerce/pages/RequestFlow.tsx"
+        ]
+      },
+      {
+        "id": "ha-giang",
+        "isoCode": "VN-HG",
+        "nodeType": "tea_terroir",
+        "claimStatus": "map_reference_only",
+        "aliases": [
+          "ha giang",
+          "vn-hg",
+          "tay con linh",
+          "hoang su phi",
+          "shan tuyet"
+        ],
+        "lat": 22.7833,
+        "lng": 104.8833,
+        "name": {
+          "vi": "Hà Giang",
+          "en": "Ha Giang Mountains"
+        },
+        "subregion": {
+          "vi": "Dãy Tây Côn Lĩnh – Hoàng Su Phì (Dữ liệu bản đồ tham chiếu)",
+          "en": "Tay Con Linh – Hoang Su Phi (Map reference)"
+        },
+        "subLocalities": ["Tây Côn Lĩnh", "Hoàng Su Phì"],
+        "elevation": {
+          "vi": "1.300 – 1.700m · Vùng núi cao",
+          "en": "1,300 – 1,700m · High mountain range"
+        },
+        "terroir": {
+          "vi": "Tọa độ tham chiếu bản đồ vùng trà núi cao; không phải trà nền của Senova (trà nền chuẩn là Trà xanh Lâm Đồng).",
+          "en": "High-mountain tea cartographic reference; not Senova's base tea (canonical base is Lam Dong green tea)."
+        },
+        "protocol": {
+          "vi": "Chỉ hiển thị khi có mã lô chuyên biệt khai báo riêng.",
+          "en": "Displayed only if explicitly declared on a dedicated batch."
+        },
+        "linkedEntityIds": [],
+        "occurrences": [
+          "apps/frontend/src/features/commerce/pages/RequestFlow.tsx"
+        ]
+      }
+    ],
+    "deliveryAndSovereignScopes": [
+      {
+        "code": "VN",
+        "category": "delivery_scope",
+        "label": { "vi": "Toàn quốc (Việt Nam)", "en": "Nationwide (Vietnam)" },
+        "appliedToProducts": ["classic"],
+        "notes": "Phạm vi giao hàng dự kiến cho Senova Classic và xuất xứ Việt Nam của Senova Gift Set; đi kèm danh mục 63 tỉnh/thành trong RequestFlow.",
+        "occurrences": [
+          "apps/frontend/src/features/products/data/products.ts",
+          "apps/backend/app/seed/products.json",
+          "apps/frontend/src/features/commerce/pages/RequestFlow.tsx"
+        ]
+      },
+      {
+        "code": "HCM",
+        "category": "delivery_scope",
+        "label": { "vi": "TP. Hồ Chí Minh", "en": "Ho Chi Minh City" },
+        "appliedToProducts": ["petal-pack", "gift-set"],
+        "notes": "Phạm vi giao nhận ưu tiên cho các lô thử nghiệm giới hạn (Petal Pack & Gift Set) nhằm kiểm soát điều kiện nhiệt – ẩm và độ nguyên vẹn của búp sen sấy khô.",
+        "occurrences": [
+          "apps/frontend/src/features/products/data/products.ts",
+          "apps/backend/app/seed/products.json",
+          "apps/frontend/src/features/products/pages/ProductDetailPage/index.tsx",
+          "apps/frontend/src/features/commerce/pages/index.tsx"
+        ]
+      },
+      {
+        "code": "HQ-CONTACT-HUBS",
+        "category": "brand_presence",
+        "label": { "vi": "TP. Hồ Chí Minh & Hà Nội, Việt Nam", "en": "Ho Chi Minh & Hanoi, Vietnam" },
+        "appliedToProducts": ["classic", "petal-pack", "gift-set"],
+        "notes": "Địa điểm hiện diện thương hiệu và tư vấn Concierge hiển thị ở chân trang toàn cục.",
+        "occurrences": [
+          "apps/frontend/src/app/layout/SiteLayout.tsx"
+        ]
+      },
+      {
+        "code": "VN-MARITIME-SOVEREIGNTY",
+        "category": "cartographic_sovereignty",
+        "entities": [
+          {
+            "id": "hoang-sa",
+            "label": { "vi": "QĐ. Hoàng Sa (Việt Nam)", "en": "Hoang Sa Archipelago (Vietnam)" },
+            "approxCoords": { "lat": 16.5, "lng": 112.0 }
+          },
+          {
+            "id": "truong-sa",
+            "label": { "vi": "QĐ. Trường Sa (Việt Nam)", "en": "Truong Sa Archipelago (Vietnam)" },
+            "approxCoords": { "lat": 10.0, "lng": 114.0 }
+          },
+          {
+            "id": "phu-quoc",
+            "label": { "vi": "Đảo Phú Quốc", "en": "Phu Quoc Island" },
+            "approxCoords": { "lat": 10.22, "lng": 103.96 }
+          },
+          {
+            "id": "bien-dong",
+            "label": { "vi": "Biển Đông", "en": "East Sea (Bien Dong)" }
+          }
+        ],
+        "occurrences": [
+          "apps/frontend/src/features/trace/components/ProvenanceMap.tsx"
+        ]
+      }
+    ]
+  },
+  "lotusTaxonomy": {
+    "cultivars": [
+      {
+        "id": "lotus-hong-phu-sa-an-giang",
+        "scientificName": "Nelumbo nucifera Gaertn.",
+        "name": {
+          "vi": "Sen An Giang (Đầm sen phù sa sông Hậu)",
+          "en": "An Giang Alluvial Pink Lotus (Hau River Basin)"
+        },
+        "originNodeId": "an-giang",
+        "claimStatus": "canonical_primary",
+        "harvestSeason": {
+          "vi": "Quanh năm, rộ vụ Xuân – Hè (thu hái 04:30 – 06:30 sáng)",
+          "en": "Year-round with Spring–Summer peak (harvested 04:30 – 06:30 AM)"
+        },
+        "sensoryProfile": {
+          "vi": "Búp sen hàm tiếu cân đối, cánh dày sắc hồng tươi, hương thanh ngọt tự nhiên và giữ nguyên cấu trúc búp sau khi sấy khô nguyên bông.",
+          "en": "Symmetrical half-open buds with thick rosy petals, clean floral sweetness, and intact whole-bud geometry after low-temp drying."
+        },
+        "usedInProducts": ["classic", "petal-pack", "gift-set"],
+        "occurrences": [
+          "PostgreSQL trace_batches (PP-2601-A)",
+          "apps/backend/app/seed/products.json",
+          "apps/frontend/src/features/products/data/products.ts",
+          "apps/frontend/src/features/content/luxuryCopy.ts",
+          "apps/frontend/src/features/trace/data/terroirAtlas.ts"
+        ]
+      },
+      {
+        "id": "lotus-bach-diep-ho-tay",
+        "scientificName": "Nelumbo nucifera 'Bach Diep'",
+        "name": {
+          "vi": "Sen Bách Diệp Tây Hồ (Tham chiếu di sản văn hóa)",
+          "en": "West Lake Bach Diep Lotus (Cultural Heritage Reference)"
+        },
+        "originNodeId": "ha-noi",
+        "claimStatus": "editorial_heritage_reference",
+        "harvestSeason": {
+          "vi": "Tháng 5 – Tháng 7 hằng năm",
+          "en": "May – July annually"
+        },
+        "sensoryProfile": {
+          "vi": "Giống sen trăm cánh gắn với ký ức văn hóa ướp trà cổ truyền được nhắc trong bài viết chuyên đề Mùa sen & Câu chuyện.",
+          "en": "Hundred-petal heritage cultivar referenced solely in cultural & seasonal editorial essays."
+        },
+        "usedInProducts": [],
+        "editorialNote": "Chỉ xuất hiện ở tầng kể chuyện văn hóa (/seasonal, /story); nguyên liệu thực tế của sản phẩm Senova là Sen An Giang.",
+        "occurrences": [
+          "apps/frontend/src/features/content/sitePages.ts",
+          "apps/frontend/src/features/content/publicI18n.ts",
+          "apps/frontend/src/features/story/data/storyContent.ts"
+        ]
+      }
+    ],
+    "botanicalParts": [
+      {
+        "id": "part-bup-sen-say-kho",
+        "name": {
+          "vi": "Búp sen sấy khô nguyên bông (Sen An Giang)",
+          "en": "Whole dried lotus bud (An Giang Lotus)"
+        },
+        "isCanonicalProductComponent": true,
+        "deprecatedIncorrectTerms": [
+          "Cánh sen sấy tạo hình búp",
+          "Cánh sen tạo hình búp",
+          "Petal Pack tạo hình búp sen",
+          "dried lotus petals shaped into a lotus bud"
+        ],
+        "roleInCraft": "Búp sen An Giang thật được thu hái lúc hàm tiếu và sấy khô nguyên bông, giữ nguyên hình hài búp sen tự nhiên ôm lấy túi lọc trà xanh Lâm Đồng 2g bên trong (1 búp sen sấy khô / 1 lần pha).",
+        "occurrences": [
+          "apps/frontend/src/features/products/data/products.ts",
+          "apps/backend/app/seed/products.json",
+          "apps/frontend/src/features/content/i18n.ts",
+          "apps/frontend/src/features/content/luxuryCopy.ts",
+          "apps/frontend/src/features/content/qrExperience.ts",
+          "apps/backend/app/seed/cutover.py",
+          "apps/backend/app/seed/qr_experience_content.json"
+        ]
+      },
+      {
+        "id": "part-gao-sen",
+        "name": { "vi": "Hạt gạo sen (Túi phấn nhụy trắng)", "en": "Lotus rice (White anther sacs)" },
+        "isCanonicalProductComponent": false,
+        "roleInCraft": "Túi tinh dầu thơm đầu nhụy sen giúp tỏa hương tự nhiên trong lòng búp sen và xuất hiện trong câu chuyện văn hóa ướp trà.",
+        "occurrences": [
+          "apps/frontend/src/features/content/sitePages.ts",
+          "apps/frontend/src/features/story/data/storyContent.ts",
+          "apps/frontend/src/features/trace/data/terroirAtlas.ts"
+        ]
+      },
+      {
+        "id": "part-nhuy-va-dai-sen",
+        "name": { "vi": "Nhụy sen & Đài sen", "en": "Lotus stamens & receptacle pod" },
+        "isCanonicalProductComponent": false,
+        "roleInCraft": "Cấu trúc tự nhiên bên trong búp sen và mô hình 3D tương tác ở trang chủ.",
+        "occurrences": [
+          "apps/frontend/src/features/content/publicI18n.ts",
+          "apps/frontend/src/features/landing/three/TeaCore.tsx"
+        ]
+      },
+      {
+        "id": "part-cu-than-la-sen",
+        "name": { "vi": "Củ sen, Thân sen & Lá sen", "en": "Lotus rhizome, stem & leaf" },
+        "isCanonicalProductComponent": false,
+        "roleInCraft": "Biểu tượng vòng đời cây sen trong trang /story và cảnh quan lá sen 3D.",
+        "occurrences": [
+          "apps/frontend/src/features/story/data/storyContent.ts",
+          "apps/frontend/src/features/landing/three/LotusLeaf.tsx"
+        ]
+      }
+    ]
+  },
+  "teaTaxonomy": {
+    "baseTeas": [
+      {
+        "id": "tea-green-lam-dong",
+        "scientificName": "Camellia sinensis (L.) Kuntze",
+        "name": {
+          "vi": "Trà xanh Lâm Đồng (Cao nguyên Bảo Lộc – Cầu Đất)",
+          "en": "Lam Dong Highland Green Tea (Bao Loc – Cau Dat)"
+        },
+        "originNodeId": "lam-dong",
+        "claimStatus": "canonical_primary",
+        "deprecatedIncorrectTerms": [
+          "Trà xanh Thái Nguyên",
+          "búp trà shan tuyết cổ thụ",
+          "whole ancient tea leaves"
+        ],
+        "pluckingStandard": {
+          "vi": "Búp trà non 1 tôm 2 lá thu hái buổi sáng sau khi tan sương, sao khô kiểm soát độ ẩm < 5%",
+          "en": "1 bud 2 young leaves plucked after morning mist, stabilized below 5% moisture"
+        },
+        "sensoryProfile": {
+          "vi": "Giàu L-theanine, sắc nước vàng sáng trong, vị thanh mượt, ít chát gắt, nâng đỡ trọn vẹn hương sen An Giang.",
+          "en": "High L-theanine, bright golden liquor, silky body with low astringency that elevates An Giang lotus fragrance."
+        },
+        "usedInProducts": ["classic", "petal-pack", "gift-set"],
+        "occurrences": [
+          "PostgreSQL trace_batches (PP-2601-A)",
+          "apps/backend/app/seed/products.json",
+          "apps/frontend/src/features/products/data/products.ts",
+          "apps/frontend/src/features/content/sitePages.ts",
+          "apps/frontend/src/features/content/publicI18n.ts",
+          "apps/frontend/src/features/qr/components/TraceabilitySheet.tsx",
+          "apps/frontend/src/features/trace/data/terroirAtlas.ts"
+        ]
+      }
+    ],
+    "scentedTeaExpressions": [
+      {
+        "id": "expr-classic-daily-lotus",
+        "name": {
+          "vi": "Trà xanh Lâm Đồng ướp hương sen An Giang (Senova Classic)",
+          "en": "An Giang Lotus-Scented Lam Dong Green Tea (Senova Classic)"
+        },
+        "productSlug": "classic",
+        "unitPortion": "2g trà xanh Lâm Đồng ướp hương sen An Giang / túi lọc",
+        "canonicalBrewSpec": {
+          "waterTempC": "80–85°C",
+          "waterVolumeMl": "180–200 ml",
+          "steepTimeMinutes": "3–4 phút"
+        },
+        "occurrences": [
+          "apps/frontend/src/features/products/data/products.ts",
+          "apps/backend/app/seed/products.json"
+        ]
+      },
+      {
+        "id": "expr-petal-pack-whole-bud",
+        "name": {
+          "vi": "Trà xanh Lâm Đồng trong búp sen sấy khô An Giang (Senova Petal Pack)",
+          "en": "Lam Dong Green Tea in Whole Dried An Giang Lotus Bud (Senova Petal Pack)"
+        },
+        "productSlug": "petal-pack",
+        "unitPortion": "2g trà xanh Lâm Đồng túi lọc + 01 búp sen An Giang sấy khô nguyên bông",
+        "canonicalBrewSpec": {
+          "waterTempC": "85°C",
+          "waterVolumeMl": "220 ml",
+          "steepTimeMinutes": "3 phút"
+        },
+        "occurrences": [
+          "apps/frontend/src/features/products/data/products.ts",
+          "apps/backend/app/seed/products.json",
+          "apps/backend/app/seed/cutover.py"
+        ]
+      }
+    ]
+  },
+  "craftAndMaterials": {
+    "processingTechniques": [
+      {
+        "id": "craft-whole-bud-low-temp-lock",
+        "name": {
+          "vi": "Ủ trà xanh Lâm Đồng trong búp sen An Giang & sấy khô nguyên búp giữ hương nhiệt độ thấp (42–45°C)",
+          "en": "Lam Dong green tea nestled in An Giang lotus bud & whole-bud low-temperature drying (42–45°C)"
+        },
+        "claimStatus": "canonical_primary",
+        "parameters": "Phòng sạch 20–22°C, RH < 50%, độ ẩm thành phẩm < 5%, giữ nguyên hình thái búp sen sấy khô tự nhiên, không dùng hương liệu tổng hợp.",
+        "occurrences": [
+          "apps/frontend/src/features/trace/data/terroirAtlas.ts",
+          "apps/frontend/src/features/admin/TraceAdmin.tsx"
+        ]
+      },
+      {
+        "id": "craft-heritage-7-cycle-charcoal",
+        "name": {
+          "vi": "Ướp gạo sen truyền thống nhiều chu kỳ (Tham chiếu di sản văn hóa)",
+          "en": "Multi-cycle ancestral lotus anther scenting (Cultural heritage reference)"
+        },
+        "claimStatus": "editorial_heritage_reference",
+        "parameters": "Kỹ nghệ truyền thống được giới thiệu trong chuyên mục Mùa sen để tôn vinh văn hóa trà Việt.",
+        "occurrences": [
+          "apps/frontend/src/features/content/sitePages.ts",
+          "apps/frontend/src/features/content/publicI18n.ts"
+        ]
+      }
+    ],
+    "packagingMaterials": [
+      {
+        "id": "mat-filter-sachet",
+        "name": { "vi": "Túi lọc trà đơn vị có dây kéo", "en": "Single-cup drawstring filter sachet" },
+        "usedInProducts": ["classic", "petal-pack", "gift-set"]
+      },
+      {
+        "id": "mat-moisture-barrier-tray",
+        "name": { "vi": "Màng ghép ngăn ẩm & khay định hình bảo vệ búp sen sấy khô", "en": "Moisture-barrier pouch & individual protective tray for whole dried lotus bud" },
+        "usedInProducts": ["classic", "petal-pack"]
+      },
+      {
+        "id": "mat-fine-art-paper",
+        "name": { "vi": "Giấy mỹ thuật / giấy mộc có niêm phong định danh", "en": "Fine craft paper with tamper-evident identity seal" },
+        "usedInProducts": ["classic", "petal-pack", "gift-set"]
+      },
+      {
+        "id": "mat-do-paper-story-card",
+        "name": { "vi": "Thiệp giấy dó thủ công / thẻ câu chuyện QR & thiệp lời nhắn song ngữ", "en": "Handmade Do-paper card, QR story card & bilingual message card" },
+        "usedInProducts": ["petal-pack", "gift-set"]
+      },
+      {
+        "id": "mat-silk-wrap",
+        "name": { "vi": "Giấy lụa & túi lụa thủ công", "en": "Tissue silk wrap & handcrafted silk pouch" },
+        "usedInProducts": ["classic", "gift-set"]
+      },
+      {
+        "id": "mat-rigid-and-lacquer-box",
+        "name": { "vi": "Hộp quà cứng hoàn thiện thủ công & hộp sơn mài phiên bản mùa vụ", "en": "Hand-finished rigid gift box & seasonal lacquerware box" },
+        "usedInProducts": ["gift-set"]
+      }
+    ]
+  },
+  "productCatalogSsot": [
+    {
+      "slug": "classic",
+      "skuPrefix": "SEN-CLS",
+      "name": "Senova Classic",
+      "pillar": "Giữ",
+      "coreIngredients": {
+        "tea": "Trà xanh Lâm Đồng",
+        "lotus": "Hương sen tự nhiên từ Sen An Giang"
+      },
+      "canonicalVariants": [
+        { "sku": "SEN-CLS-10", "id": "daily-box", "label": "Hộp 10 túi lọc", "netWeight": "20g (10 x 2g)", "deliveryScopeCode": "VN" },
+        { "sku": "SEN-CLS-03", "id": "trial-set", "label": "Bộ thử 3 túi", "netWeight": "6g (3 x 2g)", "deliveryScopeCode": "VN" }
+      ],
+      "shelfLifeMonths": 9
+    },
+    {
+      "slug": "petal-pack",
+      "skuPrefix": "SEN-PET",
+      "name": "Senova Petal Pack",
+      "pillar": "Mở",
+      "activePilotBatchCode": "PP-2601-A",
+      "coreIngredients": {
+        "tea": "Trà xanh Lâm Đồng (2g / túi lọc)",
+        "lotus": "01 búp sen An Giang sấy khô nguyên bông"
+      },
+      "canonicalVariants": [
+        { "sku": "SEN-PET-03", "id": "petal-single", "label": "Hộp 3 búp", "netWeight": "6g trà + 3 búp sen sấy khô", "deliveryScopeCode": "HCM" },
+        { "sku": "SEN-PET-09", "id": "petal-hosting", "label": "Hộp 9 búp", "netWeight": "18g trà + 9 búp sen sấy khô", "deliveryScopeCode": "HCM" }
+      ],
+      "shelfLifeMonths": 6
+    },
+    {
+      "slug": "gift-set",
+      "skuPrefix": "SEN-GFT",
+      "name": "Senova Gift Set",
+      "pillar": "Trao",
+      "coreIngredients": {
+        "tea": "Trà xanh Lâm Đồng",
+        "lotus": "Búp sen sấy khô An Giang"
+      },
+      "canonicalVariants": [
+        { "sku": "SEN-GFT-01", "id": "gift-personal", "label": "Gift Set cá nhân", "netWeight": "Classic + Petal Pack búp sen sấy khô", "deliveryScopeCode": "HCM" },
+        { "sku": "SEN-GFT-B2B", "id": "gift-corporate", "label": "Gift Set doanh nghiệp", "netWeight": "Tùy biến theo yêu cầu", "deliveryScopeCode": "HCM" }
+      ],
+      "shelfLifeMonths": 6
+    }
+  ],
+  "auditDiscrepancies": [
+    {
+      "id": "DISC-01",
+      "category": "origin_and_botanical_form",
+      "severity": "high",
+      "status": "resolved_in_codebase",
+      "summary": "Đã chuẩn hóa toàn bộ sản phẩm sang Búp sen sấy khô An Giang + Trà xanh Lâm Đồng (loại bỏ mô tả sai 'cánh sen sấy tạo hình búp' và 'Trà xanh Thái Nguyên' / 'trà Shan Tuyết').",
+      "conflictingSources": [
+        { "source": "Trước chuẩn hóa (products.json, products.ts, i18n.ts, luxuryCopy.ts, cutover.py)", "value": "Cánh sen sấy tạo hình búp + Trà xanh Thái Nguyên / Shan Tuyết / Đồng Tháp" },
+        { "source": "Chuẩn SSOT hiện hành", "value": "Búp sen sấy khô nguyên bông (An Giang) + Trà xanh Lâm Đồng" }
+      ],
+      "ssotResolution": "Đã đồng bộ xuyên suốt SSOT JSON, seed Backend, catalog Frontend, trang Nghi thức, tờ thông tin QR và mặc định hệ thống Truy xuất nguồn gốc."
+    },
+    {
+      "id": "DISC-02",
+      "category": "variant_pack_sizes",
+      "severity": "medium",
+      "status": "documented",
+      "summary": "Số lượng đơn vị đóng gói của Classic và Petal Pack đang có hai cách gọi giữa Catalog DB (10 túi / 3 & 9 búp) và tầng copy Luxury/I18n (12 gói / Set 6 & 18).",
+      "conflictingSources": [
+        { "source": "products.ts & apps/backend/app/seed/products.json", "value": "Classic: Hộp 10 túi lọc & Bộ thử 3 túi | Petal Pack: Hộp 3 búp & Hộp 9 búp" },
+        { "source": "i18n.ts, luxuryCopy.ts & admin/data.ts", "value": "Classic: Hộp 12 gói & Bộ thử 3 gói | Petal Pack: Set 6 & Set 18" }
+      ],
+      "ssotResolution": "Giữ cấu hình SKU vật lý trong products.json làm chuẩn vận hành và thống nhất khi chốt bao bì thương mại."
+    },
+    {
+      "id": "DISC-03",
+      "category": "gifting_materials",
+      "severity": "low",
+      "status": "documented",
+      "summary": "Thành phần Gift Set trên trang Câu chuyện/Mùa sen mô tả phiên bản sơn mài cao cấp hơn cấu hình hộp cứng tiêu chuẩn.",
+      "conflictingSources": [
+        { "source": "storyContent.ts & sitePages.ts (/seasonal)", "value": "Hộp sơn mài, bộ dụng cụ pha trà, bao bì lụa thủ công, thiệp giấy dó" },
+        { "source": "products.ts & products.json (SEN-GFT-01)", "value": "Hộp quà cứng hoàn thiện thủ công, Classic, Petal Pack, thẻ câu chuyện & thiệp lời nhắn" }
+      ],
+      "ssotResolution": "Phân tách hộp quà cứng cho bản tiêu chuẩn (SEN-GFT-01) và hộp sơn mài/giấy dó cho bản giới hạn theo mùa & doanh nghiệp."
+    },
+    {
+      "id": "DISC-04",
+      "category": "contact_endpoints",
+      "severity": "low",
+      "status": "documented",
+      "summary": "Địa chỉ email liên hệ xuất hiện dưới nhiều hộp thư khác nhau giữa Footer và trang Chính sách.",
+      "conflictingSources": [
+        { "source": "SiteLayout.tsx (Footer)", "value": "senova.calmora@gmail.com" },
+        { "source": "sitePages.ts & publicI18n.ts (/privacy)", "value": "hello@senova.vn" }
+      ],
+      "ssotResolution": "Thống nhất một hộp thư chính thức khi mở vận hành thương mại."
+    }
+  ]
+}

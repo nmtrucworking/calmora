@@ -36,8 +36,51 @@ export type CancellationPolicy = {
   };
 };
 
+const CATALOG_SYNC_EVENT = "senova:catalog-updated";
+const CATALOG_CHANNEL_NAME = "senova-catalog";
+
+export function notifyCatalogUpdated() {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(CATALOG_SYNC_EVENT));
+  }
+  if (typeof BroadcastChannel !== "undefined") {
+    try {
+      const channel = new BroadcastChannel(CATALOG_CHANNEL_NAME);
+      channel.postMessage({ type: CATALOG_SYNC_EVENT, at: Date.now() });
+      channel.close();
+    } catch {
+      // Ignore BroadcastChannel errors in restricted contexts.
+    }
+  }
+}
+
+export function subscribeCatalogUpdates(onUpdate: () => void): () => void {
+  const handleEvent = () => onUpdate();
+  if (typeof window !== "undefined") {
+    window.addEventListener(CATALOG_SYNC_EVENT, handleEvent);
+  }
+  let channel: BroadcastChannel | null = null;
+  if (typeof BroadcastChannel !== "undefined") {
+    try {
+      channel = new BroadcastChannel(CATALOG_CHANNEL_NAME);
+      channel.onmessage = handleEvent;
+    } catch {
+      channel = null;
+    }
+  }
+  return () => {
+    if (typeof window !== "undefined") {
+      window.removeEventListener(CATALOG_SYNC_EVENT, handleEvent);
+    }
+    channel?.close();
+  };
+}
+
 export async function fetchProducts(signal?: AbortSignal): Promise<SenovaProduct[]> {
-  const response = await fetch(`${getApiBaseUrl()}/api/products`, { signal });
+  const response = await fetch(`${getApiBaseUrl()}/api/v1/products`, {
+    signal,
+    cache: "no-store",
+  });
   const result = (await response.json()) as ApiResponse<SenovaProduct[]>;
   if (!response.ok || !result.success || !result.data) {
     throw new CatalogApiError(
@@ -45,7 +88,9 @@ export async function fetchProducts(signal?: AbortSignal): Promise<SenovaProduct
       result.error?.message ?? "Product catalog is unavailable.",
     );
   }
-  return result.data;
+  return result.data.filter(
+    (product) => product.status !== "draft" && product.status !== "archived",
+  );
 }
 
 export async function fetchProductForSelection(slug: string): Promise<SenovaProduct> {

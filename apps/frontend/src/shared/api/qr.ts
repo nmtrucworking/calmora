@@ -1,23 +1,33 @@
 import { resolveQrCode } from "@features/qr/services/qrRegistry";
 import type { QrResolveResult } from "@features/qr/types/qr";
 import type { ApiResponse } from "@shared/api/submissions";
-import { canUseDevFixtures, getApiBaseUrl, hasApiBaseUrl } from "@shared/api/config";
+import { canUseDevFixtures, getApiBaseUrl, hasApiBaseUrl, isTraceSimulationEnabled } from "@shared/api/config";
 
 export async function resolveQr(code: string): Promise<QrResolveResult> {
   if (canUseDevFixtures()) {
     return resolveQrCode(code);
   }
-  if (!hasApiBaseUrl()) return {
-    code: code.trim().toUpperCase(),
-    status: "unknown",
-    message: "QR service is not configured.",
-  };
+  if (!hasApiBaseUrl()) {
+    if (isTraceSimulationEnabled()) {
+      const simulated = resolveQrCode(code);
+      if (simulated.status !== "unknown") return simulated;
+    }
+    return {
+      code: code.trim().toUpperCase(),
+      status: "unknown",
+      message: "QR service is not configured.",
+    };
+  }
 
   try {
     const response = await fetch(`${getApiBaseUrl()}/api/qr/${encodeURIComponent(code)}`);
     const result = (await response.json()) as ApiResponse<QrResolveResult>;
 
     if (!response.ok || !result.success || !result.data) {
+      if (isTraceSimulationEnabled() && (response.status === 404 || response.status >= 500)) {
+        const simulated = resolveQrCode(code);
+        if (simulated.status !== "unknown") return simulated;
+      }
       return {
         code: code.trim().toUpperCase(),
         status: "unknown",
@@ -27,6 +37,10 @@ export async function resolveQr(code: string): Promise<QrResolveResult> {
 
     return result.data;
   } catch {
+    if (isTraceSimulationEnabled()) {
+      const simulated = resolveQrCode(code);
+      if (simulated.status !== "unknown") return simulated;
+    }
     return {
       code: code.trim().toUpperCase(),
       status: "unknown",

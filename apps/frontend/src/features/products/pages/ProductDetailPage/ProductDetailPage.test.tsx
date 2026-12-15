@@ -24,6 +24,31 @@ describe("ProductDetailPage", () => {
     expect(markup).toContain(product.name);
     expect(markup).toContain("Thêm vào danh sách chọn");
     expect(markup).toContain(`/experience/${product.slug}`);
+    expect(markup).toContain("data-content-source=");
     expect(markup).not.toContain("This product page is being prepared.");
+  });
+
+  it("hides product content immediately when Admin switches status to draft", () => {
+    const draftProduct: SenovaProduct = { ...products[1], status: "draft" };
+    const markup = renderProduct(draftProduct);
+
+    expect(markup).toContain("Trang sản phẩm đang được chuẩn bị.");
+    expect(markup).not.toContain("Thêm vào danh sách chọn");
+  });
+
+  it("renders live Admin edits for name, tagline, shortDescription and custom slugs", () => {
+    const adminEdited: SenovaProduct = {
+      ...products[1],
+      name: "Senova Búp Sen Đặc Tuyển",
+      tagline: "Tagline chỉnh trực tiếp từ Admin",
+      shortDescription: "Mô tả ngắn cập nhật trực tiếp từ Admin",
+      priceLabel: "520.000 VNĐ / hộp",
+    };
+    const markup = renderProduct(adminEdited);
+
+    expect(markup).toContain("Senova Búp Sen Đặc Tuyển");
+    expect(markup).toContain("Tagline chỉnh trực tiếp từ Admin");
+    expect(markup).toContain("Mô tả ngắn cập nhật trực tiếp từ Admin");
+    expect(markup).toContain("520.000 VNĐ / hộp");
   });
 });

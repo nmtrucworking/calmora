@@ -15,6 +15,7 @@ from app.modules.catalog import CatalogRepository, CatalogService
 from app.modules.qr import QrRepository, QrService
 from app.modules.submissions import SubmissionService
 from app.modules.trace import TraceRepository, TraceService
+from app.modules.trace_simulation import SeedSimulationTraceService
 
 
 @dataclass
@@ -26,7 +27,7 @@ class Services:
     rate_limiter: InMemoryRateLimiter
     admin: AdminService | None
     content: ContentRepository | None
-    trace: TraceService | None
+    trace: TraceService | SeedSimulationTraceService | None
     commerce: CommerceRepository | None
 
 
@@ -51,6 +52,10 @@ def build_services(settings: Settings, repository: Any, seed_dir: Path) -> Servi
         rate_limiter=InMemoryRateLimiter(),
         admin=AdminService(AdminRepository(repository), settings.app_env) if hasattr(repository, "_engine") else None,
         content=ContentRepository(repository) if hasattr(repository, "_engine") else None,
-        trace=TraceService(TraceRepository(repository), settings) if hasattr(repository, "_engine") else None,
+        trace=(
+            TraceService(TraceRepository(repository), settings)
+            if hasattr(repository, "_engine")
+            else (SeedSimulationTraceService(seed_dir, settings) if settings.enable_trace_simulation_seed else None)
+        ),
         commerce=CommerceRepository(repository) if hasattr(repository, "_engine") else None,
     )

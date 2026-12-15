@@ -17,6 +17,10 @@ import {
 } from "lucide-react";
 import { Link } from "@app/router/RouterContext";
 import { useLanguage } from "@app/providers/LanguageContext";
+import { useProductCatalog } from "@app/providers/ProductCatalogContext";
+import { ContentSourceBadge } from "@shared/components/ui/ContentSourceBadge";
+import { getImageAssetByPath } from "@features/content/imageManifest";
+import { resolvePublicProduct, sortCatalogProducts } from "@features/products/utils/resolvePublicProduct";
 import styles from "./LuxuryEditorialPage.module.css";
 import type { InfoBlock } from "@features/content/sitePages";
 
@@ -60,12 +64,12 @@ type LuxuryEditorialPageProps = {
 const editorialCopy = {
   vi: {
     ritual: {
-      sequenceEyebrow: "Một nghi thức Senova",
-      sequenceTitle: "Sáu chuyển động. Một khoảng trà.",
-      statement: "Nghi thức không thêm thời gian. Nó trả lại sự chú ý.",
-      editEyebrow: "Chọn hình thức",
-      editTitle: "Ba cách để bắt đầu một khoảng trà.",
-      closing: "Bắt đầu bằng một sản phẩm phù hợp với nhịp sống của bạn.",
+      sequenceEyebrow: "Liên Trà Hoà Thức",
+      sequenceTitle: "Lục thức giao hoà. Một khoảng trà tĩnh tại.",
+      statement: "Sen trà giao hoà trong từng chuyển động; chuyện Việt ngân nga giữa khoảng tĩnh đợi.",
+      editEyebrow: "Hệ sinh thái Giữ — Mở — Trao",
+      editTitle: "Ba hình thức tiếp nối Liên Trà Hoà Thức.",
+      closing: "Quét mã QR ngay khi mở hộp hoặc chọn sản phẩm phù hợp với nhịp thưởng trà của bạn.",
     },
     gifting: {
       sequenceEyebrow: "Nghệ thuật trao tặng",
@@ -78,12 +82,12 @@ const editorialCopy = {
   },
   en: {
     ritual: {
-      sequenceEyebrow: "A Senova ritual",
-      sequenceTitle: "Six gestures. One quiet tea moment.",
-      statement: "Ritual does not add time. It gives attention back.",
-      editEyebrow: "Choose a form",
-      editTitle: "Three ways to begin a quiet tea moment.",
-      closing: "Begin with the expression that suits your rhythm.",
+      sequenceEyebrow: "Liên Trà Hoà Thức · Lotus–Tea Harmony Ritual",
+      sequenceTitle: "Six movements in harmony. One mindful tea pause.",
+      statement: "Lotus and tea meet in every gesture; Vietnamese stories echo within the quiet wait.",
+      editEyebrow: "Keep — Open — Share Ecosystem",
+      editTitle: "Three expressions carrying Liên Trà Hoà Thức forward.",
+      closing: "Scan your package QR upon unboxing or choose the expression that suits your rhythm.",
     },
     gifting: {
       sequenceEyebrow: "The art of gifting",
@@ -96,30 +100,6 @@ const editorialCopy = {
   },
 } as const;
 
-const productEdit = [
-  {
-    href: "/products/classic",
-    image: "/assets/products/classic-pack-optimized.jpg",
-    image720: "/assets/products/classic-pack-720.webp",
-    image1440: "/assets/products/classic-pack-1440.webp",
-    name: "Classic",
-  },
-  {
-    href: "/products/petal-pack",
-    image: "/assets/products/petal-pack-optimized.jpg",
-    image720: "/assets/products/petal-pack-720.webp",
-    image1440: "/assets/products/petal-pack-1440.webp",
-    name: "Petal Pack",
-  },
-  {
-    href: "/products/gift-set",
-    image: "/assets/products/gift-set-optimized.jpg",
-    image720: "/assets/products/gift-set-720.webp",
-    image1440: "/assets/products/gift-set-1440.webp",
-    name: "Gift Set",
-  },
-] as const;
-
 export function LuxuryEditorialPage({
   blocks,
   description,
@@ -130,14 +110,30 @@ export function LuxuryEditorialPage({
   variant,
 }: LuxuryEditorialPageProps) {
   const { language } = useLanguage();
+  const { products, catalogSource, getProductBySlug } = useProductCatalog();
   const copy = editorialCopy[language][variant];
   const isRitual = variant === "ritual";
+  const activeProducts = sortCatalogProducts(products).map((item) =>
+    resolvePublicProduct(item, language, catalogSource),
+  );
+  const secondaryProductSlug = secondaryAction?.href.startsWith("/experience/")
+    ? secondaryAction.href.split("/")[2]
+    : secondaryAction?.href.startsWith("/products/")
+      ? secondaryAction.href.split("/")[2]
+      : undefined;
+  const resolvedSecondaryAction =
+    secondaryAction && (!secondaryProductSlug || getProductBySlug(secondaryProductSlug))
+      ? secondaryAction
+      : undefined;
 
   return (
     <article className={styles.page} data-variant={variant}>
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>{eyebrow}</p>
+          <div className="mb-2 flex flex-wrap items-center gap-2">
+            <p className={styles.eyebrow}>{eyebrow}</p>
+            <ContentSourceBadge mode="editorial-static" inverse />
+          </div>
           <h1>{title}</h1>
           <p className={styles.heroDescription}>{description}</p>
         </div>
@@ -216,23 +212,46 @@ export function LuxuryEditorialPage({
       </section>
 
       {isRitual ? (
-        <section className={styles.productEdit}>
-          <header>
-            <p className={styles.eyebrow}>{copy.editEyebrow}</p>
-            <h2>{copy.editTitle}</h2>
-          </header>
-          <div className={styles.productRail}>
-            {productEdit.map((product) => (
-              <Link className={styles.productMoment} href={product.href} key={product.href}>
-                <picture>
-                  <source type="image/webp" srcSet={publicImageSrcSet(`${product.image720} 720w, ${product.image1440} 1440w`)} />
-                  <img src={publicImageUrl(product.image)} alt="" loading="lazy" />
-                </picture>
-                <span>{product.name}<ArrowRight aria-hidden="true" /></span>
-              </Link>
-            ))}
-          </div>
-        </section>
+        activeProducts.length > 0 ? (
+          <section className={styles.productEdit}>
+            <header>
+              <div>
+                <p className={styles.eyebrow}>{copy.editEyebrow}</p>
+                <div className="mt-2">
+                  <ContentSourceBadge mode={catalogSource === "api" ? "admin-live" : "mock-fallback"} />
+                </div>
+              </div>
+              <h2>{copy.editTitle}</h2>
+            </header>
+            <div
+              className={styles.productRail}
+              style={{
+                gridTemplateColumns:
+                  activeProducts.length === 1
+                    ? "minmax(0, 1fr)"
+                    : activeProducts.length === 2
+                      ? "repeat(2, minmax(0, 1fr))"
+                      : undefined,
+              }}
+            >
+              {activeProducts.map((product) => {
+                const asset = getImageAssetByPath(product.image);
+                const webpSource = asset?.sources.find((source) => source.type === "image/webp");
+                return (
+                  <Link className={styles.productMoment} href={`/products/${product.slug}`} key={product.slug}>
+                    <picture>
+                      {webpSource ? (
+                        <source type="image/webp" srcSet={publicImageSrcSet(webpSource.srcSet)} />
+                      ) : null}
+                      <img src={publicImageUrl(product.image)} alt={product.heroAlt} loading="lazy" />
+                    </picture>
+                    <span>{product.name}<ArrowRight aria-hidden="true" /></span>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        ) : null
       ) : (
         <section className={styles.giftingInterlude}>
           <p className={styles.eyebrow}>{copy.editEyebrow}</p>
@@ -246,9 +265,9 @@ export function LuxuryEditorialPage({
           <Link href={primaryAction.href} className={styles.primaryAction}>
             {primaryAction.label}<ArrowRight aria-hidden="true" />
           </Link>
-          {secondaryAction ? (
-            <Link href={secondaryAction.href} className={styles.secondaryAction}>
-              {secondaryAction.label}
+          {resolvedSecondaryAction ? (
+            <Link href={resolvedSecondaryAction.href} className={styles.secondaryAction}>
+              {resolvedSecondaryAction.label}
             </Link>
           ) : null}
         </div>

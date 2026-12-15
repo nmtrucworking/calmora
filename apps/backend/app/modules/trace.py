@@ -23,6 +23,7 @@ from app.db.schema import (
     audit_logs,
     ledger_anchors,
     ledger_outbox,
+    products,
     qr_records,
     trace_activation_attempts,
     trace_batches,
@@ -33,7 +34,7 @@ from app.db.schema import (
     trace_units,
 )
 from app.ledger import build_ledger
-from app.modules.admin import require
+from app.modules.admin import current_identity, require
 
 SCHEMA_VERSION = "trace-bundle-v1"
 PUBLIC_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"
@@ -42,6 +43,20 @@ PRODUCT_NAMES = {
     "petal-pack": "Senova Petal Pack",
     "classic": "Senova Classic Pack",
     "gift-set": "Senova Gift Set",
+}
+PRODUCT_ROLES = {
+    "petal-pack": "Mở",
+    "classic": "Giữ",
+    "gift-set": "Trao",
+}
+TRACE_READ_PERMISSIONS = {
+    "trace.batches.write",
+    "trace.batches.approve",
+    "trace.units.write",
+    "trace.units.export_secrets",
+    "trace.risk.review",
+    "trace.recall",
+    "trace.ledger.write",
 }
 PUBLIC_STATUS = {
     "generated": ("not-distributed", "UNIT_NOT_DISTRIBUTED"),
@@ -163,6 +178,58 @@ class RiskReviewWrite(BaseModel):
     reason: str = Field(min_length=3, max_length=5000)
 
 
+class BulkTransitionWrite(BaseModel):
+    action: Literal["mark-printed", "mark-packed", "mark-distributed"]
+    publicCodes: list[str] = Field(min_length=1, max_length=1000)
+    dryRun: bool = True
+
+
+class DocumentCreate(BaseModel):
+    documentType: str = Field(min_length=2, max_length=64)
+    sha256: str = Field(min_length=16, max_length=80)
+    issuedBy: str | None = Field(default=None, max_length=255)
+    issuedAt: datetime | None = None
+    referenceCode: str | None = Field(default=None, max_length=200)
+    visibility: Literal["public", "private"] = "public"
+
+
+def _event_title(item: dict[str, Any]) -> str:
+    payload = item.get("payload_json")
+    if isinstance(payload, dict) and payload.get("title"):
+        return str(payload["title"])
+    return str(item["event_type"]).replace("_", " ").title()
+
+
+def _public_event(item: dict[str, Any]) -> dict[str, Any]:
+    raw_payload = item.get("payload_json")
+    details: dict[str, Any] = {}
+    if isinstance(raw_payload, dict):
+        for key, val in raw_payload.items():
+            if key != "title" and not str(key).startswith("_") and val is not None and val != "":
+                details[str(key)] = val
+    return {
+        "type": item["event_type"],
+        "occurredAt": _iso(item["occurred_at"]),
+        "title": _event_title(item),
+        "locationLabel": item["location_code"],
+        "actorOrg": item.get("actor_org"),
+        "payloadHash": item.get("payload_hash"),
+        "details": details,
+    }
+
+
+def _public_documents(documents: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [
+        {
+            "documentType": doc["document_type"],
+            "sha256": doc["sha256"],
+            "issuedBy": doc.get("issued_by"),
+            "issuedAt": _iso(doc.get("issued_at")),
+        }
+        for doc in documents
+    ]
+
+
 class TraceRepository:
     def __init__(self, engine: Engine | Any):
         self._engine_source = engine
@@ -251,6 +318,40 @@ class TraceRepository:
             db.execute(update(trace_batches).where(trace_batches.c.id == batch_id).values(updated_at=now))
         return dict(row)
 
+    def add_document(self, batch_id: str, payload: DocumentCreate, actor_id: str) -> dict[str, Any]:
+        batch = self.get_batch(batch_id=batch_id)
+        if not batch:
+            raise DomainError(404, "TRACE_BATCH_NOT_FOUND", "Trace batch was not found.")
+        now, doc_id = datetime.now(UTC), str(uuid4())
+        normalized_sha = payload.sha256.strip().lower()
+        if not normalized_sha.startswith("sha256:"):
+            normalized_sha = f"sha256:{normalized_sha}"
+        storage_ref = f"cert://{batch['batch_code']}/{payload.referenceCode or doc_id}"
+        values = {
+            "id": doc_id,
+            "batch_id": batch_id,
+            "document_type": payload.documentType.strip(),
+            "storage_key": storage_ref,
+            "sha256": normalized_sha,
+            "issued_by": payload.issuedBy.strip() if payload.issuedBy else None,
+            "issued_at": payload.issuedAt or now,
+            "visibility": payload.visibility,
+            "created_at": now,
+        }
+        with self.engine.begin() as db:
+            row = db.execute(insert(trace_documents).values(**values).returning(*trace_documents.c)).mappings().one()
+            db.execute(update(trace_batches).where(trace_batches.c.id == batch_id).values(updated_at=now))
+            self._audit(
+                db,
+                actor_id,
+                "trace.document.added",
+                "trace_batch",
+                batch_id,
+                {"documentType": values["document_type"], "sha256": normalized_sha},
+                None,
+            )
+        return dict(row)
+
     def approve_batch(self, batch_id: str, actor_id: str) -> dict[str, Any]:
         now = datetime.now(UTC)
         with self.engine.begin() as db:
@@ -294,6 +395,31 @@ class TraceRepository:
                 update(trace_events)
                 .where(trace_events.c.entity_type == "batch", trace_events.c.entity_id == batch_id)
                 .values(status="approved", approved_by=actor_id, approved_at=now)
+            )
+            product_exists = db.execute(
+                select(products.c.id).where(products.c.id == batch["product_slug"])
+            ).scalar_one_or_none()
+            batch_qr_data = {
+                "code": batch["batch_code"],
+                "productSlug": batch["product_slug"],
+                "batchCode": batch["batch_code"],
+                "contentVersion": batch["content_version"] or "v1",
+                "flowType": "batch-trace",
+                "status": "active",
+                "traceUrl": f"/trace/{batch['batch_code']}",
+            }
+            db.execute(
+                pg_insert(qr_records)
+                .values(
+                    code=batch["batch_code"],
+                    product_id=batch["product_slug"] if product_exists else None,
+                    flow_type="batch-trace",
+                    trace_batch_id=batch_id,
+                    data=batch_qr_data,
+                    created_at=now,
+                    updated_at=now,
+                )
+                .on_conflict_do_nothing(index_elements=[qr_records.c.code])
             )
             self._enqueue(db, "batch", batch_id, revision, now)
             self._audit(db, actor_id, "trace.batch.approved", "trace_batch", batch_id, {"revision": revision}, None)
@@ -484,6 +610,343 @@ class TraceRepository:
             raise DomainError(404, "TRACE_BATCH_NOT_FOUND", "Trace batch was not found.")
         return dict(batch), [dict(row) for row in events], [dict(row) for row in documents]
 
+    def list_batches(
+        self,
+        *,
+        product_slug: str | None = None,
+        status: str | None = None,
+        query: str | None = None,
+    ) -> list[dict[str, Any]]:
+        statement = select(trace_batches).order_by(trace_batches.c.created_at.desc())
+        if product_slug:
+            statement = statement.where(trace_batches.c.product_slug == product_slug.strip().lower())
+        if status:
+            statement = statement.where(trace_batches.c.status == status.strip().lower())
+        if query:
+            normalized_q = f"%{query.strip().upper()}%"
+            statement = statement.where(func.upper(trace_batches.c.batch_code).like(normalized_q))
+        with self.engine.connect() as db:
+            batches = [dict(row) for row in db.execute(statement).mappings().all()]
+            if not batches:
+                return []
+            batch_ids = [item["id"] for item in batches]
+            unit_rows = (
+                db.execute(
+                    select(
+                        trace_units.c.batch_id,
+                        trace_units.c.status,
+                        trace_units.c.risk_level,
+                        func.count().label("cnt"),
+                    )
+                    .where(trace_units.c.batch_id.in_(batch_ids))
+                    .group_by(trace_units.c.batch_id, trace_units.c.status, trace_units.c.risk_level)
+                )
+                .mappings()
+                .all()
+            )
+            event_rows = (
+                db.execute(
+                    select(trace_events.c.entity_id, func.count().label("cnt"))
+                    .where(trace_events.c.entity_type == "batch", trace_events.c.entity_id.in_(batch_ids))
+                    .group_by(trace_events.c.entity_id)
+                )
+                .mappings()
+                .all()
+            )
+            anchor_rows = (
+                db.execute(
+                    select(ledger_anchors)
+                    .where(ledger_anchors.c.entity_type == "batch", ledger_anchors.c.entity_id.in_(batch_ids))
+                    .order_by(ledger_anchors.c.revision.desc())
+                )
+                .mappings()
+                .all()
+            )
+            outbox_rows = (
+                db.execute(
+                    select(ledger_outbox.c.aggregate_id, ledger_outbox.c.status).where(
+                        ledger_outbox.c.aggregate_type == "batch",
+                        ledger_outbox.c.aggregate_id.in_(batch_ids),
+                        ledger_outbox.c.status.in_(("pending", "failed")),
+                    )
+                )
+                .mappings()
+                .all()
+            )
+
+        counts_by_batch: dict[str, dict[str, int]] = {
+            item_id: {
+                "total": 0,
+                "generated": 0,
+                "printed": 0,
+                "packed": 0,
+                "distributed": 0,
+                "activated": 0,
+                "risk": 0,
+                "recalled": 0,
+                "void": 0,
+            }
+            for item_id in batch_ids
+        }
+        for u_row in unit_rows:
+            bucket = counts_by_batch[u_row["batch_id"]]
+            cnt = int(u_row["cnt"])
+            bucket["total"] += cnt
+            u_status = str(u_row["status"])
+            if u_status in bucket:
+                bucket[u_status] += cnt
+            if u_row["risk_level"] in {"watch", "high", "confirmed"} or u_status in {
+                "recheck",
+                "suspicious",
+                "compromised",
+            }:
+                bucket["risk"] += cnt
+
+        events_by_batch = {row["entity_id"]: int(row["cnt"]) for row in event_rows}
+        latest_anchor: dict[str, dict[str, Any]] = {}
+        for a_row in anchor_rows:
+            if a_row["entity_id"] not in latest_anchor:
+                latest_anchor[a_row["entity_id"]] = dict(a_row)
+        outbox_by_batch = {row["aggregate_id"]: str(row["status"]) for row in outbox_rows}
+
+        results: list[dict[str, Any]] = []
+        for batch in batches:
+            bid = batch["id"]
+            anchor = latest_anchor.get(bid)
+            outbox_status = outbox_by_batch.get(bid)
+            anchor_status = outbox_status or (anchor["status"] if anchor else "not-anchored")
+            results.append(
+                {
+                    **_batch_admin(batch),
+                    "recallReason": batch["recall_reason"],
+                    "publicMessage": batch["public_message"],
+                    "eventCount": events_by_batch.get(bid, 0),
+                    "unitCounts": counts_by_batch[bid],
+                    "anchorStatus": anchor_status,
+                    "anchoredRootHash": anchor["root_hash"] if anchor else None,
+                    "createdAt": _iso(batch["created_at"]),
+                    "updatedAt": _iso(batch["updated_at"]),
+                }
+            )
+        return results
+
+    def get_batch_detail(self, batch_id: str) -> dict[str, Any]:
+        summaries = [item for item in self.list_batches() if item["id"] == batch_id]
+        if not summaries:
+            raise DomainError(404, "TRACE_BATCH_NOT_FOUND", "Trace batch was not found.")
+        summary = summaries[0]
+        with self.engine.connect() as db:
+            events = (
+                db.execute(
+                    select(trace_events)
+                    .where(trace_events.c.entity_type == "batch", trace_events.c.entity_id == batch_id)
+                    .order_by(trace_events.c.occurred_at, trace_events.c.id)
+                )
+                .mappings()
+                .all()
+            )
+            documents = (
+                db.execute(
+                    select(trace_documents)
+                    .where(trace_documents.c.batch_id == batch_id)
+                    .order_by(trace_documents.c.created_at)
+                )
+                .mappings()
+                .all()
+            )
+            anchors = (
+                db.execute(
+                    select(ledger_anchors)
+                    .where(ledger_anchors.c.entity_type == "batch", ledger_anchors.c.entity_id == batch_id)
+                    .order_by(ledger_anchors.c.revision.desc())
+                )
+                .mappings()
+                .all()
+            )
+        return {
+            **summary,
+            "events": [
+                {
+                    "id": item["id"],
+                    "eventType": item["event_type"],
+                    "title": _event_title(dict(item)),
+                    "status": item["status"],
+                    "occurredAt": _iso(item["occurred_at"]),
+                    "locationCode": item["location_code"],
+                    "actorOrg": item["actor_org"],
+                    "payload": item["payload_json"],
+                    "payloadHash": item["payload_hash"],
+                }
+                for item in events
+            ],
+            "documents": [
+                {
+                    "id": doc["id"],
+                    "documentType": doc["document_type"],
+                    "sha256": doc["sha256"],
+                    "visibility": doc["visibility"],
+                    "issuedBy": doc["issued_by"],
+                    "issuedAt": _iso(doc["issued_at"]),
+                }
+                for doc in documents
+            ],
+            "anchors": [
+                {
+                    "id": anc["id"],
+                    "revision": anc["revision"],
+                    "rootHash": anc["root_hash"],
+                    "network": anc["network"],
+                    "transactionId": anc["transaction_id"],
+                    "status": anc["status"],
+                    "confirmedAt": _iso(anc["confirmed_at"]),
+                }
+                for anc in anchors
+            ],
+        }
+
+    def enqueue_batch_anchor(self, batch_id: str, actor_id: str) -> dict[str, Any]:
+        now = datetime.now(UTC)
+        with self.engine.begin() as db:
+            batch = (
+                db.execute(select(trace_batches).where(trace_batches.c.id == batch_id).with_for_update())
+                .mappings()
+                .first()
+            )
+            if not batch:
+                raise DomainError(404, "TRACE_BATCH_NOT_FOUND", "Trace batch was not found.")
+            if batch["status"] not in {"approved", "distributed", "recalled"}:
+                raise DomainError(409, "TRACE_STATE_CONFLICT", "Only approved or recalled batches can be anchored.")
+            self._enqueue(db, "batch", batch_id, int(batch["revision"]), now)
+            self._audit(
+                db,
+                actor_id,
+                "trace.batch.anchor_queued",
+                "trace_batch",
+                batch_id,
+                {"revision": int(batch["revision"])},
+                None,
+            )
+        return dict(batch)
+
+    def list_units(
+        self,
+        *,
+        batch_id: str | None = None,
+        status: str | None = None,
+        risk_level: str | None = None,
+        query: str | None = None,
+        limit: int = 100,
+    ) -> list[dict[str, Any]]:
+        safe_limit = min(max(limit, 1), 500)
+        statement = (
+            select(
+                trace_units,
+                trace_batches.c.batch_code.label("batch_code"),
+                trace_batches.c.product_slug.label("product_slug"),
+            )
+            .join(trace_batches, trace_batches.c.id == trace_units.c.batch_id)
+            .order_by(trace_units.c.updated_at.desc(), trace_units.c.public_code)
+            .limit(safe_limit)
+        )
+        if batch_id:
+            statement = statement.where(trace_units.c.batch_id == batch_id)
+        if status:
+            statement = statement.where(trace_units.c.status == status.strip().lower())
+        if risk_level:
+            if risk_level == "flagged":
+                statement = statement.where(
+                    trace_units.c.risk_level.in_(("watch", "high", "confirmed"))
+                    | trace_units.c.status.in_(("recheck", "suspicious", "compromised"))
+                )
+            else:
+                statement = statement.where(trace_units.c.risk_level == risk_level.strip().lower())
+        if query:
+            normalized_q = f"%{query.strip().upper()}%"
+            statement = statement.where(func.upper(trace_units.c.public_code).like(normalized_q))
+        with self.engine.connect() as db:
+            rows = db.execute(statement).mappings().all()
+        return [
+            {
+                **_unit_admin(dict(row)),
+                "batchCode": row["batch_code"],
+                "productSlug": row["product_slug"],
+                "uniqueClientCount": row["unique_client_count"],
+                "printedAt": _iso(row["printed_at"]),
+                "packedAt": _iso(row["packed_at"]),
+                "distributedAt": _iso(row["distributed_at"]),
+                "createdAt": _iso(row["created_at"]),
+                "updatedAt": _iso(row["updated_at"]),
+            }
+            for row in rows
+        ]
+
+    def bulk_transition_units(
+        self, public_codes: list[str], action: str, dry_run: bool, actor_id: str
+    ) -> dict[str, Any]:
+        source, target, timestamp_column = TRANSITIONS[action]
+        ordered_codes: list[str] = []
+        seen_codes: set[str] = set()
+        for raw in public_codes:
+            normalized = raw.strip().upper()
+            if normalized and normalized not in seen_codes:
+                seen_codes.add(normalized)
+                ordered_codes.append(normalized)
+        if not ordered_codes:
+            raise DomainError(422, "VALIDATION_ERROR", "At least one public code is required.")
+
+        now = datetime.now(UTC)
+        valid: list[str] = []
+        invalid: list[dict[str, str]] = []
+        with self.engine.begin() as db:
+            rows = (
+                db.execute(select(trace_units).where(func.upper(trace_units.c.public_code).in_(ordered_codes)))
+                .mappings()
+                .all()
+            )
+            by_code = {str(row["public_code"]).upper(): dict(row) for row in rows}
+            valid_ids: list[str] = []
+            for code in ordered_codes:
+                unit = by_code.get(code)
+                if not unit:
+                    invalid.append({"publicCode": code, "reason": "not_found"})
+                elif unit["status"] != source:
+                    invalid.append({"publicCode": code, "reason": f"expected_{source}_got_{unit['status']}"})
+                else:
+                    valid.append(code)
+                    valid_ids.append(str(unit["id"]))
+            updated_count = 0
+            if not dry_run and valid_ids:
+                result = db.execute(
+                    update(trace_units)
+                    .where(trace_units.c.id.in_(valid_ids), trace_units.c.status == source)
+                    .values(
+                        status=target,
+                        version=trace_units.c.version + 1,
+                        updated_at=now,
+                        **{timestamp_column: now},
+                    )
+                )
+                updated_count = int(result.rowcount or 0)
+                self._audit(
+                    db,
+                    actor_id,
+                    f"trace.units.bulk_{target}",
+                    "trace_unit",
+                    "bulk",
+                    {"action": action, "count": updated_count},
+                    None,
+                )
+        return {
+            "action": action,
+            "dryRun": dry_run,
+            "totalRequested": len(ordered_codes),
+            "validCount": len(valid),
+            "invalidCount": len(invalid),
+            "updatedCount": updated_count,
+            "validCodes": valid,
+            "invalid": invalid,
+        }
+
     @staticmethod
     def _enqueue(db: Any, entity_type: str, entity_id: str, revision: int, now: datetime) -> None:
         db.execute(
@@ -656,7 +1119,7 @@ class TraceService:
         unit = self.repository.get_unit(public_code=public_code)
         if not unit:
             raise DomainError(404, "TRACE_UNIT_NOT_FOUND", "Trace unit was not found.")
-        batch, events, _ = self.repository.batch_context(unit["batch_id"])
+        batch, events, documents = self.repository.batch_context(unit["batch_id"])
         status, message_code = PUBLIC_STATUS["recalled" if batch["status"] == "recalled" else unit["status"]]
         proof = self.proof(public_code)
         return {
@@ -664,10 +1127,11 @@ class TraceService:
             "product": {
                 "slug": batch["product_slug"],
                 "name": PRODUCT_NAMES.get(batch["product_slug"], batch["product_slug"]),
-                "role": "Mở",
+                "role": PRODUCT_ROLES.get(batch["product_slug"], "Mở"),
             },
             "batch": {
                 "batchCode": batch["batch_code"],
+                "productionDate": _iso(batch["production_date"]),
                 "packagedAt": _iso(batch["packaged_at"]),
                 "bestBefore": _iso(batch["best_before"]),
             },
@@ -679,20 +1143,15 @@ class TraceService:
             },
             "trace": {
                 "sourceSummary": batch["source_summary"],
-                "timeline": [
-                    {
-                        "type": item["event_type"],
-                        "occurredAt": _iso(item["occurred_at"]),
-                        "title": item["event_type"].replace("_", " ").title(),
-                        "locationLabel": item["location_code"],
-                    }
-                    for item in events
-                ],
+                "timeline": [_public_event(item) for item in events],
+                "documents": _public_documents(documents),
             },
             "proof": {
                 "status": proof["anchorStatus"],
                 "network": proof["network"],
+                "revision": proof["revision"],
                 "rootHash": proof["anchoredRootHash"],
+                "localRootHash": proof["localRootHash"],
                 "transactionId": proof["transactionId"],
                 "match": proof["match"],
             },
@@ -702,26 +1161,62 @@ class TraceService:
             },
         }
 
+    def batch_proof(self, batch_code: str) -> dict[str, Any]:
+        batch = self.repository.get_batch(batch_code=batch_code)
+        if not batch or not batch["public_visibility"]:
+            raise DomainError(404, "TRACE_BATCH_NOT_FOUND", "Public trace batch was not found.")
+        anchor = self._latest_anchor("batch", batch["id"])
+        bundle = self._bundle("batch", batch["id"], anchor["revision"] if anchor else batch["revision"])
+        local_root = sha256_json(bundle)
+        return {
+            "entityType": "batch",
+            "entityBatchCode": batch["batch_code"],
+            "schemaVersion": SCHEMA_VERSION,
+            "revision": anchor["revision"] if anchor else batch["revision"],
+            "localRootHash": local_root,
+            "anchoredRootHash": anchor["root_hash"] if anchor else None,
+            "match": bool(anchor and hmac.compare_digest(local_root, anchor["root_hash"])),
+            "anchorStatus": anchor["status"] if anchor else "pending",
+            "network": anchor["network"] if anchor else self.settings.ledger_network,
+            "transactionId": anchor["transaction_id"] if anchor else None,
+        }
+
     def batch_trace(self, batch_code: str) -> dict[str, Any]:
         batch = self.repository.get_batch(batch_code=batch_code)
         if not batch or not batch["public_visibility"]:
             raise DomainError(404, "TRACE_BATCH_NOT_FOUND", "Public trace batch was not found.")
-        _, events, _ = self.repository.batch_context(batch["id"])
+        _, events, documents = self.repository.batch_context(batch["id"])
+        proof = self.batch_proof(batch["batch_code"])
+        slug = str(batch["product_slug"])
         return {
             "batchCode": batch["batch_code"],
-            "productSlug": batch["product_slug"],
+            "productSlug": slug,
+            "product": {
+                "slug": slug,
+                "name": PRODUCT_NAMES.get(slug, slug),
+                "role": PRODUCT_ROLES.get(slug, "Mở"),
+            },
             "status": batch["status"],
+            "productionDate": _iso(batch["production_date"]),
             "packagedAt": _iso(batch["packaged_at"]),
             "bestBefore": _iso(batch["best_before"]),
+            "publicMessage": batch["public_message"] if batch["status"] == "recalled" else None,
             "sourceSummary": batch["source_summary"],
-            "timeline": [
-                {
-                    "type": event["event_type"],
-                    "occurredAt": _iso(event["occurred_at"]),
-                    "locationLabel": event["location_code"],
-                }
-                for event in events
-            ],
+            "timeline": [_public_event(event) for event in events],
+            "documents": _public_documents(documents),
+            "proof": {
+                "status": proof["anchorStatus"],
+                "network": proof["network"],
+                "revision": proof["revision"],
+                "rootHash": proof["anchoredRootHash"],
+                "localRootHash": proof["localRootHash"],
+                "transactionId": proof["transactionId"],
+                "match": proof["match"],
+            },
+            "content": {
+                "experiencePath": f"/experience/{slug}",
+                "contentVersion": batch["content_version"] or "v1",
+            },
         }
 
     def scan(self, public_code: str, payload: ScanWrite, request: Request) -> dict[str, Any]:
@@ -969,6 +1464,28 @@ class TraceService:
             for row in rows
         ]
 
+    def list_outbox(self, status: str | None = None, limit: int = 100) -> list[dict[str, Any]]:
+        safe_limit = min(max(limit, 1), 300)
+        statement = select(ledger_outbox).order_by(ledger_outbox.c.created_at.desc()).limit(safe_limit)
+        if status:
+            statement = statement.where(ledger_outbox.c.status == status.strip().lower())
+        with self.repository.engine.connect() as db:
+            rows = db.execute(statement).mappings().all()
+        return [
+            {
+                "id": row["id"],
+                "aggregateType": row["aggregate_type"],
+                "aggregateId": row["aggregate_id"],
+                "revision": row["revision"],
+                "status": row["status"],
+                "attempts": row["attempts"],
+                "lastError": row["last_error"],
+                "availableAt": _iso(row["available_at"]),
+                "updatedAt": _iso(row["updated_at"]),
+            }
+            for row in rows
+        ]
+
     def retry_outbox(self, job_id: str) -> dict[str, Any]:
         now = datetime.now(UTC)
         with self.repository.engine.begin() as db:
@@ -1021,11 +1538,28 @@ def _unit_admin(row: dict[str, Any]) -> dict[str, Any]:
 router = APIRouter(tags=["trace"])
 
 
-def trace_service(request: Request) -> TraceService:
+def trace_service(request: Request) -> Any:
     service = request.app.state.services.trace
     if service is None:
         raise DomainError(503, "TRACE_SERVICE_UNAVAILABLE", "Trace service is unavailable.")
     return service
+
+
+def require_trace_read():
+    def dependency(request: Request, identity: dict[str, Any] = Depends(current_identity)) -> dict[str, Any]:
+        if not (set(identity["permissions"]) & TRACE_READ_PERMISSIONS):
+            request.app.state.services.admin.repository.audit(
+                identity["id"],
+                "permission.denied",
+                "permission",
+                "trace.read",
+                {"method": request.method, "path": request.url.path},
+                getattr(request.state, "request_id", None),
+            )
+            raise DomainError(403, "PERMISSION_DENIED", "Permission is required.")
+        return identity
+
+    return dependency
 
 
 @router.get("/trace/units/{public_code}")
@@ -1036,6 +1570,11 @@ async def public_unit(public_code: str, service: TraceService = Depends(trace_se
 @router.get("/trace/batches/{batch_code}")
 async def public_batch(batch_code: str, service: TraceService = Depends(trace_service)):
     return success(service.batch_trace(batch_code))
+
+
+@router.get("/trace/batches/{batch_code}/proof")
+async def public_batch_proof(batch_code: str, service: TraceService = Depends(trace_service)):
+    return success(service.batch_proof(batch_code))
 
 
 @router.post("/trace/units/{public_code}/scan")
@@ -1067,6 +1606,28 @@ async def public_proof(public_code: str, service: TraceService = Depends(trace_s
     return success(service.proof(public_code))
 
 
+@router.get("/admin/trace/batches")
+async def list_batches(
+    productSlug: str | None = None,
+    status: str | None = None,
+    q: str | None = None,
+    service: TraceService = Depends(trace_service),
+    identity: dict[str, Any] = Depends(require_trace_read()),
+):
+    del identity
+    return success(service.repository.list_batches(product_slug=productSlug, status=status, query=q))
+
+
+@router.get("/admin/trace/batches/{batch_id}")
+async def get_batch_detail(
+    batch_id: str,
+    service: TraceService = Depends(trace_service),
+    identity: dict[str, Any] = Depends(require_trace_read()),
+):
+    del identity
+    return success(service.repository.get_batch_detail(batch_id))
+
+
 @router.post("/admin/trace/batches")
 async def create_batch(
     payload: BatchCreate,
@@ -1090,6 +1651,25 @@ async def add_batch_event(
             "eventType": event["event_type"],
             "payloadHash": event["payload_hash"],
             "occurredAt": _iso(event["occurred_at"]),
+        }
+    )
+
+
+@router.post("/admin/trace/batches/{batch_id}/documents")
+async def add_batch_document(
+    batch_id: str,
+    payload: DocumentCreate,
+    service: TraceService = Depends(trace_service),
+    identity: dict[str, Any] = Depends(require("trace.batches.write", True)),
+):
+    doc = service.repository.add_document(batch_id, payload, identity["id"])
+    return success(
+        {
+            "id": doc["id"],
+            "documentType": doc["document_type"],
+            "sha256": doc["sha256"],
+            "issuedBy": doc["issued_by"],
+            "issuedAt": _iso(doc["issued_at"]),
         }
     )
 
@@ -1136,6 +1716,45 @@ async def issue_units(
             "csv": csv_export,
             "warning": "Secret codes are returned once. Store the export securely.",
         }
+    )
+
+
+@router.post("/admin/trace/batches/{batch_id}/anchor")
+async def anchor_batch(
+    batch_id: str,
+    service: TraceService = Depends(trace_service),
+    identity: dict[str, Any] = Depends(require("trace.ledger.write", True)),
+):
+    batch = service.repository.enqueue_batch_anchor(batch_id, identity["id"])
+    if service.settings.ledger_adapter == "database":
+        service.process_outbox()
+    return success(_batch_admin(batch))
+
+
+@router.get("/admin/trace/units")
+async def list_units(
+    batchId: str | None = None,
+    status: str | None = None,
+    riskLevel: str | None = None,
+    q: str | None = None,
+    limit: int = 100,
+    service: TraceService = Depends(trace_service),
+    identity: dict[str, Any] = Depends(require_trace_read()),
+):
+    del identity
+    return success(
+        service.repository.list_units(batch_id=batchId, status=status, risk_level=riskLevel, query=q, limit=limit)
+    )
+
+
+@router.post("/admin/trace/units/bulk-transition")
+async def bulk_transition_units(
+    payload: BulkTransitionWrite,
+    service: TraceService = Depends(trace_service),
+    identity: dict[str, Any] = Depends(require("trace.units.write", True)),
+):
+    return success(
+        service.repository.bulk_transition_units(payload.publicCodes, payload.action, payload.dryRun, identity["id"])
     )
 
 
@@ -1189,6 +1808,17 @@ async def list_anchors(
 ):
     del identity
     return success(service.list_anchors())
+
+
+@router.get("/admin/trace/outbox")
+async def list_outbox(
+    status: str | None = None,
+    limit: int = 100,
+    service: TraceService = Depends(trace_service),
+    identity: dict[str, Any] = Depends(require("trace.ledger.write")),
+):
+    del identity
+    return success(service.list_outbox(status=status, limit=limit))
 
 
 @router.post("/admin/trace/outbox/{job_id}/retry")

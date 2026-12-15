@@ -26,7 +26,7 @@ export function EditorialSection({
       viewport={motionViewport}
       variants={sectionRevealVariants}
       className={cx(
-        "relative px-6 py-[clamp(4.5rem,9vw,8.1rem)] max-[760px]:px-4 max-[760px]:py-[4.5rem]",
+        "relative scroll-mt-[4.25rem] overflow-x-clip px-6 py-[clamp(3rem,5.5vh,4.75rem)] max-[760px]:px-4 max-[760px]:py-[2.75rem]",
         dark && "bg-[var(--surface-dark)] text-text-inverse",
         className,
       )}

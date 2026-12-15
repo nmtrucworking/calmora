@@ -1,6 +1,6 @@
 import { getApiBaseUrl } from "@shared/api/config";
 import type { ApiResponse } from "@shared/api/submissions";
-import type { ActivationResult, UnitTrace } from "@features/trace/types";
+import type { ActivationResult, BatchTrace, UnitTrace } from "@features/trace/types";
 
 export class TraceApiError extends Error {
   readonly code: string;
@@ -14,13 +14,25 @@ export class TraceApiError extends Error {
   }
 }
 
-function clientToken() {
-  const key = "senova_trace_client";
-  const existing = window.sessionStorage.getItem(key);
-  if (existing) return existing;
-  const token = crypto.randomUUID();
-  window.sessionStorage.setItem(key, token);
-  return token;
+export function clientToken() {
+  const key = "senova_trace_client_token";
+  const legacyKey = "senova_trace_client";
+  try {
+    const existing = window.localStorage.getItem(key) ?? window.sessionStorage.getItem(legacyKey);
+    if (existing) {
+      window.localStorage.setItem(key, existing);
+      return existing;
+    }
+    const token = crypto.randomUUID();
+    window.localStorage.setItem(key, token);
+    return token;
+  } catch {
+    const fallback = window.sessionStorage.getItem(legacyKey);
+    if (fallback) return fallback;
+    const token = crypto.randomUUID();
+    window.sessionStorage.setItem(legacyKey, token);
+    return token;
+  }
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -33,10 +45,19 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   } catch {
     throw new TraceApiError("NETWORK_ERROR", "Không thể kết nối máy chủ truy xuất.", 0);
   }
-  const result = (await response.json()) as ApiResponse<T>;
+  let result: ApiResponse<T>;
+  try {
+    result = (await response.json()) as ApiResponse<T>;
+  } catch {
+    throw new TraceApiError(
+      response.status === 429 ? "ACTIVATION_RATE_LIMITED" : "TRACE_API_ERROR",
+      "Không thể kiểm tra mã vào lúc này.",
+      response.status,
+    );
+  }
   if (!response.ok || !result.success || result.data === undefined) {
     throw new TraceApiError(
-      result.error?.code ?? "TRACE_API_ERROR",
+      result.error?.code ?? (response.status === 429 ? "ACTIVATION_RATE_LIMITED" : "TRACE_API_ERROR"),
       result.error?.message ?? "Không thể kiểm tra mã vào lúc này.",
       response.status,
     );
@@ -48,6 +69,10 @@ export function getUnitTrace(publicCode: string) {
   return request<UnitTrace>(`/trace/units/${encodeURIComponent(publicCode)}`);
 }
 
+export function getBatchTrace(batchCode: string) {
+  return request<BatchTrace>(`/trace/batches/${encodeURIComponent(batchCode)}`);
+}
+
 export function recordUnitScan(publicCode: string) {
   return request<{ accepted: boolean; riskLevel: string }>(
     `/trace/units/${encodeURIComponent(publicCode)}/scan`,
@@ -57,16 +82,16 @@ export function recordUnitScan(publicCode: string) {
         source: "qr",
         path: `/trace/${publicCode}`,
         clientToken: clientToken(),
-        referrer: document.referrer || undefined,
+        referrer: typeof document !== "undefined" ? document.referrer || undefined : undefined,
       }),
     },
   );
 }
 
-export function activateUnit(publicCode: string, secretCode: string) {
+export function activateUnit(publicCode: string, secretCode: string, idempotencyKey?: string) {
   return request<ActivationResult>(`/trace/units/${encodeURIComponent(publicCode)}/activate`, {
     method: "POST",
-    headers: { "Idempotency-Key": `activate-${crypto.randomUUID()}` },
+    headers: { "Idempotency-Key": idempotencyKey ?? `activate-${crypto.randomUUID()}` },
     body: JSON.stringify({
       secretCode,
       clientToken: clientToken(),

@@ -1,19 +1,19 @@
-.page { overflow: hidden; color: var(--text); background: var(--page-bg); }
-.hero { position: relative; min-height: clamp(35rem, 76svh, 52rem); display: flex; align-items: end; overflow: hidden; color: var(--text-inverse); background: var(--senova-forest-black); }
+.page { overflow-x: clip; color: var(--text); background: var(--page-bg); }
+.hero { position: relative; min-height: clamp(24rem, 66svh, 38rem); display: flex; align-items: end; overflow: hidden; color: var(--text-inverse); background: var(--senova-forest-black); }
 .hero::before { position: absolute; inset: 0; z-index: 1; content: ""; background: linear-gradient(90deg, rgb(7 17 15 / 96%) 0%, rgb(7 17 15 / 86%) 30%, rgb(7 17 15 / 32%) 72%), linear-gradient(0deg, rgb(7 17 15 / 54%), transparent 45%); }
 .hero::after { position: absolute; z-index: 1; inset: 1.35rem; border: 1px solid rgb(248 223 147 / 19%); pointer-events: none; content: ""; }
 .heroVisual, .heroVisual img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .heroVisual img { object-fit: cover; object-position: 65% 45%; filter: saturate(.7) contrast(1.08); animation: editorialEnter 1.3s var(--ease-luxury) both; }
-.heroCopy { position: relative; z-index: 2; width: min(100% - 4rem, 82rem); margin-inline: auto; padding: clamp(9rem, 16vw, 13rem) 0 clamp(6rem, 10vw, 9rem); }
+.heroCopy { position: relative; z-index: 2; width: min(100% - 4rem, 82rem); margin-inline: auto; padding: clamp(6rem, 11vh, 8.5rem) 0 clamp(3rem, 6vh, 5rem); }
 .eyebrow { margin: 0; color: var(--accent-strong); font-size: .72rem; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; }
 .hero .eyebrow, .closing .eyebrow { color: var(--accent-gold); }
 .eyebrowLine { display: inline-block; width: 2.5rem; height: 1px; margin: 0 .8rem .25rem 0; background: currentColor; }
-.hero h1 { max-width: 15ch; margin: 1.3rem 0 0; font-family: var(--font-display); font-size: clamp(2.8rem, 5vw, 5.3rem); font-weight: 420; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+.hero h1 { max-width: 17ch; margin: 1rem 0 0; font-family: var(--font-display); font-size: clamp(2rem, 3.8vw, 3.5rem); font-weight: 420; letter-spacing: -.03em; line-height: 1.06; text-wrap: balance; }
 .heroDescription { max-width: 39rem; margin: 1.6rem 0 0; color: var(--text-inverse-muted); font-size: clamp(.97rem, 1.35vw, 1.1rem); line-height: 1.8; }
 .heroAction { display: inline-flex; align-items: center; gap: 1.4rem; min-height: 3.2rem; margin-top: 2rem; padding: .7rem 1.25rem; border: 1px solid var(--accent-gold); color: var(--senova-forest-black); background: var(--accent-gold); font-weight: 700; font-size: .85rem; text-decoration: none; transition: gap .4s ease, background .4s ease; }
 .heroAction:hover { gap: 1.8rem; background: var(--senova-gold-400); }
 .heroFoot { position: absolute; z-index: 2; right: max(2rem, calc((100vw - 82rem)/2)); bottom: 2.4rem; display: flex; gap: 2rem; color: var(--text-inverse-soft); font-size: .62rem; letter-spacing: .2em; }
-.intro { display: grid; width: min(100% - 4rem, 82rem); grid-template-columns: 7rem minmax(0, 1fr) minmax(17rem, .8fr); gap: clamp(1.5rem, 4vw, 5rem); align-items: center; margin: auto; padding-block: clamp(5rem, 9vw, 9rem); }
+.intro { display: grid; width: min(100% - 4rem, 82rem); grid-template-columns: 5rem minmax(0, 1fr) minmax(0, .85fr); gap: clamp(1.5rem, 3.5vw, 4rem); align-items: center; margin: auto; padding-block: clamp(3rem, 5.5vh, 5rem); }
 .introMark { color: var(--senova-bronze-600); font-family: var(--font-display); font-size: 6rem; font-style: italic; line-height: 1; }
 .introMark span { vertical-align: top; font-size: 1.2rem; }
 .intro h2, .closing h2 { max-width: 13ch; margin: .8rem 0 0; font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 4.3rem); font-weight: 430; line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; }

@@ -154,9 +154,9 @@ const productCopy: Record<Language, Record<ProductId, ProductCopy>> = {
       role: "Mở",
       tagline: "Mở một cánh sen, bắt đầu một khoảng lặng.",
       description:
-        "Phần trà cho một lần pha, đặt trong túi lọc và được bao quanh bởi cánh sen sấy tạo hình búp sen.",
+        "Phần trà xanh Lâm Đồng cho một lần pha, đặt trong túi lọc nằm giữa lòng búp sen An Giang sấy khô nguyên bông.",
       shortDescription:
-        "Phần trà một ly trong hình dáng búp sen, biến thao tác pha trà thành trải nghiệm giác quan.",
+        "Phần trà một ly trong búp sen sấy khô nguyên bông, biến thao tác pha trà thành trải nghiệm giác quan.",
       priceLabel: "Liên hệ để nhận giá dự kiến",
       availability: "Lô trải nghiệm PP-2601-A đang nhận inquiry",
       variants: [
@@ -164,20 +164,20 @@ const productCopy: Record<Language, Record<ProductId, ProductCopy>> = {
         { id: "petal-hosting", label: "Set 18 Petal Pack", note: "Cho tasting và booth" },
       ],
       includedItems: [
-        "Petal Pack tạo hình búp sen",
-        "Trà túi lọc một ly",
-        "Thẻ QR câu chuyện và phản hồi",
-        "Hướng dẫn nghi thức mở - pha",
+        "Búp sen sấy khô nguyên bông Petal Pack",
+        "Trà xanh Lâm Đồng túi lọc một ly",
+        "Thẻ QR kích hoạt Liên Trà Hoà Thức & truy xuất lô",
+        "Cẩm nang lục thức thưởng trà",
       ],
       dimensions: "Mỗi Petal Pack được bảo quản trong khay riêng, hộp 18 x 12 x 7 cm",
-      brewingNotes: ["Tách nhẹ, không tháo rời cánh sen", "Pha nguyên búp với 220 ml nước khoảng 85°C", "Chờ 3 phút rồi thưởng thức"],
+      brewingNotes: ["Quét QR ngay khi mở hộp · Tách nhẹ cánh ngoài", "Giao Hoà: Pha nguyên búp với 220 ml nước ≈ 85°C", "Tĩnh Đợi 3 phút nghe chuyện Việt rồi Thưởng Vị"],
       shippingNote: "Hàng thử nghiệm được đội ngũ Senova xác nhận lịch giao và điều kiện bảo quản.",
       giftOptions: ["Thiệp cá nhân hóa", "QR lời nhắn", "Gói riêng từng khách mời"],
       badges: ["Signature experience", "QR story", "Limited batch"],
-      primaryAction: { label: "Bắt đầu trải nghiệm", href: "/experience/petal-pack" },
+      primaryAction: { label: "Khởi mở Liên Trà Hoà Thức", href: "/experience/petal-pack" },
       secondaryAction: { label: "Gửi phản hồi", href: "/feedback/petal-pack" },
       batchLabel: "Lô thử nghiệm PP-2601-A",
-      heroAlt: "Senova Petal Pack tạo hình búp sen với phần trà bên trong",
+      heroAlt: "Senova Petal Pack búp sen sấy khô nguyên bông với phần trà bên trong",
       suitableFor: [
         "Người muốn trải nghiệm một hình thức thưởng trà mới",
         "Hoạt động giới thiệu sản phẩm tại booth hoặc sự kiện",
@@ -185,17 +185,18 @@ const productCopy: Record<Language, Record<ProductId, ProductCopy>> = {
         "Quà tặng nhỏ có tính trải nghiệm",
       ],
       highlights: [
-        "Một phần trà tương ứng với một lần pha",
-        "Cánh sen tạo hình búp trở thành điểm chạm trực quan của sản phẩm",
-        "Thao tác mở gói được thiết kế như bước đầu của trải nghiệm",
-        "Nội dung QR tiếp nối câu chuyện sau khi người dùng cầm sản phẩm",
+        "Một phần trà xanh Lâm Đồng tương ứng với một lần pha chuẩn vị",
+        "Búp sen An Giang sấy khô nguyên bông mở ra hành trình Liên Trà Hoà Thức",
+        "Quét QR ngay khi mở hộp để web dẫn dắt 6 thức và bấm giờ 3 phút nghe chuyện",
+        "Khép kín trải nghiệm từ cảm quan vật lý đến truy xuất nguồn gốc và phản hồi",
       ],
       experienceSteps: [
-        { title: "Tách nhẹ cánh sen", text: "Mở nhẹ một khoảng giữa các cánh ngoài; không tháo rời cánh sen và không lấy túi trà ra khỏi búp." },
-        { title: "Cảm nhận", text: "Dành một khoảnh khắc để nhìn hình dáng, chất liệu và hương trước khi rót nước." },
-        { title: "Pha nguyên búp", text: "Đặt nguyên búp vào ly, giữ dây túi lọc bên ngoài và rót 220 ml nước khoảng 85°C chậm quanh búp." },
-        { title: "Chờ", text: "Chờ 3 phút để hương và vị dần hiện ra; câu chuyện Petal Pack sẽ đồng hành trong lúc đợi." },
-        { title: "Thưởng thức", text: "Quan sát màu nước, cảm nhận hương vị, rồi ghi lại phản hồi về trải nghiệm." },
+        { title: "Tĩnh Quan · Ngắm & Chạm", text: "Quét QR ngay khi mở hộp, quan sát dáng búp sen sấy khô nguyên bông và nâng nhẹ ở phần đáy." },
+        { title: "Khai Liên · Tách Nhẹ", text: "Mở nhẹ một khoảng giữa các cánh ngoài; không tháo rời cánh sen và không lấy túi trà ra khỏi búp." },
+        { title: "Tức Hương · Đón Hương", text: "Chậm một nhịp thở để cảm nhận hương sen An Giang quyện trà xanh Lâm Đồng trước khi rót nước." },
+        { title: "Giao Hoà · Pha Nguyên Búp", text: "Đặt nguyên búp vào ly, giữ dây túi lọc bên ngoài và rót 220 ml nước khoảng 85°C chậm quanh búp." },
+        { title: "Tĩnh Đợi · Ủ Trà Nghe Chuyện", text: "Đếm ngược 3 phút ngắm cánh sen bung mở trong nước ấm và lắng nghe audio chuyện Việt." },
+        { title: "Thưởng Vị · Lưu Dư Âm", text: "Quan sát sắc nước, cảm nhận hậu vị thanh ngọt, tra cứu nguồn gốc lô và gửi phản hồi." },
       ],
       seo: {
         title: "Senova Petal Pack | Senova by Calmora",
@@ -308,9 +309,9 @@ const productCopy: Record<Language, Record<ProductId, ProductCopy>> = {
       role: "Open",
       tagline: "Open a lotus petal, begin a quiet pause.",
       description:
-        "A single-brew tea portion in a filter sachet, wrapped by dried lotus petals shaped into a lotus bud.",
+        "A single-brew Lam Dong green tea portion in a filter sachet, nestled inside a whole dried An Giang lotus bud.",
       shortDescription:
-        "A single-cup tea ritual in the shape of a lotus bud, turning brewing into a tactile experience.",
+        "A single-cup tea ritual inside a whole dried lotus bud, turning brewing into a tactile experience.",
       priceLabel: "From VND 480,000",
       availability: "Trial batch PP-2601-A is open for inquiry",
       variants: [
@@ -318,20 +319,20 @@ const productCopy: Record<Language, Record<ProductId, ProductCopy>> = {
         { id: "petal-hosting", label: "Set of 18 Petal Packs", note: "For tasting sessions and booths" },
       ],
       includedItems: [
-        "Lotus-bud Petal Pack",
-        "Single-cup tea filter",
-        "QR story and feedback card",
-        "Open-and-brew ritual guide",
+        "Whole dried lotus bud Petal Pack",
+        "Single-cup Lam Dong green tea filter",
+        "QR card unlocking Liên Trà Hoà Thức & provenance",
+        "Six-movement ritual guide",
       ],
       dimensions: "Each Petal Pack is protected in its own tray, 18 x 12 x 7 cm box",
-      brewingNotes: ["Open the outer petals slightly without removing them", "Brew the whole bud in 220 ml water at about 85°C", "Wait 3 minutes before tasting"],
+      brewingNotes: ["Scan QR upon unboxing · Part outer petals slightly", "Giao Hoà: Brew whole bud in 220 ml water at ~85°C", "Tĩnh Đợi: Steep 3 minutes with audio story before Thưởng Vị"],
       shippingNote: "Trial stock is scheduled and handled after concierge review.",
       giftOptions: ["Personalized card", "QR message", "Individually wrapped guest pieces"],
       badges: ["Signature experience", "QR story", "Limited batch"],
-      primaryAction: { label: "Begin the experience", href: "/experience/petal-pack" },
+      primaryAction: { label: "Begin Liên Trà Hoà Thức", href: "/experience/petal-pack" },
       secondaryAction: { label: "Share feedback", href: "/feedback/petal-pack" },
       batchLabel: "Trial batch PP-2601-A",
-      heroAlt: "Senova Petal Pack shaped as a lotus bud with tea inside",
+      heroAlt: "Senova Petal Pack whole dried lotus bud with portioned tea inside",
       suitableFor: [
         "Clients seeking a new tea experience",
         "Product introductions at booths or events",
@@ -339,17 +340,18 @@ const productCopy: Record<Language, Record<ProductId, ProductCopy>> = {
         "Small experiential gifts",
       ],
       highlights: [
-        "One tea portion corresponds to one brew",
-        "The lotus-bud form becomes a visual touchpoint",
-        "The opening gesture is designed as the first step of the experience",
-        "QR content continues the story after the product is in hand",
+        "One Lam Dong green tea portion corresponds to one calibrated brew",
+        "The whole dried An Giang lotus bud anchors Liên Trà Hoà Thức",
+        "Scan QR right upon unboxing for 6-movement guidance and a 3-minute narrated steep",
+        "Closes the loop from tactile sensory ritual to batch provenance and reflection",
       ],
       experienceSteps: [
-        { title: "Open lightly", text: "Create a small opening between the outer petals. Do not remove the petals or take the tea bag out of the bud." },
-        { title: "Notice", text: "Pause to take in the shape, material and aroma before pouring water." },
-        { title: "Brew the whole bud", text: "Place the whole bud in a cup, keep the tea-bag string outside, and slowly pour 220 ml water at about 85°C around it." },
-        { title: "Wait", text: "Wait 3 minutes as the aroma and body appear; the Petal Pack story accompanies this pause." },
-        { title: "Taste", text: "Observe the liquor, taste slowly, and leave feedback on the experience." },
+        { title: "Tĩnh Quan · Still Gaze", text: "Scan QR upon unboxing, admire the whole dried lotus bud and hold gently at its base." },
+        { title: "Khai Liên · Petal Unfolding", text: "Create a small opening between the outer petals without detaching petals or removing the tea bag." },
+        { title: "Tức Hương · First Breath", text: "Slow one breath to inhale An Giang lotus and Lam Dong green tea before pouring water." },
+        { title: "Giao Hoà · Harmonious Infusion", text: "Place the whole bud in a cup, keep the string outside, and slowly pour 220 ml water at ~85°C." },
+        { title: "Tĩnh Đợi · Quiet Steep & Story", text: "Count down 3 minutes watching the petals bloom while listening to the Vietnamese audio story." },
+        { title: "Thưởng Vị · Savour & Resonance", text: "Observe the liquor, savour the sweet finish, inspect batch provenance and leave feedback." },
       ],
       seo: {
         title: "Senova Petal Pack | Senova by Calmora",
@@ -404,10 +406,26 @@ const productCopy: Record<Language, Record<ProductId, ProductCopy>> = {
 };
 
 export function getLocalizedProduct(product: SenovaProduct, language: Language): LocalizedProduct {
-  const copy = productCopy[language][product.slug];
+  const copy = (productCopy[language] as Record<string, ProductCopy | undefined>)[product.slug];
+  if (!copy) {
+    return {
+      ...product,
+      priceLabel:
+        language === "vi"
+          ? product.priceLabel || "Liên hệ để nhận giá dự kiến"
+          : "Price confirmed after consultation",
+    };
+  }
   return {
     ...product,
     ...copy,
+    name: language === "vi" ? product.name || copy.name : copy.name,
+    role: language === "vi" ? product.role || copy.role : copy.role,
+    tagline: language === "vi" ? product.tagline || copy.tagline : copy.tagline,
+    shortDescription:
+      language === "vi" ? product.shortDescription || copy.shortDescription : copy.shortDescription,
+    description: language === "vi" ? product.description || copy.description : copy.description,
+    availability: language === "vi" ? product.availability || copy.availability : copy.availability,
     priceLabel: language === "vi" ? product.priceLabel : "Price confirmed after consultation",
     variants: product.variants.map((variant) => ({
       ...variant,
@@ -688,7 +706,7 @@ export const commerceText: Record<
         blocks: [
           { title: "Senova đã bán chính thức chưa?", text: "Website hiện ở giai đoạn concierge + preorder, chưa checkout thanh toán online." },
           { title: "Có thể đặt Gift Set doanh nghiệp không?", text: "Có. Hãy gửi yêu cầu corporate gifting để được cấu hình số lượng và lời nhắn." },
-          { title: "QR trên Petal Pack dùng để làm gì?", text: "QR mở câu chuyện, hướng dẫn trải nghiệm và biểu mẫu phản hồi." },
+          { title: "QR trên Petal Pack dùng để làm gì?", text: "Quét QR ngay khi mở hộp để khởi mở Liên Trà Hoà Thức (6 thức dẫn dắt pha trà), bấm giờ 3 phút nghe audio chuyện Việt, truy xuất nguồn gốc lô và gửi phản hồi." },
           { title: "Có lịch tasting riêng không?", text: "Có thể gửi yêu cầu private tasting cho nhóm nhỏ hoặc đối tác." },
         ],
       },

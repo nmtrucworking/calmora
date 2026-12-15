@@ -94,7 +94,7 @@
   width: min(100%, var(--page-max));
   margin-inline: auto;
   overflow: hidden;
-  padding: clamp(5.5rem, 9vh, 7rem) clamp(1rem, 5vw, 4.5rem) max(1.5rem, env(safe-area-inset-bottom));
+  padding: clamp(4.5rem, 7.2vh, 5.75rem) clamp(1rem, 4.5vw, 4rem) max(1rem, env(safe-area-inset-bottom));
 }
 
 .ritualHeader {
@@ -216,11 +216,15 @@
   position: relative;
   align-self: center;
   min-height: 0;
-  width: min(29rem, 36vw);
-  margin-block: clamp(1rem, 2.5vh, 2rem);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  width: min(31rem, 44vw);
+  margin-block: clamp(0.5rem, 1.5vh, 1.25rem);
   border: 1px solid rgb(248 223 147 / 17%);
   border-left-color: rgb(248 223 147 / 58%);
-  padding: clamp(1.25rem, 2.2vw, 2rem);
+  padding: clamp(1rem, 1.8vw, 1.65rem);
   background:
     linear-gradient(135deg, rgb(255 250 240 / 8%), transparent 46%),
     rgb(5 12 10 / 54%);
@@ -268,9 +272,9 @@
 
 .sceneLabel {
   position: relative;
-  margin: 0 0 1rem;
+  margin: 0 0 0.65rem;
   color: var(--accent-gold);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -278,23 +282,23 @@
 
 .sceneCopy h1 {
   position: relative;
-  max-width: 14ch;
+  max-width: 16ch;
   margin: 0;
   color: var(--text-inverse);
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 4vw, 4.4rem);
+  font-size: clamp(1.75rem, min(3.2vw, 4.5vh), 3rem);
   font-weight: 500;
-  line-height: 0.98;
+  line-height: 1.04;
   text-wrap: balance;
 }
 
 .sceneCopy > p:not(.sceneLabel) {
   position: relative;
   max-width: 28rem;
-  margin: 1rem 0 0;
+  margin: 0.75rem 0 0;
   color: rgba(255, 250, 240, 0.84);
-  font-size: clamp(0.9rem, 1.1vw, 1.02rem);
-  line-height: 1.62;
+  font-size: clamp(0.86rem, 1.02vw, 0.96rem);
+  line-height: 1.56;
 }
 
 .revealTagline {
@@ -325,10 +329,42 @@
 }
 
 .sceneAction {
-  display: flex;
-  align-items: end;
-  width: min(29rem, 36vw);
-  padding-top: 1rem;
+  display: grid;
+  align-content: end;
+  gap: 0.55rem;
+  width: min(31rem, 44vw);
+  padding-top: 0.75rem;
+}
+
+.secondaryAction {
+  display: inline-flex;
+  min-height: 3rem;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  border: 1px solid rgb(255 250 240 / 26%);
+  background: rgb(7 17 15 / 56%);
+  color: var(--text-inverse);
+  padding: 0.72rem 1.05rem 0.72rem 1.25rem;
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+  transition: background 240ms ease, border-color 240ms ease, color 240ms ease;
+}
+
+.secondaryAction:hover {
+  border-color: var(--accent-gold);
+  background: rgb(248 223 147 / 14%);
+  color: var(--accent-gold);
+}
+
+.secondaryAction svg {
+  width: 1rem;
 }
 
 .primaryAction,
@@ -518,7 +554,7 @@
 .lotusTimer {
   position: relative;
   display: grid;
-  width: clamp(9rem, 24vw, 13rem);
+  width: clamp(7.25rem, min(18vw, 19vh), 10.25rem);
   aspect-ratio: 1;
   place-items: center;
 }
@@ -648,31 +684,31 @@
   display: flex;
   max-width: 38rem;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  margin: 1.35rem 0 0;
+  gap: 0.45rem;
+  margin: 0.9rem 0 0;
   padding: 0;
   border: 0;
 }
 
 .memoryChoices legend {
   width: 100%;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.45rem;
   color: var(--primary-strong);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
 }
 
 .memoryChoices label {
   display: inline-flex;
-  min-height: 2.65rem;
+  min-height: 2.25rem;
   align-items: center;
   border: 1px solid rgba(25, 58, 43, 0.35);
   border-radius: 999px;
   background: rgba(255, 250, 240, 0.48);
   color: var(--primary-strong);
-  padding: 0.5rem 0.85rem;
+  padding: 0.35rem 0.75rem;
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: 0.76rem;
 }
 
 .memoryChoices input {
@@ -692,14 +728,14 @@
 .completionActions {
   display: grid;
   width: min(31rem, 100%);
-  gap: 0.15rem;
-  margin-top: 1.25rem;
+  gap: 0.1rem;
+  margin-top: 0.85rem;
 }
 
 .completionActions > button,
 .completionActions > a:not(.primaryLink) {
   display: inline-flex;
-  min-height: 2.8rem;
+  min-height: 2.25rem;
   align-items: center;
   border: 0;
   background: transparent;
@@ -947,7 +983,10 @@
   }
 
   .identityBar button {
-    min-height: 2rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    min-height: 2.25rem;
+    justify-content: center;
     padding: 0;
   }
 
@@ -957,11 +996,12 @@
 
   .sceneCopy {
     align-self: end;
-    width: min(22rem, calc(100% - 1.2rem));
-    max-height: none;
+    width: min(24rem, calc(100% - 0.5rem));
+    max-height: 100%;
     justify-self: start;
-    margin: 0.75rem 0 0;
-    overflow: hidden;
+    margin: 0.5rem 0 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 0.85rem;
     border-color: rgb(248 223 147 / 22%);
     background:
@@ -1000,8 +1040,14 @@
 
   .primaryAction,
   .primaryLink {
-    min-height: 3.25rem;
-    font-size: 0.69rem;
+    min-height: 3.1rem;
+    font-size: 0.68rem;
+  }
+
+  .secondaryAction {
+    min-height: 2.65rem;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.64rem;
   }
 
   .scene[data-scene="0"] .media > img { object-position: 66% center; }
@@ -1089,8 +1135,10 @@
   }
 
   .traceList div {
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
+    grid-template-columns: 7.25rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.52rem 0;
+    font-size: 0.8rem;
   }
 
   .scene[data-tone="ivory"] .sceneCopy {

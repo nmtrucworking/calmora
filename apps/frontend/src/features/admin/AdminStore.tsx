@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useCallback, useContext, useMemo, useReducer, useState, type ReactNode } from "react";
 import { initialAdminState } from "./data";
+import { notifyCatalogUpdated } from "@shared/api/products";
 import {
   addAdminSubmissionNote,
   AdminApiError,
@@ -110,7 +111,10 @@ export function AdminStoreProvider({ children }: { children: ReactNode }) {
   const dismissToast = useCallback((id: string) => setToasts((items) => items.filter((item) => item.id !== id)), []);
   const notify = useCallback((message: string, tone: ToastMessage["tone"] = "success") => {
     const id = `toast-${Date.now()}-${Math.random()}`;
-    setToasts((items) => [...items, { id, message, tone }]);
+    setToasts((items) => {
+      if (items.some((item) => item.message === message && item.tone === tone)) return items;
+      return [...items.slice(-3), { id, message, tone }];
+    });
     window.setTimeout(() => dismissToast(id), 3500);
   }, [dismissToast]);
   const run = useCallback(async <T,>(work: () => Promise<T>) => {
@@ -126,6 +130,51 @@ export function AdminStoreProvider({ children }: { children: ReactNode }) {
     } finally { setPending((value) => value - 1); }
   }, [notify]);
 
+  const loadDashboard = useCallback(
+    (params?: Parameters<typeof getAdminDashboard>[0]) =>
+      run(async () => dispatch({ type: "dashboard/set", dashboard: await getAdminDashboard(params) })),
+    [run],
+  );
+  const loadProducts = useCallback(
+    () => run(async () => dispatch({ type: "products/set", products: await listAdminProducts() })),
+    [run],
+  );
+  const loadProduct = useCallback(
+    (id: string) => run(async () => dispatch({ type: "product/save", product: await getAdminProduct(id) })),
+    [run],
+  );
+  const loadQr = useCallback(
+    () => run(async () => dispatch({ type: "qr/set", records: await listAdminQr() })),
+    [run],
+  );
+  const loadQrRecord = useCallback(
+    (code: string) => run(async () => dispatch({ type: "qr/save", record: await getAdminQr(code) })),
+    [run],
+  );
+  const loadSubmissions = useCallback(
+    (params?: Parameters<typeof listAdminSubmissions>[0]) =>
+      run(async () => {
+        const result = await listAdminSubmissions(params);
+        dispatch({ type: "submissions/set", submissions: result.data });
+        return result.meta?.total ?? result.data.length;
+      }),
+    [run],
+  );
+  const loadSubmission = useCallback(
+    (id: string) => run(async () => dispatch({ type: "submission/save", submission: await getAdminSubmission(id) })),
+    [run],
+  );
+  const loadQrContentData = useCallback(
+    () =>
+      run(async () => {
+        const [contents, overrides] = await Promise.all([listAdminQrContents(), listAdminQrOverrides()]);
+        setQrContents(contents);
+        setQrOverrides(overrides);
+      }),
+    [run],
+  );
+  const loadAdminUsers = useCallback(() => run(async () => setAdminUsers(await listAdminUsers())), [run]);
+
   const value = useMemo<AdminStoreValue>(() => ({
     ...state,
     qrContents,
@@ -135,29 +184,27 @@ export function AdminStoreProvider({ children }: { children: ReactNode }) {
     toasts,
     notify,
     dismissToast,
-    loadDashboard: (params) => run(async () => dispatch({ type: "dashboard/set", dashboard: await getAdminDashboard(params) })),
-    loadProducts: () => run(async () => dispatch({ type: "products/set", products: await listAdminProducts() })),
-    loadProduct: (id) => run(async () => dispatch({ type: "product/save", product: await getAdminProduct(id) })),
-    loadQr: () => run(async () => dispatch({ type: "qr/set", records: await listAdminQr() })),
-    loadQrRecord: (code) => run(async () => dispatch({ type: "qr/save", record: await getAdminQr(code) })),
-    loadSubmissions: (params) => run(async () => {
-      const result = await listAdminSubmissions(params);
-      dispatch({ type: "submissions/set", submissions: result.data });
-      return result.meta?.total ?? result.data.length;
-    }),
-    loadSubmission: (id) => run(async () => dispatch({ type: "submission/save", submission: await getAdminSubmission(id) })),
-    loadQrContentData: () => run(async () => {
-      const [contents, overrides] = await Promise.all([listAdminQrContents(), listAdminQrOverrides()]);
-      setQrContents(contents); setQrOverrides(overrides);
-    }),
-    loadAdminUsers: () => run(async () => setAdminUsers(await listAdminUsers())),
+    loadDashboard,
+    loadProducts,
+    loadProduct,
+    loadQr,
+    loadQrRecord,
+    loadSubmissions,
+    loadSubmission,
+    loadQrContentData,
+    loadAdminUsers,
     saveProduct: (product) => run(async () => {
-      const saved = await saveAdminProduct(product); dispatch({ type: "product/save", product: saved }); return saved;
+      const saved = await saveAdminProduct(product);
+      dispatch({ type: "product/save", product: saved });
+      notifyCatalogUpdated();
+      return saved;
     }),
     setProductStatus: (id, status) => run(async () => {
       const current = state.products.find((item) => item.id === id);
       if (!current?.version) throw new Error("Thiếu version sản phẩm; vui lòng tải lại.");
-      dispatch({ type: "product/save", product: await setAdminProductStatus(id, status, current.version) });
+      const updated = await setAdminProductStatus(id, status, current.version);
+      dispatch({ type: "product/save", product: updated });
+      notifyCatalogUpdated();
     }),
     saveQrRecord: (record) => run(async () => {
       const saved = await saveAdminQr(record); dispatch({ type: "qr/save", record: saved }); return saved;
@@ -178,7 +225,26 @@ export function AdminStoreProvider({ children }: { children: ReactNode }) {
       await addAdminSubmissionNote(id, content);
       dispatch({ type: "submission/save", submission: await getAdminSubmission(id) });
     }),
-  }), [adminUsers, dismissToast, notify, pending, qrContents, qrOverrides, run, state, toasts]);
+  }), [
+    adminUsers,
+    dismissToast,
+    loadAdminUsers,
+    loadDashboard,
+    loadProduct,
+    loadProducts,
+    loadQr,
+    loadQrContentData,
+    loadQrRecord,
+    loadSubmission,
+    loadSubmissions,
+    notify,
+    pending,
+    qrContents,
+    qrOverrides,
+    run,
+    state,
+    toasts,
+  ]);
 
   return <AdminStoreContext.Provider value={value}>{children}</AdminStoreContext.Provider>;
 }

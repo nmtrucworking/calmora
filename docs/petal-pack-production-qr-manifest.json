@@ -1,0 +1,170 @@
+{
+  "manifestId": "senova-petal-pack-production-qr-manifest",
+  "publicSiteOrigin": "https://senova.vn",
+  "generatedFrom": "apps/backend/app/seed/petal_pack_trace_mockdata.json",
+  "supplyChainSummary": {
+    "lotus": "Búp sen sấy khô nguyên bông An Giang (10.5216°N, 105.1259°E)",
+    "tea": "Trà xanh Lâm Đồng · Bảo Lộc – Cầu Đất (11.5479°N, 107.8077°E)",
+    "craftAndRetail": "Senova Craft & QA Atelier (FACILITY-HCM-01) & Bán lẻ nội thành TP. Hồ Chí Minh (10.7769°N, 106.7009°E)"
+  },
+  "batchQrLabels": [
+    {
+      "entityType": "batch",
+      "code": "PP-2601-A",
+      "sku": "SEN-PET-03",
+      "status": "distributed",
+      "qrPayloadUrl": "https://senova.vn/q/PP-2601-A",
+      "directDossierUrl": "https://senova.vn/trace/PP-2601-A",
+      "ritualExperienceUrl": "https://senova.vn/experience/petal-pack?batch=PP-2601-A",
+      "lotusOrigin": "An Giang · Đầm sen phù sa đầu nguồn sông Hậu · Châu Đốc – Thoại Sơn, An Giang",
+      "teaOrigin": "Lâm Đồng · Cao nguyên Bảo Lộc – Cầu Đất, Lâm Đồng (850–1.200m)",
+      "atelierAndMarket": "Senova Craft & QA Atelier (FACILITY-HCM-01) · TP. Hồ Chí Minh -> TP. Hồ Chí Minh (Giao nhận kiểm soát nhiệt – ẩm nội thành)",
+      "sha256RootHash": "sha256:932fc90ab59179cb523a3013b372b5591792ff9576720e919f05753d36aab0b2"
+    },
+    {
+      "entityType": "batch",
+      "code": "PP-2612-HCM01",
+      "sku": "SEN-PET-09",
+      "status": "distributed",
+      "qrPayloadUrl": "https://senova.vn/q/PP-2612-HCM01",
+      "directDossierUrl": "https://senova.vn/trace/PP-2612-HCM01",
+      "ritualExperienceUrl": "https://senova.vn/experience/petal-pack?batch=PP-2612-HCM01",
+      "lotusOrigin": "An Giang · Đầm sen phù sa sông Hậu · Thoại Sơn – Long Xuyên, An Giang",
+      "teaOrigin": "Lâm Đồng · Cao nguyên Bảo Lộc – Cầu Đất, Lâm Đồng (1.050m)",
+      "atelierAndMarket": "Senova Craft & QA Atelier (FACILITY-HCM-01) · TP. Hồ Chí Minh -> TP. Hồ Chí Minh (Quận 1, Quận 3, Thảo Điền – TP. Thủ Đức, Phú Mỹ Hưng – Quận 7)",
+      "sha256RootHash": "sha256:af154459f9738fff4199504eddfbb0d9c0d502b285fb4763dae79cbfa0c0344a"
+    },
+    {
+      "entityType": "batch",
+      "code": "PP-2509-RCL",
+      "sku": "SEN-PET-03",
+      "status": "recalled",
+      "qrPayloadUrl": "https://senova.vn/q/PP-2509-RCL",
+      "directDossierUrl": "https://senova.vn/trace/PP-2509-RCL",
+      "ritualExperienceUrl": "https://senova.vn/experience/petal-pack?batch=PP-2509-RCL",
+      "lotusOrigin": "An Giang · Đầm sen phù sa đầu nguồn sông Hậu · An Giang",
+      "teaOrigin": "Lâm Đồng · Cao nguyên Bảo Lộc – Cầu Đất, Lâm Đồng",
+      "atelierAndMarket": "Senova Craft & QA Atelier (FACILITY-HCM-01) · TP. Hồ Chí Minh -> Lưu mẫu nội bộ tại Quận 7, TP. Hồ Chí Minh (Chưa mở bán thương mại)",
+      "sha256RootHash": "sha256:166b8d697c5a982161474f9ba4ad8ed439b330a540ee245dcf11c90c144b7ba1"
+    }
+  ],
+  "unitSecuritySeals": [
+    {
+      "entityType": "unit",
+      "publicCode": "U7K9M4C8Q2",
+      "underSealSecretCode": "SENV-2601-HCM9",
+      "batchCode": "PP-2601-A",
+      "sku": "SEN-PET-03",
+      "internalStatus": "distributed",
+      "qrPayloadUrl": "https://senova.vn/q/U7K9M4C8Q2",
+      "directDossierUrl": "https://senova.vn/trace/U7K9M4C8Q2",
+      "retailPointHcm": "Senova Tasting Space · Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh",
+      "scenarioNote": "Đơn vị chính hãng đã phân phối bán lẻ tại Quận 1, TP.HCM — chưa mở tem niêm phong (dùng mã bí mật SENV-2601-HCM9 để test kích hoạt lần đầu).",
+      "sha256RootHash": "sha256:5b41bcfc28fc35753c80f03d17f656539e350614e3eda9161154170d7f2ba458"
+    },
+    {
+      "entityType": "unit",
+      "publicCode": "PP26HCM1A8K3",
+      "underSealSecretCode": "PETL-2601-SG01",
+      "batchCode": "PP-2601-A",
+      "sku": "SEN-PET-03",
+      "internalStatus": "distributed",
+      "qrPayloadUrl": "https://senova.vn/q/PP26HCM1A8K3",
+      "directDossierUrl": "https://senova.vn/trace/PP26HCM1A8K3",
+      "retailPointHcm": "Senova Concierge Direct Delivery · Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh",
+      "scenarioNote": "Hộp 3 búp giao trực tiếp qua Concierge nội thành Quận 3, TP.HCM — sẵn sàng kích hoạt tem.",
+      "sha256RootHash": "sha256:3c4d887d1d0fddf0d6c3c83768b0c34f6160d2cee076390399d57aa52c3358ee"
+    },
+    {
+      "entityType": "unit",
+      "publicCode": "PP26HCM2B9M4",
+      "underSealSecretCode": "LOTU-8522-AGLD",
+      "batchCode": "PP-2601-A",
+      "sku": "SEN-PET-03",
+      "internalStatus": "activated",
+      "qrPayloadUrl": "https://senova.vn/q/PP26HCM2B9M4",
+      "directDossierUrl": "https://senova.vn/trace/PP26HCM2B9M4",
+      "retailPointHcm": "Senova Tasting Space · Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh",
+      "scenarioNote": "Hộp 3 búp đã được khách hàng tại Quận 1, TP.HCM mở tem niêm phong và xác thực thành công.",
+      "sha256RootHash": "sha256:96c7882f199fbf635ba7fd84e904b84feb3cf87cd1d11e5607aadd7422d27405"
+    },
+    {
+      "entityType": "unit",
+      "publicCode": "PP2612SG9H5Q",
+      "underSealSecretCode": "SENV-2612-TD09",
+      "batchCode": "PP-2612-HCM01",
+      "sku": "SEN-PET-09",
+      "internalStatus": "distributed",
+      "qrPayloadUrl": "https://senova.vn/q/PP2612SG9H5Q",
+      "directDossierUrl": "https://senova.vn/trace/PP2612SG9H5Q",
+      "retailPointHcm": "Cultural Concept Boutique · Thảo Điền, TP. Thủ Đức, TP. Hồ Chí Minh",
+      "scenarioNote": "Hộp 9 búp (SEN-PET-09) phiên bản mùa lễ hội phân phối tại Thảo Điền, TP.HCM — chưa bóc tem (mã bí mật: SENV-2612-TD09).",
+      "sha256RootHash": "sha256:4d2515616e29538f43111bd843c57e96619499aef77002f3e3d50dca3455da4e"
+    },
+    {
+      "entityType": "unit",
+      "publicCode": "PP2612SG3L7W",
+      "underSealSecretCode": "BOUT-2612-PMH7",
+      "batchCode": "PP-2612-HCM01",
+      "sku": "SEN-PET-09",
+      "internalStatus": "activated",
+      "qrPayloadUrl": "https://senova.vn/q/PP2612SG3L7W",
+      "directDossierUrl": "https://senova.vn/trace/PP2612SG3L7W",
+      "retailPointHcm": "Tea & Ceramic Partner Lounge · Phú Mỹ Hưng, Quận 7, TP. Hồ Chí Minh",
+      "scenarioNote": "Hộp 9 búp đã mở tem kích hoạt cho buổi thưởng trà cuối năm tại Phú Mỹ Hưng, Quận 7, TP.HCM.",
+      "sha256RootHash": "sha256:4564219bc7ec829d93c0e1de988ada02e606ae34d98302afdc6a2d42f140bab9"
+    },
+    {
+      "entityType": "unit",
+      "publicCode": "PP26HCM5N7P4",
+      "underSealSecretCode": "WARE-2601-ATEL",
+      "batchCode": "PP-2601-A",
+      "sku": "SEN-PET-03",
+      "internalStatus": "packed",
+      "qrPayloadUrl": "https://senova.vn/q/PP26HCM5N7P4",
+      "directDossierUrl": "https://senova.vn/trace/PP26HCM5N7P4",
+      "retailPointHcm": "Kho mát hoàn thiện FACILITY-HCM-01 · TP. Hồ Chí Minh (Chưa xuất kho bán lẻ)",
+      "scenarioNote": "Đơn vị đã đóng gói tại xưởng TP.HCM nhưng chưa xuất kho phân phối bán lẻ (trạng thái not-distributed).",
+      "sha256RootHash": "sha256:8a59b2e74fd91ef172ae62d026f60b86564ce2a9249179db5cef2988fb7affdd"
+    },
+    {
+      "entityType": "unit",
+      "publicCode": "PP26HCM9R2W6",
+      "underSealSecretCode": "TSTE-2612-RCHK",
+      "batchCode": "PP-2612-HCM01",
+      "sku": "SEN-PET-09",
+      "internalStatus": "recheck",
+      "qrPayloadUrl": "https://senova.vn/q/PP26HCM9R2W6",
+      "directDossierUrl": "https://senova.vn/trace/PP26HCM9R2W6",
+      "retailPointHcm": "Quầy trưng bày trải nghiệm mẫu · Thảo Điền, TP. Thủ Đức, TP. Hồ Chí Minh",
+      "scenarioNote": "Hộp mẫu trưng bày tại booth Thảo Điền TP.HCM có nhiều khách quét thử nên chuyển sang trạng thái đối chiếu bổ sung (recheck).",
+      "sha256RootHash": "sha256:762d780aa07e4cec078cf07c92b8853683c6f598e0491fd71089a93ab2815e91"
+    },
+    {
+      "entityType": "unit",
+      "publicCode": "PP26HCM4X8V3",
+      "underSealSecretCode": "SUSP-2601-WARN",
+      "batchCode": "PP-2601-A",
+      "sku": "SEN-PET-03",
+      "internalStatus": "suspicious",
+      "qrPayloadUrl": "https://senova.vn/q/PP26HCM4X8V3",
+      "directDossierUrl": "https://senova.vn/trace/PP26HCM4X8V3",
+      "retailPointHcm": "Kênh bán lẻ TP. Hồ Chí Minh (Đang khoanh vùng đối chiếu QA)",
+      "scenarioNote": "Mô phỏng cảnh báo tần suất quét bất thường đa thiết bị và nhập sai mã bí mật nhiều lần (suspicious).",
+      "sha256RootHash": "sha256:3214b3c68a9c4f8b561454ee878949f4a2e9000e1189cd7cb35915dc8b2f1957"
+    },
+    {
+      "entityType": "unit",
+      "publicCode": "PP25RCL7M3T8",
+      "underSealSecretCode": "RECL-2509-TEST",
+      "batchCode": "PP-2509-RCL",
+      "sku": "SEN-PET-03",
+      "internalStatus": "recalled",
+      "qrPayloadUrl": "https://senova.vn/q/PP25RCL7M3T8",
+      "directDossierUrl": "https://senova.vn/trace/PP25RCL7M3T8",
+      "retailPointHcm": "Kho lưu mẫu QA Quận 7 · TP. Hồ Chí Minh (Lô thu hồi diễn tập)",
+      "scenarioNote": "Đơn vị thuộc lô diễn tập thu hồi chất lượng PP-2509-RCL để kiểm thử giao diện cảnh báo đỏ.",
+      "sha256RootHash": "sha256:d69ebceacebbd4ef6ab20a9db962d47257c410df3437a01464916f9764b73b27"
+    }
+  ]
+}

@@ -78,6 +78,7 @@ async function ensureDatabase(env) {
 function migrate(env) {
   run(venvPython, ['-m', 'alembic', 'upgrade', 'head'], backend, env);
   run(venvPython, ['-m', 'app.seed_import'], backend, env);
+  run(venvPython, ['-m', 'app.seed_trace_mockdata'], backend, env);
 }
 
 function startServices(env) {

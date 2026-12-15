@@ -25,6 +25,7 @@ export type QrResolveResult = {
   destination?: string;
   redirectUrl?: string;
   traceUrl?: string;
+  ticket?: string;
   flowType?: "experience" | "unit-trace" | "batch-trace";
   status: QrStatus | "unknown";
   message?: string;

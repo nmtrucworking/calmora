@@ -30,12 +30,12 @@
       "cancellationPolicyId": "senova-preorder-v1"
     },
     "specification": {
-      "ingredients": [{"name": "Trà xanh Thái Nguyên ướp hương sen", "verified": false}],
+      "ingredients": [{"name": "Trà xanh Lâm Đồng ướp hương sen An Giang", "origin": "Lâm Đồng · An Giang", "verified": false}],
       "netWeight": {"value": 20, "unit": "g"},
       "servings": 10,
       "unitsPerPackage": 10,
       "unitDescription": "10 túi lọc, mỗi túi 2 g",
-      "origin": ["Thái Nguyên", "Nguồn sen cập nhật từ backend"],
+      "origin": ["Lâm Đồng", "An Giang"],
       "packagingMaterials": ["Bao bì giấy", "Túi lọc"],
       "isPrototype": true,
       "isAssumption": true,
@@ -148,9 +148,9 @@
     "eyebrow": "MỞ / Trải nghiệm chủ đạo",
     "role": "Mở",
     "tagline": "Mở cánh sen, chạm hương Việt.",
-    "shortDescription": "Một phần trà cho một lần pha, tạo hình thành búp sen.",
-    "fullDescription": "Petal Pack kết hợp trà hương sen định lượng với cánh sen tạo hình búp, giúp thao tác pha trà trở thành một nghi thức trực quan.",
-    "description": "Một phần trà cho một lần pha trong hình dáng búp sen.",
+    "shortDescription": "Một phần trà xanh Lâm Đồng đặt trong búp sen An Giang sấy khô nguyên bông.",
+    "fullDescription": "Petal Pack kết hợp trà xanh Lâm Đồng định lượng trong túi lọc với búp sen An Giang sấy khô nguyên bông, giúp thao tác pha trà trở thành một nghi thức trực quan.",
+    "description": "Một phần trà cho một lần pha đặt trong búp sen sấy khô nguyên bông.",
     "href": "/products/petal-pack",
     "image": "/assets/products/petal-pack-optimized.jpg",
     "status": "active",
@@ -163,12 +163,12 @@
     },
     "specification": {
       "ingredients": [
-        {"name": "Trà xanh Thái Nguyên", "quantity": 2, "unit": "g", "origin": "Thái Nguyên", "verified": false},
-        {"name": "Cánh sen tạo hình búp", "verified": false}
+        {"name": "Trà xanh Lâm Đồng", "quantity": 2, "unit": "g", "origin": "Lâm Đồng", "verified": false},
+        {"name": "Búp sen sấy khô nguyên bông", "quantity": 1, "unit": "búp", "origin": "An Giang", "verified": false}
       ],
-      "servings": 3, "unitsPerPackage": 3, "unitDescription": "3 búp sen cho 3 lần pha",
+      "servings": 3, "unitsPerPackage": 3, "unitDescription": "3 búp sen sấy khô cho 3 lần pha",
       "dimensions": {"height": 5.5, "unit": "cm"},
-      "origin": ["Thái Nguyên", "Nguồn sen cập nhật từ backend"],
+      "origin": ["Lâm Đồng", "An Giang"],
       "packagingMaterials": [], "isPrototype": true, "isAssumption": true,
       "verificationStatus": "IN_TESTING", "contentVersion": "p0.2"
     },
@@ -177,10 +177,12 @@
       "waterVolume": {"min": 220, "max": 220, "unit": "ml"},
       "steepingTime": {"min": 3, "max": 3, "unit": "minute"}, "maximumInfusions": 2,
       "steps": [
-        {"id": "observe", "order": 1, "title": "Quan sát búp sen", "description": "Quan sát hình dáng búp sen trước khi pha."},
-        {"id": "open-lightly", "order": 2, "title": "Tách nhẹ cánh sen", "description": "Mở nhẹ một khoảng giữa các cánh ngoài; không tháo rời cánh sen và không lấy túi trà ra khỏi búp."},
-        {"id": "brew-whole-bud", "order": 3, "title": "Pha nguyên búp sen", "description": "Đặt nguyên búp vào ly, giữ dây túi lọc bên ngoài và rót 220 ml nước khoảng 85°C chậm quanh búp."},
-        {"id": "wait", "order": 4, "title": "Chờ trà chiết xuất", "description": "Chờ 3 phút trước khi thưởng thức."}
+        {"id": "tinh-quan", "order": 1, "title": "Tĩnh Quan · Ngắm & Chạm", "description": "Quét QR mở hộp, quan sát dáng búp sen sấy khô nguyên bông và nâng nhẹ ở phần đáy."},
+        {"id": "khai-lien", "order": 2, "title": "Khai Liên · Tách nhẹ cánh sen", "description": "Mở nhẹ một khoảng giữa các cánh ngoài; không tháo rời cánh sen và không lấy túi trà ra khỏi búp."},
+        {"id": "tuc-huong", "order": 3, "title": "Tức Hương · Đón hương mộc", "description": "Chậm một nhịp thở để cảm nhận hương sen An Giang quyện trà xanh Lâm Đồng trước khi rót nước."},
+        {"id": "giao-hoa", "order": 4, "title": "Giao Hoà · Pha nguyên búp sen", "description": "Đặt nguyên búp vào ly, giữ dây túi lọc bên ngoài và rót 220 ml nước khoảng 85°C chậm quanh búp."},
+        {"id": "tinh-doi", "order": 5, "title": "Tĩnh Đợi · Ủ trà nghe chuyện", "description": "Ủ tĩnh 3 phút cùng bộ đếm ngược và audio chuyện Việt trên Web."},
+        {"id": "thuong-vi", "order": 6, "title": "Thưởng Vị · Lưu dư âm", "description": "Thưởng sắc và hậu vị trà, xem truy xuất nguồn gốc lô và gửi phản hồi."}
       ],
       "warnings": ["Thông số pha đang trong giai đoạn kiểm chứng."],
       "isAssumption": true, "verificationStatus": "IN_TESTING", "contentVersion": "p0.2"
@@ -224,21 +226,25 @@
     },
     "media": {
       "thumbnail": "/assets/products/petal-pack-optimized.jpg", "heroImage": "/assets/products/petal-pack-optimized.jpg",
-      "gallery": [], "instructionImages": [], "altText": "Senova Petal Pack tạo hình búp sen"
+      "gallery": [], "instructionImages": [], "altText": "Senova Petal Pack búp sen sấy khô nguyên bông"
     },
-    "includedItems": ["Petal Pack tạo hình búp sen", "Thẻ QR câu chuyện và phản hồi"],
+    "includedItems": ["Búp sen sấy khô nguyên bông Petal Pack", "Thẻ QR kích hoạt Liên Trà Hoà Thức & truy xuất lô"],
     "dimensions": "Thông tin kích thước đang được kiểm chứng",
-    "brewingNotes": ["Tách nhẹ cánh sen để thưởng hương", "Pha nguyên búp sen theo thông số hiển thị"],
+    "brewingNotes": ["Quét QR ngay khi mở hộp · Tách nhẹ cánh ngoài để thưởng hương", "Giao Hoà: Pha nguyên búp sen với 220 ml nước ≈ 85°C, Tĩnh Đợi 3 phút"],
     "shippingNote": "Senova sẽ xác nhận thời gian chuẩn bị và phạm vi giao hàng sau khi nhận yêu cầu.",
-    "giftOptions": ["Thiệp cá nhân hóa"], "badges": ["Trải nghiệm chủ đạo", "QR", "Đặt trước"],
-    "primaryAction": {"label": "Bắt đầu trải nghiệm", "href": "/experience/petal-pack"},
+    "giftOptions": ["Thiệp cá nhân hóa"], "badges": ["Liên Trà Hoà Thức", "QR", "Đặt trước"],
+    "primaryAction": {"label": "Khởi mở Liên Trà Hoà Thức", "href": "/experience/petal-pack"},
     "secondaryAction": {"label": "Gửi yêu cầu đặt trước", "href": "/order-request?product=petal-pack"},
-    "batchLabel": "Lô thử nghiệm PP-2601-A", "heroAlt": "Senova Petal Pack tạo hình búp sen",
+    "batchLabel": "Lô thử nghiệm PP-2601-A", "heroAlt": "Senova Petal Pack búp sen sấy khô nguyên bông",
     "suitableFor": ["Trải nghiệm thưởng trà mới", "Quà tặng nhỏ"],
-    "highlights": ["Một phần trà cho một lần pha", "Pha nguyên búp sen", "QR tiếp nối trải nghiệm"],
+    "highlights": ["Một phần trà cho một lần pha", "Lục thức Liên Trà Hoà Thức", "Quét QR mở hộp dẫn dắt & truy xuất"],
     "experienceSteps": [
-      {"title": "Tách nhẹ cánh sen", "text": "Tách nhẹ phần cánh bên ngoài để thưởng hương."},
-      {"title": "Pha nguyên búp sen", "text": "Đặt nguyên búp sen vào dụng cụ pha."}
+      {"title": "Tĩnh Quan · Ngắm & Chạm", "text": "Quét QR mở hộp, ngắm dáng búp sen thật và giữ nhẹ phần đáy."},
+      {"title": "Khai Liên · Tách nhẹ cánh sen", "text": "Tách nhẹ cánh ngoài để đánh thức hương, giữ nguyên túi trà trong búp."},
+      {"title": "Tức Hương · Đón hương đầu", "text": "Chậm một nhịp thở để cảm nhận hương sen An Giang và trà xanh Lâm Đồng."},
+      {"title": "Giao Hoà · Pha nguyên búp", "text": "Đặt nguyên búp vào ly và rót chậm 220 ml nước khoảng 85°C."},
+      {"title": "Tĩnh Đợi · Ủ trà nghe chuyện", "text": "Ủ tĩnh 3 phút cùng bộ đếm ngược và audio chuyện Việt."},
+      {"title": "Thưởng Vị · Lưu dư âm", "text": "Thưởng hậu vị thanh ngọt, tra cứu nguồn gốc lô và gửi phản hồi."}
     ],
     "seo": {
       "title": "Senova Petal Pack | Calmora", "description": "Trải nghiệm trà hương sen trong hình dáng búp sen.",

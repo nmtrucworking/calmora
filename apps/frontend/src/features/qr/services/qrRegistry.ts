@@ -1,5 +1,7 @@
 import { qrRecords } from "@features/qr/data/qrRecords";
 import type { QrRecord, QrResolveResult, QrStatus } from "@features/qr/types/qr";
+import { findMockBatchRecord, findMockUnitRecord } from "@features/trace/data/petalPackTraceMock";
+import { createQrAccessTicket } from "./qrAccessSession";
 
 export function normalizeQrCode(code: string) {
   return code.trim().toUpperCase();
@@ -36,11 +38,13 @@ export function buildExperienceUrl(record: QrRecord) {
   }
 
   const batch = record.batchCode ?? record.code;
+  const ticket = createQrAccessTicket(record.code, record.productSlug, batch);
   const searchParams = new URLSearchParams({
     batch,
     source: "qr",
     content: buildQrContentViewed(record),
     version: record.contentVersion,
+    ticket,
   });
 
   return `${record.destination}?${searchParams.toString()}`;
@@ -51,6 +55,44 @@ export function resolveQrCode(code: string, now = new Date()): QrResolveResult {
   const record = getQrRecord(normalizedCode);
 
   if (!record) {
+    const mockUnit = findMockUnitRecord(normalizedCode);
+    if (mockUnit) {
+      const unitQrStatus: QrStatus = mockUnit.status === "void" ? "revoked" : "active";
+      const ticket =
+        unitQrStatus === "active"
+          ? createQrAccessTicket(mockUnit.publicCode, "petal-pack", mockUnit.batchCode, now.getTime())
+          : undefined;
+      return {
+        code: mockUnit.publicCode,
+        productSlug: "petal-pack",
+        batchCode: mockUnit.batchCode,
+        contentVersion: "v1",
+        contentViewed: "petal-pack-scan",
+        destination: "/experience/petal-pack",
+        traceUrl: unitQrStatus === "active" ? `/trace/${mockUnit.publicCode}` : undefined,
+        flowType: "unit-trace",
+        ticket,
+        status: unitQrStatus,
+      };
+    }
+
+    const mockBatch = findMockBatchRecord(normalizedCode);
+    if (mockBatch) {
+      const ticket = createQrAccessTicket(mockBatch.batchCode, "petal-pack", mockBatch.batchCode, now.getTime());
+      return {
+        code: mockBatch.batchCode,
+        productSlug: "petal-pack",
+        batchCode: mockBatch.batchCode,
+        contentVersion: mockBatch.contentVersion,
+        contentViewed: "petal-pack-scan",
+        destination: "/experience/petal-pack",
+        traceUrl: `/trace/${mockBatch.batchCode}`,
+        flowType: "batch-trace",
+        ticket,
+        status: "active",
+      };
+    }
+
     return {
       code: normalizedCode,
       status: "unknown",
@@ -60,6 +102,7 @@ export function resolveQrCode(code: string, now = new Date()): QrResolveResult {
 
   const status = resolveQrStatus(record, now);
   const contentViewed = buildQrContentViewed(record);
+  const ticket = status === "active" ? createQrAccessTicket(record.code, record.productSlug, record.batchCode ?? record.code, now.getTime()) : undefined;
 
   return {
     code: record.code,
@@ -69,6 +112,7 @@ export function resolveQrCode(code: string, now = new Date()): QrResolveResult {
     contentViewed,
     destination: record.destination,
     redirectUrl: status === "active" ? buildExperienceUrl(record) : undefined,
+    ticket,
     status,
   };
 }

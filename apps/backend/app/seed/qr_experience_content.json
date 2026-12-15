@@ -42,37 +42,37 @@
     "version": "v1",
     "locale": "vi",
     "contentViewed": "petal-pack-scan",
-    "eyebrow": "QR Senova Petal Pack / Mo",
-    "title": "Mo mot canh sen, bat dau mot khoang lang.",
-    "lede": "Petal Pack la phan tra cho mot lan pha, dat trong tui loc va duoc bao quanh boi canh sen say tao hinh bup sen.",
+    "eyebrow": "QR Senova Petal Pack / Liên Trà Hoà Thức",
+    "title": "Mở một cánh sen, bắt đầu một khoảng lặng.",
+    "lede": "Quét mã QR ngay khi mở hộp để bước vào Liên Trà Hoà Thức cùng phần trà xanh Lâm Đồng đặt giữa lòng búp sen An Giang sấy khô nguyên bông.",
     "story": {
-      "title": "Y nghia cua trai nghiem",
+      "title": "Tinh thần Liên Trà Hoà Thức",
       "paragraphs": [
-        "Petal Pack khong mo phong mot nghi le lich su cu the. Day la nghi thuc trai nghiem do Senova thiet ke.",
-        "Van hoa con duoc ghi nho qua hinh dang, mui huong, thao tac va cam giac."
+        "Liên Trà Hoà Thức không mô phỏng một nghi lễ lịch sử cụ thể. Đây là nghi thức thưởng trà đương đại gồm sáu thức do Senova thiết kế.",
+        "Từ lúc quét QR mở hộp đến phút tĩnh đợi nghe chuyện và thưởng vị, văn hóa được ghi nhớ qua hình dáng, hương trà, thao tác và kết nối số."
       ]
     },
     "culture": {
-      "title": "Cau chuyen van hoa",
+      "title": "Câu chuyện văn hóa",
       "paragraphs": [
-        "Senova dung hinh anh canh sen nhu diem cham truc quan, tranh dua ra tuyen bo vuot qua bang chung ve di san hoac nghi le."
+        "Senova dùng hình ảnh búp sen sấy khô nguyên bông như điểm chạm trực quan của Liên Trà Hoà Thức, tránh đưa ra tuyên bố vượt quá bằng chứng về di sản hoặc nghi lễ."
       ],
       "sourceNotes": []
     },
     "guidance": {
-      "title": "Cham - tach nhe - thuong huong - pha - cho - thuong",
-      "intro": "Moi canh chi giu lai mot dong tac de khoang tra dien ra cham va ro.",
+      "title": "Tĩnh Quan — Khai Liên — Tức Hương — Giao Hoà — Tĩnh Đợi — Thưởng Vị",
+      "intro": "Lục thức tuần tự giúp mỗi cử chỉ mở cánh, rót nước và lắng nghe chuyện Việt diễn ra chậm rãi, rõ ràng.",
       "steps": [
-        { "label": "01", "title": "Cham vao hinh hai cua sen", "text": "Lay bup sen khoi lop bao. Giu nhe o phan day, khong bop canh." },
-        { "label": "02", "title": "Tach nhe de huong sen thuc giac", "text": "Mo nhe mot khoang giua cac canh ngoai. Khong thao roi canh sen va khong lay tui tra ra khoi bup." },
-        { "label": "03", "title": "Thuong huong", "text": "Dua bup sen lai gan. Cham mot nhip. Ghi nhan huong dau tien." },
-        { "label": "04", "title": "Pha nguyen bup", "text": "Dat nguyen bup vao ly. Giu day tui loc ben ngoai va rot 220 ml nuoc khoang 85 do C cham quanh bup." },
-        { "label": "05", "title": "Cho tra", "text": "Cho 3 phut, quan sat canh sen dan mo va mau tra on dinh trong khi nghe cau chuyen Petal Pack." },
-        { "label": "06", "title": "Thuong", "text": "Huong sen da mo. Khoang tra bat dau." }
+        { "label": "Thức 01 · Tĩnh Quan", "title": "Ngắm dáng sen, chạm nét mộc", "text": "Lấy búp sen sấy khô nguyên bông khỏi lớp bao. Quan sát sắc cánh tự nhiên và giữ nhẹ ở phần đáy, không bóp cánh." },
+        { "label": "Thức 02 · Khai Liên", "title": "Tách nhẹ cánh ngoài, đánh thức sen", "text": "Mở nhẹ một khoảng thở giữa các cánh ngoài để tầng hương hé lộ. Không tháo rời cánh sen và không lấy túi trà ra khỏi lòng búp." },
+        { "label": "Thức 03 · Tức Hương", "title": "Chậm một nhịp thở, đón hương đầu", "text": "Đưa búp sen lại gần, lắng nhẹ hơi thở và ghi nhận làn hương sen An Giang quyện trà xanh Lâm Đồng trước khi chạm nước." },
+        { "label": "Thức 04 · Giao Hoà", "title": "Rót chậm để sen và trà giao hoà", "text": "Đặt nguyên búp vào ly, giữ dây túi lọc bên ngoài và rót chậm 220 ml nước khoảng 85°C quanh búp." },
+        { "label": "Thức 05 · Tĩnh Đợi", "title": "Để cánh sen nở cùng chuyện Việt ngân nga", "text": "Ủ tĩnh 3 phút, quan sát cánh sen dần mở trong làn nước ấm và lắng nghe câu chuyện văn hoá của lô trà." },
+        { "label": "Thức 06 · Thưởng Vị", "title": "Sen trà viên mãn, lưu giữ dư âm", "text": "Thưởng sắc nước vàng thanh cùng hậu vị ngọt êm, lưu lại thức bạn nhớ nhất, xem hồ sơ truy xuất lô và gửi phản hồi." }
       ],
-      "safetyNote": "Huong dan thu nghiem. Neu thong so bao bi khac voi noi dung QR, uu tien thong so tren bao bi."
+      "safetyNote": "Hướng dẫn thử nghiệm. Nếu thông số bao bì khác với nội dung QR, ưu tiên thông số trên bao bì."
     },
-    "reflectionPrompt": "Dieu khien ban nho nhat la hinh dang bup sen, thao tac mo canh, huong tra hay thoi gian cho?",
+    "reflectionPrompt": "Trong sáu thức của Liên Trà Hoà Thức, khoảnh khắc nào đọng lại sâu nhất trong bạn?",
     "cta": {
       "primary": { "label": "Gui phan hoi", "href": "/feedback/petal-pack" },
       "secondary": { "label": "Xem Petal Pack", "href": "/products/petal-pack" }

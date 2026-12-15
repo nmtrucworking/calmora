@@ -239,7 +239,7 @@ export function WebsiteEntryExperience({
         onPlay={() => setIsMusicPlaying(true)}
       />
 
-      {!hasEntered ? (
+      {!hasEntered && !suppressAudio ? (
         <section
           className={styles.cover}
           data-leaving={isLeaving ? "true" : "false"}

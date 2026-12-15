@@ -3,6 +3,7 @@ import { QrCode } from "lucide-react";
 import { Link } from "@app/router/RouterContext";
 import { useRouter } from "@app/router/RouterState";
 import { normalizeQrCode } from "@features/qr/services/qrRegistry";
+import { createQrAccessTicket, saveQrAccessGrant } from "@features/qr/services/qrAccessSession";
 import type { QrResolveResult } from "@features/qr/types/qr";
 import { resolveQr, trackQrScan } from "@shared/api/qr";
 import { trackEvent } from "@shared/analytics/analytics";
@@ -105,6 +106,22 @@ export default function QrRedirectPage({ code }: QrRedirectPageProps) {
         return;
       }
 
+      if (resolvedResult.productSlug) {
+        const ticket = resolvedResult.ticket || createQrAccessTicket(
+          resolvedResult.code,
+          resolvedResult.productSlug,
+          resolvedResult.batchCode || resolvedResult.code,
+        );
+        saveQrAccessGrant({
+          code: resolvedResult.code,
+          productSlug: resolvedResult.productSlug,
+          batchCode: resolvedResult.batchCode || resolvedResult.code,
+          grantedAt: Date.now(),
+          expiresAt: Date.now() + 4 * 60 * 60 * 1000,
+          ticket,
+        });
+      }
+
       trackEvent({
         eventName: "qr_scan",
         productSlug: resolvedResult.productSlug,
@@ -120,8 +137,17 @@ export default function QrRedirectPage({ code }: QrRedirectPageProps) {
       });
 
       timer = window.setTimeout(() => {
-        const target = resolvedResult.traceUrl ?? resolvedResult.redirectUrl;
+        let target = resolvedResult.traceUrl ?? resolvedResult.redirectUrl;
         if (!target) return;
+
+        if (resolvedResult.productSlug && !resolvedResult.traceUrl && !target.includes("ticket=")) {
+          const ticket = resolvedResult.ticket || createQrAccessTicket(
+            resolvedResult.code,
+            resolvedResult.productSlug,
+            resolvedResult.batchCode || resolvedResult.code,
+          );
+          target += `${target.includes("?") ? "&" : "?"}ticket=${encodeURIComponent(ticket)}`;
+        }
 
         trackEvent({
           eventName: "qr_redirect_success",

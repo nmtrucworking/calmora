@@ -8,14 +8,14 @@ type RitualStepProps = {
 
 export function RitualStep({ number, title, text }: RitualStepProps) {
   return (
-    <article className="grid min-h-[17rem] content-between border-t border-border-strong py-6">
-      <SectionEyebrow>{number}</SectionEyebrow>
-      <div>
-        <h3 className="m-0 font-display text-[clamp(1.5rem,3vw,2.15rem)] font-[450] leading-[1.08] text-primary-strong">
+    <article className="grid gap-2 border-t border-border-strong pt-3.5 pb-1">
+      <div className="flex items-baseline gap-2.5">
+        <SectionEyebrow className="shrink-0">{number}</SectionEyebrow>
+        <h3 className="m-0 font-display text-[clamp(1.08rem,1.65vw,1.35rem)] font-[460] leading-[1.18] text-primary-strong">
           {title}
         </h3>
-        <p className="mt-4 mb-0 max-w-[20rem] leading-[1.75] text-text-muted">{text}</p>
       </div>
+      <p className="m-0 text-[0.84rem] leading-[1.62] text-text-muted">{text}</p>
     </article>
   );
 }

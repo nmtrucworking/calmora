@@ -5,7 +5,20 @@ import logging
 from datetime import UTC, datetime
 from typing import Any
 
-REDACTED_KEYS = {"authorization", "cookie", "email", "name", "password", "payload", "phone", "token"}
+REDACTED_KEYS = {
+    "authorization",
+    "cookie",
+    "csv",
+    "email",
+    "name",
+    "password",
+    "payload",
+    "phone",
+    "secret",
+    "secret_code",
+    "secretcode",
+    "token",
+}
 
 
 def redact(value: Any, key: str | None = None) -> Any:

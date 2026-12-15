@@ -6,6 +6,13 @@ import type {
   AdminQrContent,
   AdminQrOverride,
   AdminSession,
+  AdminTraceAnchor,
+  AdminTraceBatchDetail,
+  AdminTraceBatchSummary,
+  AdminTraceBulkTransitionResult,
+  AdminTraceIssueResult,
+  AdminTraceOutboxJob,
+  AdminTraceUnit,
   AdminUser,
   ProductStatus,
   QrRecord,
@@ -13,6 +20,8 @@ import type {
   Submission,
   SubmissionKind,
   SubmissionStatus,
+  TraceRiskDecision,
+  TraceTransitionAction,
 } from "./types";
 
 type ApiMeta = { page: number; pageSize: number; total: number };
@@ -244,4 +253,137 @@ export function setAdminQrOverrideStatus(override: AdminQrOverride, status: "act
   return request<AdminQrOverride>(`/admin/qr-overrides/${encodeURIComponent(override.batchCode)}/${encodeURIComponent(override.productSlug)}/${encodeURIComponent(override.contentVersion)}/status`, {
     method: "PATCH", body: JSON.stringify({ status }),
   });
+}
+
+export function listAdminTraceBatches(params: { productSlug?: string; status?: string; q?: string } = {}) {
+  const query = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => { if (value) query.set(key, value); });
+  const suffix = query.toString() ? `?${query}` : "";
+  return request<AdminTraceBatchSummary[]>(`/admin/trace/batches${suffix}`);
+}
+export function getAdminTraceBatch(batchId: string) {
+  return request<AdminTraceBatchDetail>(`/admin/trace/batches/${encodeURIComponent(batchId)}`);
+}
+export function createAdminTraceBatch(payload: {
+  batchCode: string;
+  productSlug: string;
+  contentVersion?: string;
+  productionDate?: string;
+  packagedAt?: string;
+  bestBefore?: string;
+  sourceSummary: Record<string, unknown>;
+}) {
+  return request<AdminTraceBatchSummary>("/admin/trace/batches", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+export function addAdminTraceBatchEvent(batchId: string, payload: {
+  eventType: string;
+  occurredAt: string;
+  locationCode?: string;
+  actorOrg?: string;
+  payload: Record<string, unknown>;
+}) {
+  return request<{ id: string; eventType: string; payloadHash: string; occurredAt: string }>(
+    `/admin/trace/batches/${encodeURIComponent(batchId)}/events`,
+    { method: "POST", body: JSON.stringify(payload) },
+  );
+}
+export function addAdminTraceBatchDocument(batchId: string, payload: {
+  documentType: string;
+  sha256: string;
+  issuedBy?: string;
+  referenceCode?: string;
+}) {
+  return request<{ id: string; documentType: string; sha256: string; issuedBy?: string | null; issuedAt?: string | null }>(
+    `/admin/trace/batches/${encodeURIComponent(batchId)}/documents`,
+    { method: "POST", body: JSON.stringify(payload) },
+  );
+}
+export function approveAdminTraceBatch(batchId: string) {
+  return request<AdminTraceBatchSummary>(`/admin/trace/batches/${encodeURIComponent(batchId)}/approve`, {
+    method: "POST",
+    body: "{}",
+  });
+}
+export function anchorAdminTraceBatch(batchId: string) {
+  return request<AdminTraceBatchSummary>(`/admin/trace/batches/${encodeURIComponent(batchId)}/anchor`, {
+    method: "POST",
+    body: "{}",
+  });
+}
+export function recallAdminTraceBatch(batchId: string, payload: {
+  reasonCode: string;
+  publicMessage: string;
+  internalNote?: string;
+}) {
+  return request<AdminTraceBatchSummary>(`/admin/trace/batches/${encodeURIComponent(batchId)}/recall`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+export function issueAdminTraceUnits(batchId: string, payload: { quantity: number; codeProfile?: string }) {
+  return request<AdminTraceIssueResult>(`/admin/trace/batches/${encodeURIComponent(batchId)}/units/issue`, {
+    method: "POST",
+    body: JSON.stringify({ quantity: payload.quantity, codeProfile: payload.codeProfile || "unit-v1", exportFormat: "csv" }),
+  });
+}
+export function listAdminTraceUnits(params: {
+  batchId?: string;
+  status?: string;
+  riskLevel?: string;
+  q?: string;
+  limit?: number;
+} = {}) {
+  const query = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => { if (value !== undefined && value !== "") query.set(key, String(value)); });
+  const suffix = query.toString() ? `?${query}` : "";
+  return request<AdminTraceUnit[]>(`/admin/trace/units${suffix}`);
+}
+export function transitionAdminTraceUnit(unitId: string, payload: { action: TraceTransitionAction; expectedVersion: number }) {
+  return request<AdminTraceUnit>(`/admin/trace/units/${encodeURIComponent(unitId)}/transition`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+export function bulkTransitionAdminTraceUnits(payload: {
+  action: TraceTransitionAction;
+  publicCodes: string[];
+  dryRun: boolean;
+}) {
+  return request<AdminTraceBulkTransitionResult>("/admin/trace/units/bulk-transition", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+export function voidAdminTraceUnit(unitId: string, reason: string) {
+  return request<AdminTraceUnit>(`/admin/trace/units/${encodeURIComponent(unitId)}/void`, {
+    method: "POST",
+    body: JSON.stringify({ reason }),
+  });
+}
+export function reviewAdminTraceUnitRisk(unitId: string, payload: { decision: TraceRiskDecision; reason: string }) {
+  return request<AdminTraceUnit>(`/admin/trace/units/${encodeURIComponent(unitId)}/risk-review`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+export function listAdminTraceAnchors() {
+  return request<AdminTraceAnchor[]>("/admin/trace/anchors");
+}
+export function processAdminTraceAnchors() {
+  return request<{ processed: number; failed: number }>("/admin/trace/anchors/process", {
+    method: "POST",
+    body: "{}",
+  });
+}
+export function listAdminTraceOutbox(status?: string) {
+  return request<AdminTraceOutboxJob[]>(`/admin/trace/outbox${status ? `?status=${encodeURIComponent(status)}` : ""}`);
+}
+export function retryAdminTraceOutbox(jobId: string) {
+  return request<{ id: string; status: string; attempts: number }>(
+    `/admin/trace/outbox/${encodeURIComponent(jobId)}/retry`,
+    { method: "POST", body: "{}" },
+  );
 }

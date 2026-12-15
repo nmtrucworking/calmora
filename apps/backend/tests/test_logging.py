@@ -9,6 +9,8 @@ def test_structured_log_redaction_removes_pii_and_secrets():
             "email": "an@example.com",
             "nested": {"phone": "0900000000", "status": "new"},
             "authorization": "Bearer secret",
+            "secretCode": "ABCD-EFGH-JKLM",
+            "export": {"csv": "unitId,publicCode,secretCode\n1,ABC,DEF", "secret_code": "12345678"},
         }
     )
     assert value == {
@@ -17,4 +19,6 @@ def test_structured_log_redaction_removes_pii_and_secrets():
         "email": "[REDACTED]",
         "nested": {"phone": "[REDACTED]", "status": "new"},
         "authorization": "[REDACTED]",
+        "secretCode": "[REDACTED]",
+        "export": {"csv": "[REDACTED]", "secret_code": "[REDACTED]"},
     }

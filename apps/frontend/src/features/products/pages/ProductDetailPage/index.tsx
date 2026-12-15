@@ -5,15 +5,21 @@ import { ImageReveal } from "@shared/components/luxury/ImageReveal";
 import { LuxuryButton } from "@shared/components/luxury/LuxuryButton";
 import { ProductStatement } from "@shared/components/luxury/ProductStatement";
 import { SectionEyebrow } from "@shared/components/luxury/SectionEyebrow";
-import { orderedLuxuryProducts, productLuxuryCopy } from "@features/content/luxuryCopy";
 import { useLanguage, type Language } from "@app/providers/LanguageContext";
+import { useProductCatalog } from "@app/providers/ProductCatalogContext";
 import { Link } from "@app/router/RouterContext";
-import type { SenovaProduct } from "@features/products/data/products";
+import type { ProductId, SenovaProduct } from "@features/products/data/products";
 import { getImageAssetByPath } from "@features/content/imageManifest";
 import { ImageStatusLabel } from "@shared/components/media/ImageStatusLabel";
 import { ResponsiveImage } from "@shared/components/media/ResponsiveImage";
 import { productTrustItems, servicePromise, trustStatusLabel } from "@features/content/trustContent";
 import { useInquiryBag } from "@app/providers/InquiryBagContext";
+import { ContentSourceBadge } from "@shared/components/ui/ContentSourceBadge";
+import { publicImageUrl } from "@shared/utils/publicImageUrl";
+import {
+  resolvePublicProduct,
+  sortCatalogProducts,
+} from "@features/products/utils/resolvePublicProduct";
 
 type ProductDetailPageProps = {
   product?: SenovaProduct;
@@ -49,16 +55,16 @@ const detailCopy: Record<
     addToBag: "Thêm vào danh sách chọn",
     included: "Trong cấu hình này",
     materials: "Chất liệu và chi tiết",
-    ritual: "Nghi thức sử dụng",
-    culturalStory: "Câu chuyện văn hóa",
+    ritual: "Liên Trà Hoà Thức · Nghi thức sử dụng",
+    culturalStory: "Không gian số đồng hành",
     related: "Sản phẩm liên quan",
     preorderTitle: "Đội ngũ Senova xác nhận trước khi chốt đơn.",
     preorderText:
       "Senova đang tiếp nhận yêu cầu đặt trước. Gửi thông tin để được tư vấn cấu hình, lịch giao và ghi chú quà tặng.",
     preorder: "Thêm vào danh sách chọn",
-    qrTitle: "QR tiếp nối trải nghiệm vật lý.",
+    qrTitle: "Quét mã QR ngay khi mở hộp để khởi mở Liên Trà Hoà Thức.",
     qrText:
-      "Sau khi mở sản phẩm, QR có thể đưa người dùng tới hướng dẫn, câu chuyện ngắn và biểu mẫu phản hồi.",
+      "Từ giây phút mở hộp, mã QR dẫn dắt từng thức pha trà, đếm ngược 3 phút tĩnh đợi cùng audio chuyện Việt, mở hồ sơ truy xuất lô và ghi nhận phản hồi cuối hành trình.",
   },
   en: {
     products: "Collection",
@@ -69,16 +75,16 @@ const detailCopy: Record<
     addToBag: "Add to selection",
     included: "Included",
     materials: "Materials and details",
-    ritual: "Usage ritual",
-    culturalStory: "Cultural story",
+    ritual: "Liên Trà Hoà Thức · Usage ritual",
+    culturalStory: "Guided digital companion",
     related: "Related products",
     preorderTitle: "Concierge confirms before finalizing.",
     preorderText:
       "Senova currently works through inquiry and preorder. Send a request for configuration, delivery timing and gift notes.",
     preorder: "Add to selection",
-    qrTitle: "QR continues the physical experience.",
+    qrTitle: "Scan the QR code upon unboxing to enter Liên Trà Hoà Thức.",
     qrText:
-      "After opening the product, QR can lead clients to guidance, a short story and feedback.",
+      "From the moment you open the box, the QR companion guides every movement, times the 3-minute narrated steep, verifies batch provenance and collects reflections.",
   },
 };
 
@@ -104,18 +110,16 @@ function ProductNotFound() {
 
 export default function ProductDetailPage({ product: baseProduct }: ProductDetailPageProps) {
   const { language } = useLanguage();
+  const { products: catalogProducts, catalogSource } = useProductCatalog();
   const { addItemValidated, pendingAdd } = useInquiryBag();
   const copy = detailCopy[language];
-  const localizedProduct = baseProduct ? productLuxuryCopy[language][baseProduct.slug] : undefined;
+  const isPublished =
+    baseProduct !== undefined &&
+    baseProduct.status !== "draft" &&
+    baseProduct.status !== "archived";
   const product =
-    baseProduct && localizedProduct
-      ? {
-          ...localizedProduct,
-          priceLabel: baseProduct.priceLabel,
-          availability: baseProduct.availability,
-          variants: baseProduct.variants,
-          shippingNote: baseProduct.shippingNote,
-        }
+    baseProduct && isPublished
+      ? resolvePublicProduct(baseProduct, language, catalogSource)
       : undefined;
   const [selectedVariant, setSelectedVariant] = useState(product?.variants[0]?.id);
 
@@ -127,18 +131,30 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
   const enabledDeliveryScopes = selectedVariantData?.deliveryScopes?.filter((scope) => scope.enabled) ?? [];
   const unavailableStatuses = ["TEMPORARILY_UNAVAILABLE", "SOLD_OUT", "DISCONTINUED"];
   const canPreorder =
+    Boolean(selectedVariantData) &&
     selectedVariantData?.available !== false &&
     !unavailableStatuses.includes(baseProduct.commerce?.status ?? "PRE_ORDER");
-  const relatedProducts = orderedLuxuryProducts.filter((productId) => productId !== baseProduct.slug);
+  const relatedProducts = sortCatalogProducts(catalogProducts)
+    .filter((item) => item.slug !== baseProduct.slug)
+    .map((item) => resolvePublicProduct(item, language, catalogSource));
   const heroAsset = getImageAssetByPath(product.image);
   const trustItems = productTrustItems.filter((item) => item.productId === baseProduct.slug);
+  const hasQrExperience =
+    baseProduct.slug === "classic" ||
+    baseProduct.slug === "petal-pack" ||
+    baseProduct.slug === "gift-set";
   const addSelected = () => {
-    if (selectedVariantData) void addItemValidated({ productId: baseProduct.slug, variantId: selectedVariantData.id });
+    if (selectedVariantData) {
+      void addItemValidated({
+        productId: baseProduct.slug as ProductId,
+        variantId: selectedVariantData.id,
+      });
+    }
   };
 
   return (
     <article className="bg-[var(--page-bg)]">
-      <section className="relative overflow-hidden bg-[var(--senova-forest-black)] px-6 pt-24 pb-18 text-text-inverse max-[760px]:px-4">
+      <section className="relative overflow-hidden bg-[var(--senova-forest-black)] px-6 pt-20 pb-12 text-text-inverse max-[760px]:px-4">
         <div className="mx-auto max-w-[var(--page-max)]">
           <Link
             href="/products"
@@ -148,9 +164,15 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
             {copy.products}
           </Link>
 
-          <div className="mt-5 grid grid-cols-[minmax(0,0.95fr)_minmax(18rem,0.85fr)] items-center gap-[clamp(1.5rem,3.5vw,3rem)] max-[900px]:grid-cols-1">
+          <div className="mt-4 grid grid-cols-[minmax(0,1fr)_minmax(0,0.82fr)] items-center gap-[clamp(1.5rem,3.5vw,3rem)] max-[900px]:grid-cols-1">
             <div>
-              <SectionEyebrow className="text-accent-gold">{product.eyebrow}</SectionEyebrow>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <SectionEyebrow className="text-accent-gold">{product.eyebrow}</SectionEyebrow>
+                <ContentSourceBadge
+                  mode={catalogSource === "api" ? "admin-live" : "mock-fallback"}
+                  inverse
+                />
+              </div>
               <h1 className="mt-3 mb-0 max-w-[14ch] font-display text-[clamp(1.75rem,3.2vw,2.5rem)] font-[380] leading-[1.08]">
                 {product.name}
               </h1>
@@ -218,17 +240,19 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
                     {language === "vi" ? "Tạm ngừng nhận đặt trước" : "Preorders temporarily paused"}
                   </span>
                 )}
-                <LuxuryButton href={`/experience/${baseProduct.slug}`} variant="light">
-                  {language === "vi" ? "Xem nghi thức sử dụng" : "View usage ritual"}
-                </LuxuryButton>
+                {hasQrExperience ? (
+                  <LuxuryButton href={`/experience/${baseProduct.slug}`} variant="light">
+                    {language === "vi" ? "Mở Liên Trà Hoà Thức" : "Open Liên Trà Hoà Thức"}
+                  </LuxuryButton>
+                ) : null}
               </div>
             </div>
 
             <div className="relative">
               <ImageReveal
-                src={product.image}
+                src={publicImageUrl(product.image)}
                 alt={product.heroAlt}
-                className="aspect-[4/5] border-[rgba(243,239,229,0.16)] bg-[rgba(243,239,229,0.04)]"
+                className="aspect-[4/5] max-h-[min(28rem,62svh)] w-full border-[rgba(243,239,229,0.16)] bg-[rgba(243,239,229,0.04)]"
                 imageClassName="object-cover"
                 loading="eager"
               />
@@ -240,7 +264,20 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
 
       <EditorialSection>
         <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-[clamp(2rem,6vw,5rem)] max-[900px]:grid-cols-1">
-          <ProductStatement eyebrow={product.role} title={product.tagline} text={product.shortDescription} />
+          <div>
+            <div className="mb-2">
+              <ContentSourceBadge
+                mode={
+                  catalogSource === "mock-fallback"
+                    ? "mock-fallback"
+                    : product.hasEditorialTemplate
+                      ? "hybrid-product"
+                      : "admin-live"
+                }
+              />
+            </div>
+            <ProductStatement eyebrow={product.role} title={product.tagline} text={product.shortDescription} />
+          </div>
           <div className="grid gap-5">
             {product.highlights.map((highlight) => (
               <div key={highlight} className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-3 border-t border-border py-4">
@@ -253,6 +290,9 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
       </EditorialSection>
 
       <EditorialSection className="bg-[var(--surface)]">
+        <div className="mb-4 flex justify-end">
+          <ContentSourceBadge mode="editorial-static" />
+        </div>
         <div className="grid grid-cols-2 gap-6 max-[900px]:grid-cols-1">
           <section className="border border-border bg-[var(--surface-paper)] p-6">
             <SectionEyebrow>{copy.included}</SectionEyebrow>
@@ -284,11 +324,14 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
       </EditorialSection>
 
       <EditorialSection>
-        <ProductStatement
-          eyebrow={language === "vi" ? "Bằng chứng & trạng thái" : "Evidence & status"}
-          title={language === "vi" ? "Thông tin được công bố theo mức độ xác nhận." : "Information is published with an explicit confidence level."}
-          text={language === "vi" ? "Các chi tiết đang kiểm chứng hoặc hoàn thiện không được trình bày như cam kết thương mại cuối cùng." : "Items under validation or development are not presented as final commercial claims."}
-        />
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <ProductStatement
+            eyebrow={language === "vi" ? "Bằng chứng & trạng thái" : "Evidence & status"}
+            title={language === "vi" ? "Thông tin được công bố theo mức độ xác nhận." : "Information is published with an explicit confidence level."}
+            text={language === "vi" ? "Các chi tiết đang kiểm chứng hoặc hoàn thiện không được trình bày như cam kết thương mại cuối cùng." : "Items under validation or development are not presented as final commercial claims."}
+          />
+          <ContentSourceBadge mode="editorial-static" />
+        </div>
         <div className="mt-9 grid grid-cols-2 gap-px border border-border bg-border max-[720px]:grid-cols-1">
           {trustItems.map((item) => (
             <article key={item.id} className="bg-[var(--surface-paper)] p-6">
@@ -311,80 +354,112 @@ export default function ProductDetailPage({ product: baseProduct }: ProductDetai
       </EditorialSection>
 
       <EditorialSection>
-        <ProductStatement eyebrow={copy.ritual} title={product.tagline} text={product.culturalNote} />
-        <div className="mt-10 grid grid-cols-4 gap-5 max-[1000px]:grid-cols-2 max-[620px]:grid-cols-1">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <ProductStatement eyebrow={copy.ritual} title={product.tagline} text={product.culturalNote} />
+          <ContentSourceBadge mode="editorial-static" />
+        </div>
+        <div
+          className={`mt-7 grid gap-5 max-[1000px]:grid-cols-2 max-[620px]:grid-cols-1 ${
+            product.experienceSteps.length === 3 || product.experienceSteps.length === 6
+              ? "grid-cols-3"
+              : "grid-cols-4"
+          }`}
+        >
           {product.experienceSteps.map((step, index) => (
-            <article key={step.title} className="grid min-h-[15rem] content-between border-t border-border-strong py-5">
-              <span className="font-display text-[1.7rem] text-accent-strong">
+            <article key={step.title} className="grid min-h-[11rem] content-between border-t border-border-strong py-4">
+              <span className="font-display text-[1.4rem] text-accent-strong">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div>
-                <h2 className="m-0 text-[1.08rem] font-[650] text-[var(--accent)]">{step.title}</h2>
-                <p className="mt-3 mb-0 text-[0.95rem] leading-[1.7] text-text-muted">{step.text}</p>
+                <h2 className="m-0 text-[1rem] font-[650] text-[var(--accent)]">{step.title}</h2>
+                <p className="mt-2 mb-0 text-[0.86rem] leading-[1.62] text-text-muted">{step.text}</p>
               </div>
             </article>
           ))}
         </div>
       </EditorialSection>
 
-      <EditorialSection className="bg-[var(--surface)]">
-        <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-6 border border-border bg-[var(--surface-paper)] p-6 max-[900px]:grid-cols-1">
-          <QrCode aria-hidden="true" className="h-10 w-10 text-accent-strong" />
-          <div>
-            <SectionEyebrow>{copy.culturalStory}</SectionEyebrow>
-            <h2 className="mt-3 mb-0 font-display text-[clamp(1.8rem,4vw,3rem)] font-[430] text-text">
-              {copy.qrTitle}
-            </h2>
-            <p className="mt-3 mb-0 leading-[1.75] text-text-muted">{copy.qrText}</p>
+      {hasQrExperience ? (
+        <EditorialSection className="bg-[var(--surface)]">
+          <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-6 border border-border bg-[var(--surface-paper)] p-6 max-[900px]:grid-cols-1">
+            <QrCode aria-hidden="true" className="h-10 w-10 text-accent-strong" />
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <SectionEyebrow>{copy.culturalStory}</SectionEyebrow>
+                <ContentSourceBadge mode="editorial-static" />
+              </div>
+              <h2 className="mt-3 mb-0 font-display text-[clamp(1.6rem,3.2vw,2.4rem)] font-[430] text-text">
+                {copy.qrTitle}
+              </h2>
+              <p className="mt-3 mb-0 leading-[1.75] text-text-muted">{copy.qrText}</p>
+              <p className="mt-2 text-xs font-semibold tracking-wider uppercase text-accent-strong">
+                {language === "vi" ? "✦ Kích hoạt độc quyền bằng mã QR trên bao bì vật lý" : "✦ Exclusively activated via physical packaging QR code"}
+              </p>
+            </div>
+            <LuxuryButton href={`/experience/${baseProduct.slug}`} variant="primary">
+              {product.primaryAction.label}
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </LuxuryButton>
           </div>
-          <LuxuryButton href={`/experience/${baseProduct.slug}`} variant="primary">
-            {product.primaryAction.label}
-            <ArrowRight aria-hidden="true" className="h-4 w-4" />
-          </LuxuryButton>
-        </div>
-      </EditorialSection>
+        </EditorialSection>
+      ) : null}
 
-      <EditorialSection>
-        <ProductStatement
-          eyebrow={copy.related}
-          title={language === "vi" ? "Những nhịp còn lại trong hệ Senova." : "The remaining rhythms in Senova."}
-          text={
-            language === "vi"
-              ? "Mỗi dòng sản phẩm đảm nhiệm một vai trò khác nhau trong cùng câu chuyện trà sen."
-              : "Each product line holds a different role within the same lotus tea story."
-          }
-        />
-        <div className="mt-10 grid grid-cols-2 gap-5 max-[760px]:grid-cols-1">
-          {relatedProducts.map((productId) => {
-            const related = productLuxuryCopy[language][productId];
-            const relatedAsset = getImageAssetByPath(related.image);
+      {relatedProducts.length > 0 ? (
+        <EditorialSection>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <ProductStatement
+              eyebrow={copy.related}
+              title={language === "vi" ? "Những nhịp còn lại đang công khai trong hệ Senova." : "Other published expressions in Senova."}
+              text={
+                language === "vi"
+                  ? "Chỉ hiển thị các sản phẩm đang ở trạng thái Hoạt động trong Quản trị."
+                  : "Showing only products currently marked Active in Admin."
+              }
+            />
+            <ContentSourceBadge mode={catalogSource === "api" ? "admin-live" : "mock-fallback"} />
+          </div>
+          <div
+            className={`mt-8 grid gap-5 max-[760px]:grid-cols-1 ${
+              relatedProducts.length === 1 ? "max-w-[34rem] grid-cols-1" : "grid-cols-2"
+            }`}
+          >
+            {relatedProducts.map((related) => {
+              const relatedAsset = getImageAssetByPath(related.image);
 
-            return (
-              <Link
-                key={productId}
-                href={`/products/${productId}`}
-                className="grid overflow-hidden border border-border bg-[var(--surface-paper)] text-text no-underline shadow-[var(--shadow-luxury-sm)]"
-              >
-                {relatedAsset ? (
-                  <ResponsiveImage
-                    asset={relatedAsset}
-                    alt={related.heroAlt}
-                    className="aspect-[16/10] w-full object-cover saturate-[0.86]"
-                    sizes="(max-width: 760px) 100vw, 50vw"
-                  />
-                ) : null}
-                <div className="p-5">
-                  <SectionEyebrow>{related.role}</SectionEyebrow>
-                  <h2 className="mt-3 mb-0 font-display text-[clamp(1.6rem,3vw,2.4rem)] font-[430] text-text">
-                    {related.name}
-                  </h2>
-                  <p className="mt-3 mb-0 leading-[1.7] text-text-muted">{related.shortDescription}</p>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </EditorialSection>
+              return (
+                <Link
+                  key={related.slug}
+                  href={`/products/${related.slug}`}
+                  className="grid overflow-hidden border border-border bg-[var(--surface-paper)] text-text no-underline shadow-[var(--shadow-luxury-sm)]"
+                >
+                  {relatedAsset ? (
+                    <ResponsiveImage
+                      asset={relatedAsset}
+                      alt={related.heroAlt}
+                      className="aspect-[16/10] max-h-[14rem] w-full object-cover saturate-[0.86]"
+                      sizes="(max-width: 760px) 100vw, 50vw"
+                    />
+                  ) : (
+                    <img
+                      src={publicImageUrl(related.image)}
+                      alt={related.heroAlt}
+                      className="aspect-[16/10] max-h-[14rem] w-full object-cover saturate-[0.86]"
+                      loading="lazy"
+                    />
+                  )}
+                  <div className="p-5">
+                    <SectionEyebrow>{related.role}</SectionEyebrow>
+                    <h2 className="mt-2 mb-0 font-display text-[clamp(1.4rem,2.4vw,2rem)] font-[430] text-text">
+                      {related.name}
+                    </h2>
+                    <p className="mt-2.5 mb-0 text-[0.88rem] leading-[1.65] text-text-muted">{related.shortDescription}</p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </EditorialSection>
+      ) : null}
 
       <EditorialSection className="bg-[var(--senova-forest-black)] text-text-inverse">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-8 max-[760px]:grid-cols-1">

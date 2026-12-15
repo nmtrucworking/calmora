@@ -14,7 +14,10 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { imageManifest } from "@features/content/imageManifest";
 import { ResponsiveImage } from "@shared/components/media/ResponsiveImage";
 import { SectionHeading } from "@shared/components/ui/SectionHeading";
+import { ContentSourceBadge } from "@shared/components/ui/ContentSourceBadge";
 import { useLanguage } from "@app/providers/LanguageContext";
+import { useProductCatalog } from "@app/providers/ProductCatalogContext";
+import { resolvePublicProduct } from "@features/products/utils/resolvePublicProduct";
 import { storyContent, type StoryStage, type StoryTimelineItem } from "../data/storyContent";
 import { publicImageUrl } from "@shared/utils/publicImageUrl";
 import { Link } from "@app/router/RouterContext";
@@ -46,9 +49,30 @@ function PillarIcon({ name }: { name: StoryTimelineItem["iconName"] }) {
 
 export default function StoryPage() {
   const { language } = useLanguage();
+  const { getProductBySlug, catalogSource, isLoading } = useProductCatalog();
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const lifeCycleRef = useRef<HTMLElement>(null);
   const content = storyContent[language];
+  const visiblePillars = content.pillars
+    .map((pillar) => {
+      const slug = pillar.href.startsWith("/products/") ? pillar.href.split("/")[2] ?? "" : "";
+      const liveProduct = slug ? getProductBySlug(slug) : undefined;
+      if (!isLoading && slug && !liveProduct) {
+        return null;
+      }
+      const resolved = liveProduct
+        ? resolvePublicProduct(liveProduct, language, catalogSource)
+        : undefined;
+      return {
+        ...pillar,
+        role: resolved?.role ?? pillar.role,
+        title: resolved?.name ?? pillar.title,
+        tagline: resolved?.isAdminCustomized ? resolved.tagline : pillar.tagline,
+        text: resolved?.isAdminCustomized ? resolved.shortDescription : pillar.text,
+        image: resolved?.isAdminCustomized ? resolved.image : pillar.image,
+      };
+    })
+    .filter((item): item is StoryTimelineItem => item !== null);
 
   const ui = language === "vi"
     ? {
@@ -86,9 +110,12 @@ export default function StoryPage() {
     <div className="pb-20">
       <header className="grid min-h-[calc(76svh-5rem)] content-center py-12 max-[760px]:min-h-[65svh] max-[760px]:py-8">
         <div className="max-w-[46rem]">
-          <p className="mt-0 mb-3 text-[0.68rem] font-[700] uppercase tracking-[0.24em] text-accent-strong">
-            {content.kicker}
-          </p>
+          <div className="mb-3 flex flex-wrap items-center gap-2.5">
+            <p className="m-0 text-[0.68rem] font-[700] uppercase tracking-[0.24em] text-accent-strong">
+              {content.kicker}
+            </p>
+            <ContentSourceBadge mode="editorial-static" />
+          </div>
           <SectionHeading
             eyebrow={content.eyebrow}
             title={content.title}
@@ -214,28 +241,42 @@ export default function StoryPage() {
         </div>
       </section>
 
-      {/* The Three Pillars Section: Giữ — Mở — Trao */}
-      <section className="mt-20 border-t border-border pt-16">
-        <div className="mb-10 max-w-[36rem]">
-          <span className="text-[0.62rem] font-[700] uppercase tracking-[0.22em] text-accent-gold">
-            SEN / 03 PILLARS
-          </span>
-          <h2 className="mt-2 mb-0 font-display text-[clamp(1.5rem,2.8vw,2.2rem)] font-[400] text-primary-strong">
-            {content.pillarTitle}
-          </h2>
-          <p className="mt-2 mb-0 text-[0.84rem] leading-relaxed text-text-muted">
-            {content.pillarSubtitle}
-          </p>
-        </div>
+      {/* The Three Pillars Section: Giữ — Mở — Trao (hides pillars whose products are moved to Draft) */}
+      {visiblePillars.length > 0 ? (
+        <section className="mt-12 border-t border-border pt-12">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-[36rem]">
+              <span className="text-[0.62rem] font-[700] uppercase tracking-[0.22em] text-accent-gold">
+                SEN / 03 PILLARS
+              </span>
+              <h2 className="mt-2 mb-0 font-display text-[clamp(1.5rem,2.5vw,2.05rem)] font-[400] text-primary-strong">
+                {content.pillarTitle}
+              </h2>
+              <p className="mt-2 mb-0 text-[0.84rem] leading-relaxed text-text-muted">
+                {content.pillarSubtitle}
+              </p>
+            </div>
+            <ContentSourceBadge
+              mode={catalogSource === "mock-fallback" ? "mock-fallback" : "hybrid-product"}
+            />
+          </div>
 
-        <div className="grid grid-cols-3 gap-6 max-[880px]:grid-cols-1">
-          {content.pillars.map((pillar) => (
+          <div
+            className={`grid gap-5 max-[880px]:grid-cols-1 ${
+              visiblePillars.length === 1
+                ? "max-w-[28rem] grid-cols-1"
+                : visiblePillars.length === 2
+                  ? "grid-cols-2"
+                  : "grid-cols-3"
+            }`}
+          >
+            {visiblePillars.map((pillar) => (
             <article
               key={pillar.step}
-              className="group flex flex-col justify-between overflow-hidden border border-border bg-surface-strong p-5 transition-shadow hover:shadow-md"
+              className="group flex flex-col justify-between overflow-hidden border border-border bg-surface-strong p-4 transition-shadow hover:shadow-md"
             >
               <div>
-                <div className="flex items-center justify-between border-b border-border pb-3 mb-3">
+                <div className="flex items-center justify-between border-b border-border pb-2.5 mb-3">
                   <div className="flex items-center gap-2">
                     <span className="grid h-7 w-7 place-items-center rounded-full border border-accent-gold/40 bg-accent-gold/15">
                       <PillarIcon name={pillar.iconName} />
@@ -246,7 +287,7 @@ export default function StoryPage() {
                   </div>
                 </div>
 
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded border border-border mb-4 bg-surface">
+                <div className="relative aspect-[16/10] max-h-[12rem] w-full overflow-hidden rounded border border-border mb-3 bg-surface">
                   <img
                     src={publicImageUrl(pillar.image)}
                     alt={pillar.title}
@@ -276,9 +317,10 @@ export default function StoryPage() {
                 </Link>
               </div>
             </article>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

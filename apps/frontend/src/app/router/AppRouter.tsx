@@ -4,7 +4,7 @@ import { useRouter } from "@app/router/RouterState";
 import { SiteLayout } from "@app/layout/SiteLayout";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { pageTransitionVariants } from "@shared/motion/animationSystem";
-import { getProductBySlug as getSeedProductBySlug } from "@features/products/data/products";
+import { type SenovaProduct } from "@features/products/data/products";
 import { useProductCatalog } from "@app/providers/ProductCatalogContext";
 import { commerceText, getLocalizedProduct, getLocalizedSeo } from "@features/content/i18n";
 import { useLanguage, type Language } from "@app/providers/LanguageContext";
@@ -32,6 +32,7 @@ const loadPartnersPage = () => import("@features/inquiry/pages/PartnersPage");
 const loadThankYouPage = () => import("@features/inquiry/pages/ThankYouPage");
 const loadQrRedirectPage = () => import("@features/qr/pages/QrRedirectPage");
 const loadTracePage = () => import("@features/trace/pages/TracePage");
+const loadTraceSupportPage = () => import("@features/trace/pages/TraceSupportPage");
 const loadNotFoundPage = () => import("@features/system/pages/NotFoundPage");
 const loadCommercePages = () => import("@features/commerce/pages");
 const loadAdminApp = () => import("@features/admin/AdminApp");
@@ -50,6 +51,7 @@ const PartnersPage = lazy(loadPartnersPage);
 const ThankYouPage = lazy(loadThankYouPage);
 const QrRedirectPage = lazy(loadQrRedirectPage);
 const TracePage = lazy(loadTracePage);
+const TraceSupportPage = lazy(loadTraceSupportPage);
 const NotFoundPage = lazy(loadNotFoundPage);
 const loadRequestFlow = () => import("@features/commerce/pages/RequestFlow");
 const CheckoutPage = lazy(() => loadRequestFlow().then((module) => ({ default: module.RequestCheckoutPage })));
@@ -109,28 +111,33 @@ function upsertMeta(selector: string, attributes: Record<string, string>) {
   });
 }
 
-function updateMetadata(pathname: string, language: Language) {
+function updateMetadata(pathname: string, language: Language, activeProduct?: SenovaProduct) {
   const metadataPath = hiddenPublicPaths.has(pathname) || pathname.startsWith("/collections/") || pathname.startsWith("/journal/")
     ? "/404"
     : pathname;
-  const productSlug = metadataPath.split("/")[2] ?? "";
   const baseProduct =
     metadataPath.startsWith("/products/") ||
     metadataPath.startsWith("/experience/") ||
     metadataPath.startsWith("/feedback/")
-      ? getSeedProductBySlug(productSlug)
+      ? activeProduct
       : undefined;
   const product = baseProduct ? getLocalizedProduct(baseProduct, language) : undefined;
-  const qrSeo: SeoContent | undefined = metadataPath.startsWith("/q/")
+  const isQrExclusiveRoute =
+    metadataPath.startsWith("/q/") ||
+    metadataPath.startsWith("/experience/") ||
+    metadataPath.startsWith("/feedback/");
+  const qrSeo: SeoContent | undefined = isQrExclusiveRoute
     ? {
-        title: "QR Senova | Calmora",
+        title: metadataPath.startsWith("/q/")
+          ? "QR Senova | Calmora"
+          : (language === "vi" ? `Trải nghiệm QR ${product?.name ?? "Senova"} | Calmora` : `Senova QR Experience ${product?.name ?? ""} | Calmora`),
         description: language === "vi"
-          ? "Trang xử lý mã QR Senova và điều hướng đến trải nghiệm sản phẩm phù hợp."
-          : "Resolve a Senova QR code and open the corresponding product experience.",
-        robots: "noindex,follow",
+          ? "Trang trải nghiệm độc quyền dành cho khách hàng quét mã QR trên bao bì sản phẩm Senova."
+          : "Exclusive experience for customers scanning the Senova packaging QR code.",
+        robots: "noindex,nofollow",
       }
     : undefined;
-  const traceSeo: SeoContent | undefined = metadataPath.startsWith("/trace/")
+  const traceSeo: SeoContent | undefined = metadataPath === "/trace" || metadataPath.startsWith("/trace/")
     ? {
         title: language === "vi" ? "Truy xuất sản phẩm Senova | Calmora" : "Senova product traceability | Calmora",
         description: language === "vi"
@@ -226,14 +233,18 @@ function PublicRoutes() {
   const productSlug = normalizedPath.split("/")[2] ?? "";
   const product = getProductBySlug(productSlug);
   const qrCode = normalizedPath.startsWith("/q/") ? normalizedPath.replace("/q/", "") : "";
-  const traceCode = normalizedPath.startsWith("/trace/") ? normalizedPath.replace("/trace/", "") : "";
+  const isTraceRoot = normalizedPath === "/trace";
+  const traceSupportCode = normalizedPath.startsWith("/trace/") && normalizedPath.endsWith("/support")
+    ? normalizedPath.slice("/trace/".length, -"/support".length).replace(/\/+$/, "")
+    : "";
+  const traceCode = !traceSupportCode && normalizedPath.startsWith("/trace/") ? normalizedPath.replace("/trace/", "") : "";
   const serviceContent = commerceText[language].services[normalizedPath];
   const policyContent = commerceText[language].policies[normalizedPath];
 
   useEffect(() => {
-    updateMetadata(normalizedPath, language);
+    updateMetadata(normalizedPath, language, product);
     trackEvent({ eventName: "page_view", path: `${normalizedPath}${search}` });
-  }, [language, normalizedPath, search]);
+  }, [language, normalizedPath, product, search]);
 
   let pageComponent;
   if (
@@ -295,6 +306,10 @@ function PublicRoutes() {
     pageComponent = <StandardPage content={localizedStandardPages[language]["/terms"]} />;
   } else if (qrCode) {
     pageComponent = <QrRedirectPage code={qrCode} />;
+  } else if (isTraceRoot) {
+    pageComponent = <TracePage publicCode="" />;
+  } else if (traceSupportCode) {
+    pageComponent = <TraceSupportPage publicCode={traceSupportCode} />;
   } else if (traceCode) {
     pageComponent = <TracePage publicCode={traceCode} />;
   } else {
@@ -317,7 +332,9 @@ function PublicRoutes() {
     </Suspense>
   );
 
+  const isTraceRoute = normalizedPath === "/trace" || normalizedPath.startsWith("/trace/");
   const isFullBleedContent =
+    isTraceRoute ||
     normalizedPath === publicRoutePaths.about ||
     normalizedPath === publicRoutePaths.team ||
     normalizedPath === "/products" ||
@@ -327,6 +344,7 @@ function PublicRoutes() {
     normalizedPath === "/experience/petal-pack";
   const isImmersiveExperience = normalizedPath === "/experience/petal-pack";
   const hasDarkHero =
+    isTraceRoute ||
     normalizedPath === publicRoutePaths.about ||
     normalizedPath === publicRoutePaths.team ||
     normalizedPath === "/ritual" ||
@@ -358,12 +376,15 @@ function AppRoutes() {
   const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   const qrCode = normalizedPath.startsWith("/q/") ? normalizedPath.slice(3) : "";
   const qrRecord = qrCode ? getQrRecord(qrCode) : undefined;
-  const isProductStoryWithAudio =
+  const isDirectQrOrTraceFlow =
+    normalizedPath === "/trace" ||
+    normalizedPath.startsWith("/trace/") ||
+    normalizedPath.startsWith("/q/") ||
     normalizedPath.startsWith("/experience/") ||
     Boolean(qrRecord?.destination.startsWith("/experience/"));
 
   return (
-    <WebsiteEntryExperience suppressAudio={isProductStoryWithAudio}>
+    <WebsiteEntryExperience suppressAudio={isDirectQrOrTraceFlow}>
       <PublicRoutes />
     </WebsiteEntryExperience>
   );

@@ -269,16 +269,27 @@
   .adminLogin__brand { margin-bottom: 40px; }
 }
 
+.adminTraceTabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+
 @media (max-width: 620px) {
   .adminTopbar__actions > .adminIconButton { display: none; }
   .adminProfile__trigger > div:not(.adminAvatar), .adminProfile__trigger > svg { display: none; }
   .adminProfile__trigger { padding: 4px; }
-  .adminPageHeader { align-items: stretch; flex-direction: column; }
+  .adminContent { padding: 16px 12px; }
+  .adminPageHeader { align-items: stretch; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+  .adminPageHeader h1 { font-size: 24px; }
+  .adminPageHeader p { font-size: 12px; margin-top: 4px; }
   .adminPageHeader__action .adminButton { width: 100%; }
-  .adminKpiGrid { grid-template-columns: 1fr; gap: 10px; }
-  .adminKpi { padding: 15px; }
-  .adminToolbar { align-items: stretch; flex-direction: column; }
+  .adminKpiGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .adminKpi { padding: 11px 12px; gap: 9px; }
+  .adminKpi__icon { width: 32px; height: 32px; border-radius: 8px; }
+  .adminKpi strong { font-size: 19px; }
+  .adminKpi small { display: none; }
+  .adminTraceTabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; -webkit-overflow-scrolling: touch; }
+  .adminTraceTabs .adminButton { flex: none; min-height: 36px; padding: 0 12px; font-size: 11px; }
+  .adminToolbar { align-items: stretch; flex-direction: column; padding: 10px 12px; gap: 8px; }
   .adminSearch, .adminSelect { width: 100%; }
+  .adminField input, .adminField select, .adminField textarea, .adminSearch input, .adminSelect { font-size: 16px; }
   .adminFormGrid, .adminInfoGrid { grid-template-columns: 1fr; }
   .adminField--full { grid-column: auto; }
   .adminVariant { grid-template-columns: 1fr auto; }

@@ -144,3 +144,154 @@ export type ToastMessage = {
   tone: "success" | "error" | "info";
   message: string;
 };
+
+export type TraceBatchStatus =
+  | "draft"
+  | "processing"
+  | "qa_pending"
+  | "approved"
+  | "distributed"
+  | "recalled"
+  | "closed"
+  | "void";
+
+export type TraceUnitInternalStatus =
+  | "generated"
+  | "printed"
+  | "packed"
+  | "distributed"
+  | "activated"
+  | "recheck"
+  | "suspicious"
+  | "compromised"
+  | "recalled"
+  | "void";
+
+export type TraceRiskLevel = "normal" | "watch" | "high" | "confirmed";
+export type TraceTransitionAction = "mark-printed" | "mark-packed" | "mark-distributed";
+export type TraceRiskDecision = "clear-false-positive" | "confirm-misuse" | "mark-recheck";
+
+export type AdminTraceUnitCounts = {
+  total: number;
+  generated: number;
+  printed: number;
+  packed: number;
+  distributed: number;
+  activated: number;
+  risk: number;
+  recalled: number;
+  void: number;
+};
+
+export type AdminTraceBatchSummary = {
+  id: string;
+  batchCode: string;
+  productSlug: string;
+  contentVersion?: string | null;
+  status: TraceBatchStatus;
+  productionDate?: string | null;
+  packagedAt?: string | null;
+  bestBefore?: string | null;
+  sourceSummary: Record<string, unknown>;
+  publicVisibility: boolean;
+  revision: number;
+  version: number;
+  recallReason?: string | null;
+  publicMessage?: string | null;
+  eventCount: number;
+  unitCounts: AdminTraceUnitCounts;
+  anchorStatus: string;
+  anchoredRootHash?: string | null;
+  createdAt?: string | null;
+  updatedAt?: string | null;
+};
+
+export type AdminTraceEvent = {
+  id: string;
+  eventType: string;
+  title: string;
+  status: string;
+  occurredAt: string;
+  locationCode?: string | null;
+  actorOrg?: string | null;
+  payload: Record<string, unknown>;
+  payloadHash: string;
+};
+
+export type AdminTraceDocument = {
+  id: string;
+  documentType: string;
+  sha256: string;
+  visibility: string;
+  issuedBy?: string | null;
+  issuedAt?: string | null;
+};
+
+export type AdminTraceAnchor = {
+  id: string;
+  entityType?: string;
+  entityId?: string;
+  revision: number;
+  rootHash: string;
+  network: string;
+  transactionId?: string | null;
+  blockNumber?: number | null;
+  status: string;
+  confirmedAt?: string | null;
+};
+
+export type AdminTraceBatchDetail = AdminTraceBatchSummary & {
+  events: AdminTraceEvent[];
+  documents: AdminTraceDocument[];
+  anchors: AdminTraceAnchor[];
+};
+
+export type AdminTraceUnit = {
+  id: string;
+  batchId: string;
+  batchCode: string;
+  productSlug: string;
+  publicCode: string;
+  status: TraceUnitInternalStatus;
+  riskLevel: TraceRiskLevel;
+  riskScore: number;
+  scanCount: number;
+  uniqueClientCount: number;
+  version: number;
+  printedAt?: string | null;
+  packedAt?: string | null;
+  distributedAt?: string | null;
+  activatedAt?: string | null;
+  createdAt?: string | null;
+  updatedAt?: string | null;
+};
+
+export type AdminTraceIssueResult = {
+  quantity: number;
+  units: { unitId: string; publicCode: string; secretCode: string }[];
+  csv: string;
+  warning: string;
+};
+
+export type AdminTraceBulkTransitionResult = {
+  action: TraceTransitionAction;
+  dryRun: boolean;
+  totalRequested: number;
+  validCount: number;
+  invalidCount: number;
+  updatedCount: number;
+  validCodes: string[];
+  invalid: { publicCode: string; reason: string }[];
+};
+
+export type AdminTraceOutboxJob = {
+  id: string;
+  aggregateType: string;
+  aggregateId: string;
+  revision: number;
+  status: string;
+  attempts: number;
+  lastError?: string | null;
+  availableAt?: string | null;
+  updatedAt?: string | null;
+};

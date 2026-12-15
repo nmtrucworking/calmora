@@ -85,23 +85,52 @@ def import_seeds() -> dict[str, int]:
             )
             counts["policies"] += int(connection.execute(statement).first() is not None)
         for product in seed["products"]:
-            statement = (
-                insert(products)
-                .values(
-                    id=product["id"],
-                    slug=product["slug"],
-                    name=product["name"],
-                    status=product["status"],
-                    data=product,
-                    seed_key=f"product:{product['id']}",
-                    seed_hash=canonical_hash(product),
-                    created_at=now,
-                    updated_at=now,
+            product_hash = canonical_hash(product)
+            existing_product = (
+                connection.execute(
+                    products.select()
+                    .with_only_columns(products.c.data, products.c.seed_hash)
+                    .where(products.c.id == product["id"])
                 )
-                .on_conflict_do_nothing(index_elements=[products.c.id])
-                .returning(products.c.id)
+                .mappings()
+                .one_or_none()
             )
-            counts["products"] += int(connection.execute(statement).first() is not None)
+            if existing_product is None:
+                statement = (
+                    insert(products)
+                    .values(
+                        id=product["id"],
+                        slug=product["slug"],
+                        name=product["name"],
+                        status=product["status"],
+                        data=product,
+                        seed_key=f"product:{product['id']}",
+                        seed_hash=product_hash,
+                        created_at=now,
+                        updated_at=now,
+                    )
+                    .on_conflict_do_nothing(index_elements=[products.c.id])
+                    .returning(products.c.id)
+                )
+                counts["products"] += int(connection.execute(statement).first() is not None)
+            elif (
+                existing_product["seed_hash"] is not None
+                and canonical_hash(existing_product["data"]) == existing_product["seed_hash"]
+                and existing_product["seed_hash"] != product_hash
+            ):
+                connection.execute(
+                    products.update()
+                    .where(products.c.id == product["id"])
+                    .values(
+                        slug=product["slug"],
+                        name=product["name"],
+                        status=product["status"],
+                        data=product,
+                        seed_hash=product_hash,
+                        updated_at=now,
+                    )
+                )
+                counts["products"] += 1
             for variant in product.get("variants", []):
                 variant_data = {**variant, "productId": product["id"]}
                 statement = (
@@ -135,29 +164,55 @@ def import_seeds() -> dict[str, int]:
             )
             counts["qrRecords"] += int(connection.execute(statement).first() is not None)
         for content in seed["qr_experience_content"]:
-            key = f"{content['productSlug']}:{content['version']}:{content.get('locale', 'vi')}"
-            if content["version"] == CUTOVER_VERSION:
-                existing = connection.execute(
+            locale = content.get("locale", "vi")
+            key = f"{content['productSlug']}:{content['version']}:{locale}"
+            content_hash = canonical_hash(content)
+            existing_content = (
+                connection.execute(
                     qr_experience_contents.select()
-                    .with_only_columns(qr_experience_contents.c.data)
+                    .with_only_columns(qr_experience_contents.c.data, qr_experience_contents.c.seed_hash)
                     .where(
                         qr_experience_contents.c.product_id == content["productSlug"],
                         qr_experience_contents.c.version == content["version"],
-                        qr_experience_contents.c.locale == content.get("locale", "vi"),
+                        qr_experience_contents.c.locale == locale,
                     )
-                ).scalar_one_or_none()
-                if existing is not None and canonical_hash(existing) != canonical_hash(content):
+                )
+                .mappings()
+                .one_or_none()
+            )
+            if existing_content is not None:
+                existing_data_hash = canonical_hash(existing_content["data"])
+                if existing_data_hash == content_hash:
+                    continue
+                if existing_content["seed_hash"] is not None and existing_data_hash == existing_content["seed_hash"]:
+                    connection.execute(
+                        qr_experience_contents.update()
+                        .where(
+                            qr_experience_contents.c.product_id == content["productSlug"],
+                            qr_experience_contents.c.version == content["version"],
+                            qr_experience_contents.c.locale == locale,
+                        )
+                        .values(
+                            data=content,
+                            seed_hash=content_hash,
+                            updated_at=now,
+                        )
+                    )
+                    counts["contents"] += 1
+                    continue
+                if content["version"] == CUTOVER_VERSION:
                     raise RuntimeError(f"Cutover content collision for {key}; existing data was not overwritten")
+                continue
             statement = (
                 insert(qr_experience_contents)
                 .values(
                     product_id=content["productSlug"],
                     version=content["version"],
-                    locale=content.get("locale", "vi"),
+                    locale=locale,
                     status="published",
                     data=content,
                     seed_key=f"content:{key}",
-                    seed_hash=canonical_hash(content),
+                    seed_hash=content_hash,
                     created_at=now,
                     updated_at=now,
                 )
@@ -172,20 +227,48 @@ def import_seeds() -> dict[str, int]:
             )
             counts["contents"] += int(connection.execute(statement).first() is not None)
         for override in seed["qr_batch_overrides"]:
-            if override["contentVersion"] == CUTOVER_VERSION:
-                existing = connection.execute(
+            override_hash = canonical_hash(override)
+            existing_override = (
+                connection.execute(
                     qr_batch_overrides.select()
-                    .with_only_columns(qr_batch_overrides.c.data)
+                    .with_only_columns(qr_batch_overrides.c.data, qr_batch_overrides.c.seed_hash)
                     .where(
                         qr_batch_overrides.c.batch_code == override["batchCode"],
                         qr_batch_overrides.c.product_id == override["productSlug"],
                         qr_batch_overrides.c.content_version == override["contentVersion"],
                     )
-                ).scalar_one_or_none()
-                if existing is not None and canonical_hash(existing) != canonical_hash(override):
+                )
+                .mappings()
+                .one_or_none()
+            )
+            if existing_override is not None:
+                existing_override_hash = canonical_hash(existing_override["data"])
+                if existing_override_hash == override_hash:
+                    continue
+                if (
+                    existing_override["seed_hash"] is not None
+                    and existing_override_hash == existing_override["seed_hash"]
+                ):
+                    connection.execute(
+                        qr_batch_overrides.update()
+                        .where(
+                            qr_batch_overrides.c.batch_code == override["batchCode"],
+                            qr_batch_overrides.c.product_id == override["productSlug"],
+                            qr_batch_overrides.c.content_version == override["contentVersion"],
+                        )
+                        .values(
+                            data=override,
+                            seed_hash=override_hash,
+                            updated_at=now,
+                        )
+                    )
+                    counts["overrides"] += 1
+                    continue
+                if override["contentVersion"] == CUTOVER_VERSION:
                     raise RuntimeError(
                         f"Cutover override collision for {override['batchCode']}:{override['productSlug']}"
                     )
+                continue
             statement = (
                 insert(qr_batch_overrides)
                 .values(
@@ -195,7 +278,7 @@ def import_seeds() -> dict[str, int]:
                     status="active",
                     data=override,
                     seed_key=f"override:{override['batchCode']}:{override['productSlug']}:{override['contentVersion']}",
-                    seed_hash=canonical_hash(override),
+                    seed_hash=override_hash,
                     created_at=now,
                     updated_at=now,
                 )

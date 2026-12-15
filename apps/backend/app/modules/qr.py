@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import json
 from copy import deepcopy
 from datetime import datetime
@@ -31,6 +32,40 @@ class QrRepository:
         for record in self.records:
             if record.get("code") in {"PP-2601-A", "CL-2601-A", "GS-2601-A"} and record.get("contentVersion") == "v1":
                 record["contentVersion"] = CUTOVER_VERSION
+        existing_codes = {str(item.get("code", "")).upper() for item in self.records}
+        trace_mock_path = seed_dir / "petal_pack_trace_mockdata.json"
+        if trace_mock_path.exists():
+            trace_mock = json.loads(trace_mock_path.read_text(encoding="utf-8"))
+            for batch in trace_mock.get("batches", []):
+                b_code = str(batch["batchCode"]).upper()
+                if b_code not in existing_codes and batch.get("publicVisibility"):
+                    self.records.append(
+                        {
+                            "code": b_code,
+                            "productSlug": batch["productSlug"],
+                            "batchCode": b_code,
+                            "contentVersion": batch.get("contentVersion", "v1"),
+                            "flowType": "batch-trace",
+                            "status": "active",
+                            "traceUrl": f"/trace/{b_code}",
+                        }
+                    )
+                    existing_codes.add(b_code)
+            for unit in trace_mock.get("units", []):
+                u_code = str(unit["publicCode"]).upper()
+                if u_code not in existing_codes:
+                    self.records.append(
+                        {
+                            "code": u_code,
+                            "productSlug": "petal-pack",
+                            "batchCode": unit["batchCode"],
+                            "contentVersion": "v1",
+                            "flowType": "unit-trace",
+                            "status": "revoked" if unit.get("status") == "void" else "active",
+                            "traceUrl": f"/trace/{u_code}",
+                        }
+                    )
+                    existing_codes.add(u_code)
         self.contents = [*_load(seed_dir / "qr_experience_content.json"), *build_cutover_contents(seed_dir)]
         self.overrides = [*_load(seed_dir / "qr_batch_overrides.json"), build_cutover_override(seed_dir)]
 
@@ -84,6 +119,32 @@ class QrService:
         active_from = parse_datetime(record.get("activeFrom"))
         return "paused" if active_from and active_from > current_time else "active"
 
+    @staticmethod
+    def _base36_encode(number: int) -> str:
+        if number == 0:
+            return "0"
+        digits = "0123456789abcdefghijklmnopqrstuvwxyz"
+        res = []
+        while number:
+            res.append(digits[number % 36])
+            number //= 36
+        return "".join(reversed(res))
+
+    @classmethod
+    def create_ticket(cls, code: str, product_slug: str, batch_code: str, now: int | None = None) -> str:
+        timestamp = now or int(datetime.now().timestamp() * 1000)
+        norm_code = code.strip().upper()
+        norm_batch = (batch_code or code).strip().upper()
+        message = f"{norm_code}:{product_slug}:{timestamp}:senova-qr-access-v1"
+        hash_val = 0
+        for ch in message:
+            hash_val = ((hash_val << 5) - hash_val + ord(ch)) & 0xFFFFFFFF
+            if hash_val >= 0x80000000:
+                hash_val -= 0x100000000
+        checksum = cls._base36_encode(abs(hash_val))
+        payload = json.dumps({"c": norm_code, "p": product_slug, "b": norm_batch, "t": timestamp, "s": checksum})
+        return base64.urlsafe_b64encode(payload.encode("utf-8")).decode("utf-8").rstrip("=")
+
     def resolve(self, code: str) -> dict[str, Any]:
         record = self.repository.get_record(code)
         if not record:
@@ -100,17 +161,23 @@ class QrService:
                 trace_url = record.get("traceUrl")
                 if not trace_url or not trace_url.startswith("/trace/"):
                     raise DomainError(500, "QR_DESTINATION_INVALID", "QR trace destination is not allowed.")
-                result.update({"redirectUrl": None, "traceUrl": trace_url})
+                batch = record.get("batchCode") or record["code"]
+                ticket = self.create_ticket(record["code"], record["productSlug"], batch)
+                result.update({"redirectUrl": None, "traceUrl": trace_url, "ticket": ticket})
                 return result
             destination = record.get("destination", "")
             if not destination.startswith("/experience/"):
                 raise DomainError(500, "QR_DESTINATION_INVALID", "QR destination is not allowed.")
+            batch = record.get("batchCode") or record["code"]
+            ticket = self.create_ticket(record["code"], record["productSlug"], batch)
             params = {
-                "batch": record.get("batchCode") or record["code"],
+                "batch": batch,
                 "source": "qr",
                 "content": result["contentViewed"],
                 "version": record.get("contentVersion", "v1"),
+                "ticket": ticket,
             }
+            result["ticket"] = ticket
             result["redirectUrl"] = f"{destination}?{urlencode(params)}"
         else:
             result["message"] = f"QR code is {status}."

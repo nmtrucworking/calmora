@@ -27,7 +27,7 @@ import { useLanguage } from "@app/providers/LanguageContext";
 import { Link } from "@app/router/RouterContext";
 import { useInquiryBag } from "@app/providers/InquiryBagContext";
 import { useRouter } from "@app/router/RouterState";
-import { products, type ProductId } from "@features/products/data/products";
+import { type ProductId } from "@features/products/data/products";
 import { submitForm } from "@shared/api/submissions";
 import { useProductCatalog } from "@app/providers/ProductCatalogContext";
 import { trackEvent } from "@shared/analytics/analytics";
@@ -55,10 +55,11 @@ const fieldClass =
 
 function useCommerceCopy() {
   const { language } = useLanguage();
+  const { products: activeCatalogProducts } = useProductCatalog();
   return {
     language,
     text: commerceText[language],
-    products: getLocalizedProducts(products, language),
+    products: getLocalizedProducts(activeCatalogProducts, language),
   };
 }
 
@@ -281,7 +282,8 @@ export function WishlistPage() {
 function BagLine({ productId, quantity }: { productId: ProductId; quantity: number }) {
   const { language } = useLanguage();
   const { text } = useCommerceCopy();
-  const baseProduct = products.find((item) => item.id === productId);
+  const { getProductBySlug } = useProductCatalog();
+  const baseProduct = getProductBySlug(productId);
   const product = baseProduct ? getLocalizedProduct(baseProduct, language) : undefined;
   const { updateItem, removeItem } = useInquiryBag();
 

@@ -630,6 +630,26 @@ def test_traceability_activation_and_database_ledger_proof():
         assert issued["secretCode"] not in issue.request.headers.values()
 
         unit_id, version = issued["unitId"], 1
+        public_code = issued["publicCode"]
+        assert client.get("/api/v1/admin/trace/batches").status_code == 200
+        batch_detail = client.get(f"/api/v1/admin/trace/batches/{batch_id}").json()["data"]
+        assert batch_detail["unitCounts"]["total"] == 1
+        assert len(batch_detail["events"]) == 1
+
+        batch_qr = client.get("/api/v1/qr/PP-TRACE-INTEGRATION").json()["data"]
+        assert batch_qr["flowType"] == "batch-trace"
+        assert batch_qr["traceUrl"] == "/trace/PP-TRACE-INTEGRATION"
+        public_batch = client.get("/api/v1/trace/batches/PP-TRACE-INTEGRATION").json()["data"]
+        assert public_batch["proof"]["match"] is True
+
+        dry_bulk = client.post(
+            "/api/v1/admin/trace/units/bulk-transition",
+            json={"action": "mark-printed", "publicCodes": [public_code], "dryRun": True},
+            headers=headers,
+        )
+        assert dry_bulk.status_code == 200
+        assert dry_bulk.json()["data"]["validCount"] == 1
+
         for action in ("mark-printed", "mark-packed", "mark-distributed"):
             transitioned = client.post(
                 f"/api/v1/admin/trace/units/{unit_id}/transition",
@@ -639,7 +659,11 @@ def test_traceability_activation_and_database_ledger_proof():
             assert transitioned.status_code == 200
             version = transitioned.json()["data"]["version"]
 
-        public_code = issued["publicCode"]
+        units_list = client.get(f"/api/v1/admin/trace/units?batchId={batch_id}").json()["data"]
+        assert len(units_list) == 1
+        assert "secret_digest" not in units_list[0]
+        assert client.get("/api/v1/admin/trace/outbox").status_code == 200
+
         resolved = client.get(f"/api/v1/qr/{public_code}").json()["data"]
         assert resolved["flowType"] == "unit-trace"
         assert resolved["traceUrl"] == f"/trace/{public_code}"

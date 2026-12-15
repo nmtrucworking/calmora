@@ -22,6 +22,7 @@ import {
   QrCode,
   Save,
   Search,
+  ShieldCheck,
   Sparkles,
   Trash2,
   TrendingUp,
@@ -34,6 +35,7 @@ import { useRouter } from "@app/router/RouterState";
 import { AdminStoreProvider, useAdminStore } from "./AdminStore";
 import { AdminQrCode } from "./AdminQrCode";
 import CommerceAdminPage from "./CommerceAdmin";
+import TraceAdminPage from "./TraceAdmin";
 import { getPublicRouteUrl } from "./adminQrUrl";
 import { getRegisteredWebsiteRoutes, type WebsiteRouteGroup } from "@app/router/registeredRoutes";
 import { publicImageUrl } from "@shared/utils/publicImageUrl";
@@ -153,12 +155,23 @@ function AdminLogin({ onLogin }: { onLogin: (session: AdminSession) => void }) {
   );
 }
 
+const TRACE_ANY_PERMISSIONS = [
+  "trace.batches.write",
+  "trace.batches.approve",
+  "trace.units.write",
+  "trace.units.export_secrets",
+  "trace.risk.review",
+  "trace.recall",
+  "trace.ledger.write",
+];
+
 const navItems = [
   { href: "/admin", label: "Tổng quan", icon: LayoutDashboard, permission: "analytics.read" },
   { href: "/admin/products", label: "Sản phẩm", icon: Package, permission: "catalog.read" },
   { href: "/admin/qr", label: "Mã QR", icon: QrCode, permission: "qr.read" },
   { href: "/admin/site-qr", label: "QR website", icon: Globe2, permission: "qr.manage" },
   { href: "/admin/qr-content", label: "Nội dung QR", icon: FileText, permission: "qr.read" },
+  { href: "/admin/trace", label: "Truy xuất nguồn gốc", icon: ShieldCheck, permission: "trace.*" },
   { href: "/admin/submissions", label: "Khách hàng tiềm năng", icon: Users, permission: "submissions.read" },
   { href: "/admin/orders", label: "Đơn hàng & báo giá", icon: Package, permission: "submissions.read" },
   { href: "/admin/analytics", label: "Phân tích", icon: BarChart3, permission: "analytics.read" },
@@ -172,6 +185,7 @@ function pageLabel(pathname: string) {
   if (pathname.startsWith("/admin/site-qr")) return "QR website";
   if (pathname.includes("/qr/new")) return "Tạo mã QR";
   if (pathname.startsWith("/admin/qr-content")) return "Nội dung QR";
+  if (pathname.startsWith("/admin/trace")) return "Truy xuất nguồn gốc";
   if (pathname.match(/^\/admin\/qr\/[^/]+$/)) return "Chi tiết mã QR";
   if (pathname.startsWith("/admin/qr")) return "Mã QR";
   if (pathname.match(/^\/admin\/submissions\/[^/]+$/)) return "Chi tiết yêu cầu";
@@ -196,7 +210,14 @@ function AdminShell({ session, onLogout, children }: { session: AdminSession; on
         </Link>
         <nav className="adminNav">
           <p className="adminNav__label">Vận hành</p>
-          {navItems.filter((item) => !session.permissions || session.permissions.includes(item.permission)).map(({ href, label, icon: Icon }) => {
+          {navItems
+            .filter((item) =>
+              !session.permissions ||
+              (item.permission === "trace.*"
+                ? TRACE_ANY_PERMISSIONS.some((code) => session.permissions?.includes(code))
+                : session.permissions.includes(item.permission)),
+            )
+            .map(({ href, label, icon: Icon }) => {
             const active = href === "/admin" ? pathname === href : pathname.startsWith(href);
             return <Link href={href} key={href} className={active ? "is-active" : ""} onClick={() => setMenuOpen(false)}><Icon size={18} /><span>{label}</span></Link>;
           })}
@@ -402,7 +423,7 @@ function ProductFormPage({ id }: { id?: string }) {
           <section className="adminCard"><div className="adminCard__header"><h2>Xuất bản</h2>{!isNew ? <StatusBadge status={form.status} /> : null}</div><div className="adminCard__body"><img className="adminPreviewImage" src={publicImageUrl(form.image)} alt="Xem trước sản phẩm" /><ul className="adminMetaList"><li><span>Trạng thái</span><strong>{isNew ? "Bản nháp" : <StatusBadge status={form.status} />}</strong></li><li><span>Cập nhật</span><strong>{formatDate(form.updatedAt, true)}</strong></li><li><span>Biến thể</span><strong>{form.variants.length}</strong></li></ul>{!isNew && canPublish ? <div className="adminFormActions">{form.status !== "active" ? <button type="button" className="adminButton adminButton--secondary" onClick={() => setConfirm("active")}>Kích hoạt</button> : <button type="button" className="adminButton adminButton--ghost" onClick={() => setConfirm("draft")}>Chuyển về nháp</button>}{form.status !== "archived" ? <button type="button" className="adminButton adminButton--danger" onClick={() => setConfirm("archived")}>Lưu trữ</button> : null}</div> : null}</div></section>
         </aside>
       </form>
-      <ConfirmDialog open={Boolean(confirm)} title="Thay đổi trạng thái sản phẩm?" description="Thao tác này chỉ thay đổi dữ liệu trong phiên prototype hiện tại." confirmLabel="Cập nhật" danger={confirm === "archived"} onCancel={() => setConfirm(null)} onConfirm={changeStatus} />
+      <ConfirmDialog open={Boolean(confirm)} title="Thay đổi trạng thái sản phẩm?" description="Khi chuyển về Bản nháp hoặc Lưu trữ, sản phẩm và các khối nội dung gắn với sản phẩm đó trên trang công khai sẽ tự động ẩn ngay lập tức." confirmLabel="Cập nhật" danger={confirm === "archived"} onCancel={() => setConfirm(null)} onConfirm={changeStatus} />
     </>
   );
 }
@@ -705,6 +726,7 @@ function NotFoundPage() {
 
 function AdminRoutes() {
   const { pathname } = useRouter();
+  const session = useContext(AdminSessionContext);
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   if (normalized === "/admin") return <DashboardPage />;
   if (normalized === "/admin/products") return <ProductsPage />;
@@ -714,6 +736,7 @@ function AdminRoutes() {
   if (normalized === "/admin/qr/new") return <QrFormPage />;
   if (normalized === "/admin/site-qr") return <WebsiteQrPage />;
   if (normalized === "/admin/qr-content") return <QrContentPage />;
+  if (normalized === "/admin/trace") return <TraceAdminPage permissions={session?.permissions} />;
   if (normalized.startsWith("/admin/qr/")) return <QrFormPage id={normalized.split("/")[3]} />;
   if (normalized === "/admin/submissions") return <SubmissionsPage />;
   if (normalized === "/admin/orders") return <CommerceAdminPage />;

@@ -144,7 +144,7 @@ export const storyContent = {
       {
         label: "04 · Share seeds",
         title: "One season closes as tea awakens.",
-        text: "Petals fall gently while aroma infuses whole ancient tea leaves. Heritage fragrance passes from hand to hand, continuing the eternal cycle in warm cups of tea.",
+        text: "Petals rest gently while aroma infuses tender highland green tea leaves. Heritage fragrance passes from hand to hand, continuing the eternal cycle in warm cups of tea.",
         image: "/assets/UX/petal-pack/touch.png",
         iconName: "sparkles",
         tag: "August · Infusion",

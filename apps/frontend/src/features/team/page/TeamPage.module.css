@@ -4,7 +4,7 @@
 }
 
 .hero {
-  min-height: min(50rem, 92svh);
+  min-height: min(36rem, 84svh);
   background: var(--senova-forest-900);
   color: var(--text-inverse);
 }
@@ -20,12 +20,12 @@
 
 .heroInner {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(16rem, 4fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: clamp(1.75rem, 4.5vw, 4rem);
   align-items: center;
-  min-height: min(42rem, 85svh);
-  padding-top: 6.5rem;
-  padding-bottom: 3.5rem;
+  min-height: min(34rem, 80svh);
+  padding-top: 5.5rem;
+  padding-bottom: 2.75rem;
 }
 
 .eyebrow {

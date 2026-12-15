@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import smtplib
 import time
 from datetime import UTC, datetime, timedelta
@@ -14,6 +15,7 @@ from uuid import uuid4
 import httpx
 from sqlalchemy import Engine, text
 from sqlalchemy.engine import Connection
+from sqlalchemy.exc import OperationalError
 
 from app.core.config import Settings, get_settings
 from app.db.session import get_engine
@@ -147,6 +149,7 @@ def deliver(job: dict[str, Any], settings: Settings) -> None:
                 smtp.send_message(message)
         else:
             import logging
+
             logging.getLogger("senova.notifications").info(
                 f"[SIMULATED EMAIL DISPATCHED] To: {job['recipient']} | Subject: {subject} | Body: {body}"
             )
@@ -154,7 +157,10 @@ def deliver(job: dict[str, Any], settings: Settings) -> None:
         if settings.zalo_gateway_url and settings.zalo_gateway_token:
             response = httpx.post(
                 settings.zalo_gateway_url,
-                headers={"Authorization": f"Bearer {settings.zalo_gateway_token}", "Idempotency-Key": job["dedupe_key"]},
+                headers={
+                    "Authorization": f"Bearer {settings.zalo_gateway_token}",
+                    "Idempotency-Key": job["dedupe_key"],
+                },
                 json={
                     "event": job["event_type"],
                     "phone": job["recipient"],
@@ -165,6 +171,7 @@ def deliver(job: dict[str, Any], settings: Settings) -> None:
             response.raise_for_status()
         else:
             import logging
+
             logging.getLogger("senova.notifications").info(
                 f"[SIMULATED ZALO OA DISPATCHED] Phone: {job['recipient']} | Event: {job['event_type']} | Body: {body}"
             )
@@ -208,10 +215,17 @@ def process_one(engine: Engine, settings: Settings) -> bool:
 
 
 def run_worker() -> None:
+    logger = logging.getLogger(__name__)
     settings = get_settings()
     engine = get_engine()
     while True:
-        processed = process_one(engine, settings)
+        try:
+            processed = process_one(engine, settings)
+        except OperationalError as exc:
+            engine.dispose()
+            logger.warning("Notification worker database connection unavailable (%s); retrying in 3s", exc)
+            time.sleep(3)
+            continue
         if not processed:
             time.sleep(3)
 

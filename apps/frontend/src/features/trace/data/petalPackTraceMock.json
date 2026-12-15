@@ -1,0 +1,1093 @@
+{
+  "$schemaVersion": "1.0.0",
+  "datasetId": "senova-petal-pack-trace-mockdata",
+  "updatedAt": "2026-12-15",
+  "governanceAlignment": {
+    "ssotDatasetId": "senova-provenance-taxonomy-ssot",
+    "lotusOrigin": "An Giang (Đầm sen phù sa đầu nguồn sông Hậu · Búp sen sấy khô nguyên bông)",
+    "teaOrigin": "Lâm Đồng (Cao nguyên Bảo Lộc – Cầu Đất · Trà xanh 1 tôm 2 lá)",
+    "craftAndRetailCity": "TP. Hồ Chí Minh (Senova Craft & QA Atelier FACILITY-HCM-01 · Phân phối Concierge & Tasting Space nội thành TP.HCM)",
+    "bundleSchemaVersion": "trace-bundle-v1"
+  },
+  "batches": [
+    {
+      "id": "a274bed3-8606-54b9-a5a4-4ae95ff0c3ec",
+      "batchCode": "PP-2601-A",
+      "productSlug": "petal-pack",
+      "sku": "SEN-PET-03",
+      "contentVersion": "v1",
+      "status": "distributed",
+      "publicVisibility": true,
+      "productionDate": "2026-10-18",
+      "packagedAt": "2026-10-20T09:30:00Z",
+      "bestBefore": "2027-04-20",
+      "revision": 2,
+      "version": 2,
+      "recallReason": null,
+      "publicMessage": null,
+      "publicMessageEn": null,
+      "sourceSummary": {
+        "lotusRegion": "An Giang",
+        "lotusSubregion": "Đầm sen phù sa đầu nguồn sông Hậu · Châu Đốc – Thoại Sơn, An Giang",
+        "lotusCoords": {
+          "lat": 10.5216,
+          "lng": 105.1259
+        },
+        "teaRegion": "Lâm Đồng",
+        "teaSubregion": "Cao nguyên Bảo Lộc – Cầu Đất, Lâm Đồng (850–1.200m)",
+        "teaCoords": {
+          "lat": 11.5479,
+          "lng": 107.8077
+        },
+        "teaType": "Trà xanh Lâm Đồng trong búp sen sấy khô nguyên bông An Giang",
+        "harvestSeason": "Vụ Thu – Đông 2026 (Thu hái sương sớm 04:45 – 06:15)",
+        "processingMethod": "Ủ trà xanh Lâm Đồng (2g) trong lòng búp sen An Giang & sấy khô nguyên búp khóa hương nhiệt độ thấp (43.5°C)",
+        "facility": "Senova Craft & QA Atelier (FACILITY-HCM-01) · TP. Hồ Chí Minh",
+        "facilityCoords": {
+          "lat": 10.7769,
+          "lng": 106.7009
+        },
+        "distributionRegion": "TP. Hồ Chí Minh (Giao nhận kiểm soát nhiệt – ẩm nội thành)",
+        "retailChannel": "Senova Concierge Direct (senova.vn) & Tasting Space Quận 1, Quận 3, Thảo Điền – TP.HCM",
+        "netWeight": "Hộp 3 búp (SEN-PET-03) · 03 búp sen An Giang sấy khô nguyên bông + 6g (3 x 2g) trà xanh Lâm Đồng",
+        "qualityStandard": "TCVN 12850:2019 · Độ ẩm ≤ 5.0% · 0% hương liệu tổng hợp"
+      },
+      "sourceSummaryEn": {
+        "lotusRegion": "An Giang",
+        "lotusSubregion": "Upper Hau River Alluvial Wetlands · Chau Doc – Thoai Son, An Giang",
+        "lotusCoords": {
+          "lat": 10.5216,
+          "lng": 105.1259
+        },
+        "teaRegion": "Lam Dong Highlands",
+        "teaSubregion": "Bao Loc – Cau Dat Tea Plateau, Lam Dong (850–1,200m)",
+        "teaCoords": {
+          "lat": 11.5479,
+          "lng": 107.8077
+        },
+        "teaType": "Lam Dong Highland Green Tea nestled in Whole Dried An Giang Lotus Bud",
+        "harvestSeason": "Autumn–Winter 2026 Harvest (Dawn picking 04:45 – 06:15 AM)",
+        "processingMethod": "2g Lam Dong green tea filter nestled inside whole An Giang lotus bud & low-temp whole-bud drying (43.5°C)",
+        "facility": "Senova Craft & QA Atelier (FACILITY-HCM-01) · Ho Chi Minh City",
+        "facilityCoords": {
+          "lat": 10.7769,
+          "lng": 106.7009
+        },
+        "distributionRegion": "Ho Chi Minh City (Climate-controlled urban fulfillment)",
+        "retailChannel": "Senova Concierge Direct (senova.vn) & District 1, District 3, Thao Dien Tasting Spaces – HCMC",
+        "netWeight": "3-Bud Box (SEN-PET-03) · 03 whole dried An Giang lotus buds + 6g (3 x 2g) Lam Dong green tea",
+        "qualityStandard": "TCVN 12850:2019 · Moisture ≤ 5.0% · 0% synthetic fragrance"
+      },
+      "events": [
+        {
+          "id": "6e4779f0-cdc7-5140-8e5d-43244cd3d340",
+          "eventType": "tea_base_checked",
+          "status": "approved",
+          "occurredAt": "2026-10-14T06:15:00Z",
+          "locationCode": "Cao nguyên Bảo Lộc – Cầu Đất, Lâm Đồng",
+          "actorOrg": "Nông trường Trà Xanh Liên Kết Senova · Lâm Đồng",
+          "payload": {
+            "title": "Thu hái & sao ổn định trà xanh nền 1 tôm 2 lá tại Lâm Đồng",
+            "method": "Hái thủ công sau tan sương (850–1.200m), diệt men nhẹ & sao khô giữ L-theanine",
+            "targetTemperatureC": "82.0",
+            "measuredMoisturePercent": "4.4",
+            "note": "Lô trà nền LD-2610-BL04 đạt sắc nước vàng xanh trong, vị êm dịu, không chát gắt."
+          },
+          "payloadHash": "sha256:60a3d8b9aa9a26a4c3705504c40f76ef5e875dfdb64f94dde3acfdcc8fc63eef",
+          "i18n": {
+            "en": {
+              "locationLabel": "Bao Loc – Cau Dat Highlands, Lam Dong",
+              "actorOrg": "Senova Partner Highland Tea Estate · Lam Dong",
+              "payload": {
+                "title": "Morning plucking & pan-firing of 1-bud-2-leaf base green tea in Lam Dong",
+                "method": "Post-mist hand-plucking (850–1,200m), gentle kill-green & pan-drying preserving L-theanine",
+                "targetTemperatureC": "82.0",
+                "measuredMoisturePercent": "4.4",
+                "note": "Base tea lot LD-2610-BL04 verified clear jade-gold liquor with silky low-astringency body."
+              }
+            }
+          }
+        },
+        {
+          "id": "03165cd1-d180-576c-a52c-af13ed046f24",
+          "eventType": "lotus_received",
+          "status": "approved",
+          "occurredAt": "2026-10-16T05:10:00Z",
+          "locationCode": "Đầm sen phù sa sông Hậu · Châu Đốc – Thoại Sơn, An Giang",
+          "actorOrg": "HTX Sen Phù Sa Đầu Nguồn Sông Hậu · An Giang",
+          "payload": {
+            "title": "Thu hái thủ công búp sen hàm tiếu sáng sớm & sơ sấy nguyên bông tại An Giang",
+            "method": "Hái búp sen lúc 04:45–06:15 sáng khi vừa hé sương; tuyển chọn búp đối xứng, cánh dày",
+            "targetTemperatureC": "40.0",
+            "durationHours": "8",
+            "note": "100% búp sen thật nguyên bông từ vùng phù sa ngọt sông Hậu An Giang, giữ nguyên đài – nhụy – cánh."
+          },
+          "payloadHash": "sha256:4f9984dca4551bcbf1ed01f8009f7d40956bf84cfca2d15ccefc93ee83998965",
+          "i18n": {
+            "en": {
+              "locationLabel": "Upper Hau River Alluvial Wetlands · Chau Doc – Thoai Son, An Giang",
+              "actorOrg": "Hau River Alluvial Lotus Cooperative · An Giang",
+              "payload": {
+                "title": "Dawn hand-harvest of half-open lotus buds & primary whole-bud drying in An Giang",
+                "method": "Harvested 04:45–06:15 AM at dew-break; selected symmetrical thick-petaled buds",
+                "targetTemperatureC": "40.0",
+                "durationHours": "8",
+                "note": "100% real whole lotus buds from Upper Hau River freshwater alluvium in An Giang with intact pod, stamens & petals."
+              }
+            }
+          }
+        },
+        {
+          "id": "795307c7-d9b9-5464-8bfb-27115b22ed84",
+          "eventType": "scenting_completed",
+          "status": "approved",
+          "occurredAt": "2026-10-18T08:30:00Z",
+          "locationCode": "Senova Craft & QA Atelier (FACILITY-HCM-01) · TP. Hồ Chí Minh",
+          "actorOrg": "Senova Craft & QA Atelier · TP. Hồ Chí Minh",
+          "payload": {
+            "title": "Định lượng túi lọc trà xanh Lâm Đồng 2g đặt trong lòng búp sen An Giang nguyên bông",
+            "method": "Thao tác thủ công phòng sạch 21°C (RH 46%), đặt túi lọc dây kéo vào tâm búp sen thật",
+            "targetTemperatureC": "21.0",
+            "note": "Cấu trúc búp sen An Giang sấy khô nguyên bông ôm trọn phần trà xanh Lâm Đồng 2g cho 01 lần pha."
+          },
+          "payloadHash": "sha256:d3665fa55f00fdd6d92fa9105e4d21935ecddfc1220e7b0db432fcecb3a91998",
+          "i18n": {
+            "en": {
+              "locationLabel": "Senova Craft & QA Atelier (FACILITY-HCM-01) · Ho Chi Minh City",
+              "actorOrg": "Senova Craft & QA Atelier · Ho Chi Minh City",
+              "payload": {
+                "title": "Nestling 2g Lam Dong green tea filter sachet inside whole An Giang lotus bud",
+                "method": "Clean-room hand craft at 21°C (46% RH), placing drawstring filter sachet inside real lotus bud core",
+                "targetTemperatureC": "21.0",
+                "note": "Whole dried An Giang lotus bud naturally cradling a portioned 2g Lam Dong green tea sachet for a single brew."
+              }
+            }
+          }
+        },
+        {
+          "id": "fc96c25d-6632-5f52-8792-c7928599ff6b",
+          "eventType": "drying_completed",
+          "status": "approved",
+          "occurredAt": "2026-10-19T02:30:00Z",
+          "locationCode": "Senova Craft & QA Atelier (FACILITY-HCM-01) · TP. Hồ Chí Minh",
+          "actorOrg": "Senova Craft & QA Atelier · TP. Hồ Chí Minh",
+          "payload": {
+            "title": "Hoàn tất sấy khóa hương nguyên búp nhiệt độ thấp (43.5°C)",
+            "method": "Sấy tuần hoàn khí khô lạnh & khóa hương nhiệt thấp giữ nguyên hình thái búp sen tự nhiên",
+            "targetTemperatureC": "43.5",
+            "durationHours": "16",
+            "measuredMoisturePercent": "4.3",
+            "note": "Không sử dụng hương liệu tổng hợp; hương phấn gạo sen thấm tự nhiên vào trà xanh Lâm Đồng."
+          },
+          "payloadHash": "sha256:faa2e02a7d3387f80bcf699016f3faf8e6f68b1296ab1857b330c7d41560ff20",
+          "i18n": {
+            "en": {
+              "locationLabel": "Senova Craft & QA Atelier (FACILITY-HCM-01) · Ho Chi Minh City",
+              "actorOrg": "Senova Craft & QA Atelier · Ho Chi Minh City",
+              "payload": {
+                "title": "Completed low-temperature whole-bud aroma-locking drying (43.5°C)",
+                "method": "Dehumidified low-temp air circulation preserving natural whole-bud geometry and volatile oils",
+                "targetTemperatureC": "43.5",
+                "durationHours": "16",
+                "measuredMoisturePercent": "4.3",
+                "note": "0% synthetic fragrance; natural lotus anther aroma gently locked into Lam Dong green tea."
+              }
+            }
+          }
+        },
+        {
+          "id": "aee6a463-7029-536a-bbf7-953d68580aa3",
+          "eventType": "qa_verified",
+          "status": "approved",
+          "occurredAt": "2026-10-19T15:00:00Z",
+          "locationCode": "Senova Quality Control Lab · TP. Hồ Chí Minh",
+          "actorOrg": "Senova Quality Control Lab · TP. Hồ Chí Minh",
+          "payload": {
+            "title": "Đạt kiểm định cảm quan 3 bước, độ ẩm thành phẩm & chỉ tiêu an toàn thực phẩm",
+            "method": "Thử nếm đối chứng ở 85°C / 220 ml / 3 phút & đo ẩm hồng ngoại",
+            "measuredMoisturePercent": "4.3",
+            "note": "Độ ẩm ≤ 5.0%, cánh sen bung đều khi gặp nước 85°C, hậu vị ngọt thanh, đạt chuẩn xuất xưởng."
+          },
+          "payloadHash": "sha256:66e7b53dd2f5a94af6ef73580bf72adb5b703b7003182162fa2f887edae2a776",
+          "i18n": {
+            "en": {
+              "locationLabel": "Senova Quality Control Lab · Ho Chi Minh City",
+              "actorOrg": "Senova Quality Control Lab · Ho Chi Minh City",
+              "payload": {
+                "title": "Passed 3-stage sensory cupping, final moisture & clean-label food safety QA",
+                "method": "Reference infusion test at 85°C / 220 ml / 3 min & infrared moisture analysis",
+                "measuredMoisturePercent": "4.3",
+                "note": "Moisture ≤ 5.0%, graceful petal unfurling at 85°C, clean floral top note and lingering sweet finish."
+              }
+            }
+          }
+        },
+        {
+          "id": "265fa894-0882-5c6e-ab6e-a44d632ebaf4",
+          "eventType": "packaging_completed",
+          "status": "approved",
+          "occurredAt": "2026-10-20T09:30:00Z",
+          "locationCode": "Senova Craft & QA Atelier (FACILITY-HCM-01) · TP. Hồ Chí Minh",
+          "actorOrg": "Senova Craft & QA Atelier · TP. Hồ Chí Minh",
+          "payload": {
+            "title": "Đóng gói khay bảo vệ búp sen, màng ngăn ẩm & dán tem niêm phong định danh 2 lớp",
+            "method": "Hàn kín màng ghép cản sáng trong phòng RH < 48%, gắn thẻ QR giấy dó & tem bảo mật HMAC-SHA256",
+            "measuredMoisturePercent": "4.4",
+            "note": "Quy cách SKU SEN-PET-03 (Hộp 3 búp sen sấy khô nguyên bông); neo mã băm hồ sơ lô lên sổ cái."
+          },
+          "payloadHash": "sha256:f1585697776c3209feb983f60f4fb5d2a0b5efec727fc0b064e58939232fae25",
+          "i18n": {
+            "en": {
+              "locationLabel": "Senova Craft & QA Atelier (FACILITY-HCM-01) · Ho Chi Minh City",
+              "actorOrg": "Senova Craft & QA Atelier · Ho Chi Minh City",
+              "payload": {
+                "title": "Protective bud-tray sealing, moisture-barrier pouching & dual-layer security labeling",
+                "method": "Hermetic barrier sealing at RH < 48%, pairing Do-paper QR story card & HMAC-SHA256 tamper seal",
+                "measuredMoisturePercent": "4.4",
+                "note": "SKU SEN-PET-03 (Box of 3 whole dried lotus buds); batch dossier root hash anchored to ledger."
+              }
+            }
+          }
+        },
+        {
+          "id": "127cd948-76aa-51db-808c-b47ae5930ff4",
+          "eventType": "retail_distributed_hcm",
+          "status": "approved",
+          "occurredAt": "2026-10-22T08:00:00Z",
+          "locationCode": "Quận 1, Quận 3 & Thảo Điền (TP. Thủ Đức) · TP. Hồ Chí Minh",
+          "actorOrg": "Senova Concierge & Retail Distribution · TP. Hồ Chí Minh",
+          "payload": {
+            "title": "Xuất xưởng & mở bán giới hạn tại TP. Hồ Chí Minh",
+            "method": "Giao nhận kiểm soát nhiệt – ẩm nội thành TP.HCM (18–24°C) & trưng bày tại Senova Tasting Space",
+            "targetTemperatureC": "22.0",
+            "note": "Phân phối chính thức tại TP.HCM qua Senova Concierge Direct (senova.vn) và điểm trải nghiệm Quận 1, Quận 3, Thảo Điền."
+          },
+          "payloadHash": "sha256:44a4cc55dd4274403d49e5acd1273b314830f70c3786aa9463c445cc375bdd07",
+          "i18n": {
+            "en": {
+              "locationLabel": "District 1, District 3 & Thao Dien (Thu Duc City) · Ho Chi Minh City",
+              "actorOrg": "Senova Concierge & Retail Distribution · Ho Chi Minh City",
+              "payload": {
+                "title": "Atelier release & temperature-controlled retail distribution in Ho Chi Minh City",
+                "method": "Climate-protected urban delivery across HCMC (18–24°C) & curated display at Senova Tasting Spaces",
+                "targetTemperatureC": "22.0",
+                "note": "Exclusively sold in Ho Chi Minh City via Senova Concierge Direct (senova.vn) and District 1, District 3 & Thao Dien spaces."
+              }
+            }
+          }
+        }
+      ],
+      "documents": [
+        {
+          "id": "cd3c419e-6cc7-5f9e-bfce-68743b46a019",
+          "documentType": "RAW_LOTUS_ORIGIN_ATTESTATION",
+          "referenceCode": "AG-LOTUS-COA-261016",
+          "storageKey": "cert://PP-2601-A/AG-LOTUS-COA-261016",
+          "sha256": "sha256:6cdcb0913a1aaf934a33c69a44a3ca2c778c8290554764d3f54aa2363da5627a",
+          "issuedBy": "HTX Sen Phù Sa Đầu Nguồn Sông Hậu · An Giang",
+          "issuedByEn": "Hau River Alluvial Lotus Cooperative · An Giang",
+          "issuedAt": "2026-10-16T07:00:00Z",
+          "visibility": "public"
+        },
+        {
+          "id": "1b81191f-b01c-52a7-86da-5c143a21bfcf",
+          "documentType": "HIGHLAND_GREEN_TEA_COA",
+          "referenceCode": "LD-TEA-COA-261014",
+          "storageKey": "cert://PP-2601-A/LD-TEA-COA-261014",
+          "sha256": "sha256:71c16381daa2f41ae7807888f49e4cfa05d7d106ebc9eb0d963e6f3325f43ecd",
+          "issuedBy": "Nông trường Trà Xanh Bảo Lộc – Cầu Đất · Lâm Đồng",
+          "issuedByEn": "Bao Loc – Cau Dat Highland Tea Estate · Lam Dong",
+          "issuedAt": "2026-10-14T11:30:00Z",
+          "visibility": "public"
+        },
+        {
+          "id": "2185132c-2c48-5e2c-94c4-98789da68789",
+          "documentType": "SENSORY_AND_MOISTURE_QA",
+          "referenceCode": "SNV-QA-PP2601A-REL",
+          "storageKey": "cert://PP-2601-A/SNV-QA-PP2601A-REL",
+          "sha256": "sha256:c0f80aed83dc822ad9bd56ad030bd962a4d95d14ad3a9d9c88445e3a7aa1606e",
+          "issuedBy": "Senova Quality Control Lab · TP. Hồ Chí Minh",
+          "issuedByEn": "Senova Quality Control Lab · Ho Chi Minh City",
+          "issuedAt": "2026-10-19T16:15:00Z",
+          "visibility": "public"
+        },
+        {
+          "id": "d70f5d1a-802f-5df2-9e50-5d8d2652de0d",
+          "documentType": "HCM_RETAIL_DISPATCH_CERTIFICATE",
+          "referenceCode": "SNV-HCM-DIST-261022",
+          "storageKey": "cert://PP-2601-A/SNV-HCM-DIST-261022",
+          "sha256": "sha256:ddba873e0521a4b7fde26cc6026681896478bb35fae15a84b165d49e2b4ed6f6",
+          "issuedBy": "Senova Concierge & Retail Distribution · TP. Hồ Chí Minh",
+          "issuedByEn": "Senova Concierge & Retail Distribution · Ho Chi Minh City",
+          "issuedAt": "2026-10-22T08:30:00Z",
+          "visibility": "public"
+        }
+      ],
+      "anchor": {
+        "id": "fe75eb09-4053-5bcf-9e44-4cea2c20de39",
+        "revision": 2,
+        "schemaVersion": "trace-bundle-v1",
+        "rootHash": "sha256:932fc90ab59179cb523a3013b372b5591792ff9576720e919f05753d36aab0b2",
+        "previousRootHash": null,
+        "network": "senova-ledger-hcm",
+        "transactionId": "tx:senova-hcm:0x8f4e2c91a7b30d56e1c4f920a63b78d1e54c2a90b71d6e38f0a4c5b291d8e7a1",
+        "blockNumber": 1842601,
+        "status": "confirmed",
+        "confirmedAt": "2026-10-20T09:45:00Z"
+      }
+    },
+    {
+      "id": "41383d35-71e6-5e27-b1b5-49c020add6e8",
+      "batchCode": "PP-2612-HCM01",
+      "productSlug": "petal-pack",
+      "sku": "SEN-PET-09",
+      "contentVersion": "v1",
+      "status": "distributed",
+      "publicVisibility": true,
+      "productionDate": "2026-12-05",
+      "packagedAt": "2026-12-07T10:00:00Z",
+      "bestBefore": "2027-06-07",
+      "revision": 2,
+      "version": 2,
+      "recallReason": null,
+      "publicMessage": null,
+      "publicMessageEn": null,
+      "sourceSummary": {
+        "lotusRegion": "An Giang",
+        "lotusSubregion": "Đầm sen phù sa sông Hậu · Thoại Sơn – Long Xuyên, An Giang",
+        "lotusCoords": {
+          "lat": 10.5216,
+          "lng": 105.1259
+        },
+        "teaRegion": "Lâm Đồng",
+        "teaSubregion": "Cao nguyên Bảo Lộc – Cầu Đất, Lâm Đồng (1.050m)",
+        "teaCoords": {
+          "lat": 11.5479,
+          "lng": 107.8077
+        },
+        "teaType": "Trà xanh Lâm Đồng trong búp sen sấy khô nguyên bông An Giang (Boutique Hosting Edition)",
+        "harvestSeason": "Vụ Đông – Xuân 2026 (Thu hái 04:30 – 06:00 sáng)",
+        "processingMethod": "Ủ trà xanh Lâm Đồng (2g) trong lòng búp sen An Giang & sấy khô nguyên búp khóa hương nhiệt độ thấp (43.0°C / 18h)",
+        "facility": "Senova Craft & QA Atelier (FACILITY-HCM-01) · TP. Hồ Chí Minh",
+        "facilityCoords": {
+          "lat": 10.7769,
+          "lng": 106.7009
+        },
+        "distributionRegion": "TP. Hồ Chí Minh (Quận 1, Quận 3, Thảo Điền – TP. Thủ Đức, Phú Mỹ Hưng – Quận 7)",
+        "retailChannel": "Senova Concierge TP.HCM & Hệ thống Cultural Boutique đối tác tại TP. Hồ Chí Minh",
+        "netWeight": "Hộp 9 búp (SEN-PET-09) · 09 búp sen An Giang sấy khô nguyên bông + 18g (9 x 2g) trà xanh Lâm Đồng",
+        "qualityStandard": "TCVN 12850:2019 · Điểm cảm quan QA 94/100 · Độ ẩm 4.1%"
+      },
+      "sourceSummaryEn": {
+        "lotusRegion": "An Giang",
+        "lotusSubregion": "Upper Hau River Alluvial Wetlands · Thoai Son – Long Xuyen, An Giang",
+        "lotusCoords": {
+          "lat": 10.5216,
+          "lng": 105.1259
+        },
+        "teaRegion": "Lam Dong Highlands",
+        "teaSubregion": "Bao Loc – Cau Dat Tea Plateau, Lam Dong (1,050m)",
+        "teaCoords": {
+          "lat": 11.5479,
+          "lng": 107.8077
+        },
+        "teaType": "Lam Dong Highland Green Tea in Whole Dried An Giang Lotus Bud (Boutique Hosting Edition)",
+        "harvestSeason": "Winter–Spring 2026 Harvest (04:30 – 06:00 AM picking)",
+        "processingMethod": "2g Lam Dong green tea filter in whole An Giang lotus bud & 18h low-temp whole-bud drying (43.0°C)",
+        "facility": "Senova Craft & QA Atelier (FACILITY-HCM-01) · Ho Chi Minh City",
+        "facilityCoords": {
+          "lat": 10.7769,
+          "lng": 106.7009
+        },
+        "distributionRegion": "Ho Chi Minh City (District 1, District 3, Thao Dien – Thu Duc City, Phu My Hung – District 7)",
+        "retailChannel": "Senova HCMC Concierge & Partner Cultural Boutiques in Ho Chi Minh City",
+        "netWeight": "9-Bud Hosting Box (SEN-PET-09) · 09 whole dried An Giang lotus buds + 18g (9 x 2g) Lam Dong green tea",
+        "qualityStandard": "TCVN 12850:2019 · QA Cupping 94/100 · Moisture 4.1%"
+      },
+      "events": [
+        {
+          "id": "3e829d33-feba-530c-ab43-45b0773ce7c2",
+          "eventType": "tea_base_checked",
+          "status": "approved",
+          "occurredAt": "2026-12-01T06:20:00Z",
+          "locationCode": "Cao nguyên Bảo Lộc – Cầu Đất, Lâm Đồng",
+          "actorOrg": "Nông trường Trà Xanh Liên Kết Senova · Lâm Đồng",
+          "payload": {
+            "title": "Tuyển chọn trà xanh nền vụ Đông – Xuân cao nguyên Bảo Lộc – Cầu Đất, Lâm Đồng",
+            "method": "Thu hái 1 tôm 2 lá non buổi sáng sương tan (1.050m), sao khô kiểm soát ẩm < 4.5%",
+            "targetTemperatureC": "80.0",
+            "measuredMoisturePercent": "4.2",
+            "note": "Trà vụ se lạnh cuối năm cho hàm lượng L-theanine cao, hậu ngọt sâu và sắc nước trong sáng."
+          },
+          "payloadHash": "sha256:75fcaca48b2c641421058b91ce95871d8d2f395e2f83c9a4e849e40feb4e1636",
+          "i18n": {
+            "en": {
+              "locationLabel": "Bao Loc – Cau Dat Highlands, Lam Dong",
+              "actorOrg": "Senova Partner Highland Tea Estate · Lam Dong",
+              "payload": {
+                "title": "Winter-harvest 1-bud-2-leaf green tea selection from Bao Loc – Cau Dat, Lam Dong",
+                "method": "Morning post-mist plucking at 1,050m elevation, pan-fired below 4.5% moisture",
+                "targetTemperatureC": "80.0",
+                "measuredMoisturePercent": "4.2",
+                "note": "Cool late-season highland harvest yielding elevated L-theanine and crystalline golden liquor."
+              }
+            }
+          }
+        },
+        {
+          "id": "dbd047b4-db06-5b0f-882a-2c1517f35cfa",
+          "eventType": "lotus_received",
+          "status": "approved",
+          "occurredAt": "2026-12-03T05:00:00Z",
+          "locationCode": "Đầm sen phù sa sông Hậu · Thoại Sơn – Long Xuyên, An Giang",
+          "actorOrg": "HTX Sen Phù Sa Đầu Nguồn Sông Hậu · An Giang",
+          "payload": {
+            "title": "Thu hái búp sen An Giang hàm tiếu tuyển chọn hạng Boutique & sơ sấy nguyên bông",
+            "method": "Thu hái thủ công 04:30–06:00 sáng, chọn lọc đường kính búp đồng đều 5.5cm",
+            "targetTemperatureC": "41.0",
+            "durationHours": "8",
+            "note": "Búp sen hồng phù sa sông Hậu nguyên bông, cánh sen dày giữ sắc hồng phớt tự nhiên sau sơ sấy."
+          },
+          "payloadHash": "sha256:b1748cecf09edf33441550edfdf2419af44949aafa2c5f354a812945f96918d2",
+          "i18n": {
+            "en": {
+              "locationLabel": "Upper Hau River Alluvial Wetlands · Thoai Son – Long Xuyen, An Giang",
+              "actorOrg": "Hau River Alluvial Lotus Cooperative · An Giang",
+              "payload": {
+                "title": "Boutique-grade dawn harvest of An Giang lotus buds & primary whole-bud drying",
+                "method": "Hand-harvested 04:30–06:00 AM, graded for uniform 5.5cm bud geometry",
+                "targetTemperatureC": "41.0",
+                "durationHours": "8",
+                "note": "Whole Hau River alluvial pink lotus buds retaining delicate natural blush and intact petal layers."
+              }
+            }
+          }
+        },
+        {
+          "id": "c8472bea-afd6-5875-9c79-3dcda09429ea",
+          "eventType": "scenting_completed",
+          "status": "approved",
+          "occurredAt": "2026-12-05T09:00:00Z",
+          "locationCode": "Senova Craft & QA Atelier (FACILITY-HCM-01) · TP. Hồ Chí Minh",
+          "actorOrg": "Senova Craft & QA Atelier · TP. Hồ Chí Minh",
+          "payload": {
+            "title": "Đặt túi lọc trà xanh Lâm Đồng 2g vào lòng búp sen An Giang sấy khô nguyên bông",
+            "method": "Hoàn thiện thủ công từng búp trong phòng sạch 20.5°C, RH 45%",
+            "targetTemperatureC": "20.5",
+            "note": "Phiên bản Hộp 9 búp (SEN-PET-09) phục vụ thưởng trà nhóm nhỏ và quà tặng mùa lễ hội tại TP.HCM."
+          },
+          "payloadHash": "sha256:a72ddc38cbc9b14436f2806434be9f2bd5723acc6f27f137b80d45916cc599eb",
+          "i18n": {
+            "en": {
+              "locationLabel": "Senova Craft & QA Atelier (FACILITY-HCM-01) · Ho Chi Minh City",
+              "actorOrg": "Senova Craft & QA Atelier · Ho Chi Minh City",
+              "payload": {
+                "title": "Hand-placing 2g Lam Dong green tea filter inside whole dried An Giang lotus bud",
+                "method": "Artisanal single-bud assembly in 20.5°C, 45% RH clean room",
+                "targetTemperatureC": "20.5",
+                "note": "9-Bud Hosting Edition (SEN-PET-09) crafted for intimate tea gatherings and seasonal gifting in HCMC."
+              }
+            }
+          }
+        },
+        {
+          "id": "b1e19685-fc96-59c4-8049-756118577561",
+          "eventType": "drying_completed",
+          "status": "approved",
+          "occurredAt": "2026-12-06T03:00:00Z",
+          "locationCode": "Senova Craft & QA Atelier (FACILITY-HCM-01) · TP. Hồ Chí Minh",
+          "actorOrg": "Senova Craft & QA Atelier · TP. Hồ Chí Minh",
+          "payload": {
+            "title": "Sấy định hương nguyên búp nhiệt độ thấp 43.0°C trong 18 giờ",
+            "method": "Khóa hương tự nhiên giữa nhụy gạo sen An Giang và trà xanh Lâm Đồng",
+            "targetTemperatureC": "43.0",
+            "durationHours": "18",
+            "measuredMoisturePercent": "4.1",
+            "note": "Đạt độ khô giòn tự nhiên của cánh ngoài mà không làm gãy vỡ cấu trúc búp sen nguyên bông."
+          },
+          "payloadHash": "sha256:d10a71adcdc560454733f3e95da963ace7a8821244aab62bb2c428860acadceb",
+          "i18n": {
+            "en": {
+              "locationLabel": "Senova Craft & QA Atelier (FACILITY-HCM-01) · Ho Chi Minh City",
+              "actorOrg": "Senova Craft & QA Atelier · Ho Chi Minh City",
+              "payload": {
+                "title": "18-hour low-temperature whole-bud aroma locking at 43.0°C",
+                "method": "Harmonizing natural An Giang lotus anther fragrance with Lam Dong green tea leaves",
+                "targetTemperatureC": "43.0",
+                "durationHours": "18",
+                "measuredMoisturePercent": "4.1",
+                "note": "Optimal crispness achieved while preserving 100% intact whole-bud petal structure."
+              }
+            }
+          }
+        },
+        {
+          "id": "c13971c3-74ba-5b7c-aafa-9817023e81a1",
+          "eventType": "qa_verified",
+          "status": "approved",
+          "occurredAt": "2026-12-06T15:30:00Z",
+          "locationCode": "Senova Quality Control Lab · TP. Hồ Chí Minh",
+          "actorOrg": "Senova Quality Control Lab · TP. Hồ Chí Minh",
+          "payload": {
+            "title": "Phê duyệt QA xuất xưởng: Cảm quan 94/100 · Độ ẩm 4.1% · Vi sinh đạt chuẩn",
+            "method": "Cupping đối chứng 3 mẫu ngẫu nhiên trong lô & kiểm tra độ kín màng bao",
+            "measuredMoisturePercent": "4.1",
+            "note": "Hương sen thanh khiết mở ngay từ bước tách nhẹ cánh ngoài trước khi rót nước nóng 85°C."
+          },
+          "payloadHash": "sha256:8c5ff343a9ef6b804d0ce44a359de818f6a487c298bacda941036ae0c6aaad3a",
+          "i18n": {
+            "en": {
+              "locationLabel": "Senova Quality Control Lab · Ho Chi Minh City",
+              "actorOrg": "Senova Quality Control Lab · Ho Chi Minh City",
+              "payload": {
+                "title": "QA release approved: Sensory score 94/100 · Moisture 4.1% · Clean microbiology",
+                "method": "Triplicate blind cupping & barrier seal integrity inspection",
+                "measuredMoisturePercent": "4.1",
+                "note": "Pure floral top-note releases immediately upon gently parting outer petals prior to 85°C infusion."
+              }
+            }
+          }
+        },
+        {
+          "id": "9aaf92c5-cfd9-5a70-b47d-b7f09a5997c6",
+          "eventType": "packaging_completed",
+          "status": "approved",
+          "occurredAt": "2026-12-07T10:00:00Z",
+          "locationCode": "Senova Craft & QA Atelier (FACILITY-HCM-01) · TP. Hồ Chí Minh",
+          "actorOrg": "Senova Craft & QA Atelier · TP. Hồ Chí Minh",
+          "payload": {
+            "title": "Đóng gói Hộp 9 búp SEN-PET-09, niêm phong tem định danh & neo sổ cái SHA-256",
+            "method": "Khay bảo vệ độc lập từng búp sen + thiệp giấy dó QR + tem bảo mật hai lớp",
+            "measuredMoisturePercent": "4.2",
+            "note": "Hoàn tất đóng gói lô mùa lễ hội cuối năm dành riêng cho thị trường TP. Hồ Chí Minh."
+          },
+          "payloadHash": "sha256:134984a49632774644d54d9539f574311f53e319369aa9a63a05b5815c637415",
+          "i18n": {
+            "en": {
+              "locationLabel": "Senova Craft & QA Atelier (FACILITY-HCM-01) · Ho Chi Minh City",
+              "actorOrg": "Senova Craft & QA Atelier · Ho Chi Minh City",
+              "payload": {
+                "title": "Packaged 9-Bud Box SEN-PET-09, applied dual-layer tamper seals & SHA-256 anchor",
+                "method": "Individual protective lotus trays + Do-paper QR story card + HMAC security seal",
+                "measuredMoisturePercent": "4.2",
+                "note": "Completed seasonal boutique batch dedicated to Ho Chi Minh City retail & concierge."
+              }
+            }
+          }
+        },
+        {
+          "id": "c508deef-886c-5292-8b0a-e3d66e4b555b",
+          "eventType": "retail_distributed_hcm",
+          "status": "approved",
+          "occurredAt": "2026-12-09T09:00:00Z",
+          "locationCode": "Quận 1, Quận 3, Phú Mỹ Hưng & Thảo Điền · TP. Hồ Chí Minh",
+          "actorOrg": "Senova Concierge & Boutique Partners · TP. Hồ Chí Minh",
+          "payload": {
+            "title": "Phân phối & mở bán tại hệ thống Senova Concierge và Boutique đối tác TP.HCM",
+            "method": "Vận chuyển xe mát chống sốc bảo vệ búp sen khô nguyên bông trong nội thành TP.HCM",
+            "targetTemperatureC": "21.0",
+            "note": "Mở bán tại TP.HCM: Quận 1 (Bến Nghé), Quận 3 (Võ Văn Tần), Thảo Điền (TP. Thủ Đức) & Phú Mỹ Hưng (Quận 7)."
+          },
+          "payloadHash": "sha256:24638fb6d44d156d67ffba540449fd59efc356989edfc56035d98f89e97990f1",
+          "i18n": {
+            "en": {
+              "locationLabel": "District 1, District 3, Phu My Hung (District 7) & Thao Dien · Ho Chi Minh City",
+              "actorOrg": "Senova Concierge & Boutique Partners · Ho Chi Minh City",
+              "payload": {
+                "title": "Distributed to Senova Concierge & partner cultural boutiques across Ho Chi Minh City",
+                "method": "Shock-absorbing climate-controlled van delivery protecting whole dried buds across HCMC",
+                "targetTemperatureC": "21.0",
+                "note": "Available in HCMC: District 1 (Ben Nghe), District 3, Thao Dien (Thu Duc City) & Phu My Hung (District 7)."
+              }
+            }
+          }
+        }
+      ],
+      "documents": [
+        {
+          "id": "ce10141e-16f3-5fc4-a015-e3d549a07b4a",
+          "documentType": "RAW_LOTUS_ORIGIN_ATTESTATION",
+          "referenceCode": "AG-LOTUS-COA-261203",
+          "storageKey": "cert://PP-2612-HCM01/AG-LOTUS-COA-261203",
+          "sha256": "sha256:39ef1076853bcd6936d43ee9b1766cf26066ec9f74ddf409c1bafeffc53dfec9",
+          "issuedBy": "HTX Sen Phù Sa Đầu Nguồn Sông Hậu · An Giang",
+          "issuedByEn": "Hau River Alluvial Lotus Cooperative · An Giang",
+          "issuedAt": "2026-12-03T07:30:00Z",
+          "visibility": "public"
+        },
+        {
+          "id": "e6c5d427-abdd-5ee8-bbf9-0e53c12e0a74",
+          "documentType": "HIGHLAND_GREEN_TEA_COA",
+          "referenceCode": "LD-TEA-COA-261201",
+          "storageKey": "cert://PP-2612-HCM01/LD-TEA-COA-261201",
+          "sha256": "sha256:ef2e28d587fbc6b8f95a8663b41e4a212e140d5cdf306c9238c2f3cc167a6695",
+          "issuedBy": "Nông trường Trà Xanh Bảo Lộc – Cầu Đất · Lâm Đồng",
+          "issuedByEn": "Bao Loc – Cau Dat Highland Tea Estate · Lam Dong",
+          "issuedAt": "2026-12-01T14:00:00Z",
+          "visibility": "public"
+        },
+        {
+          "id": "eb9305ab-e0cb-552d-9d04-f42a96bf016f",
+          "documentType": "SENSORY_AND_MOISTURE_QA",
+          "referenceCode": "SNV-QA-PP2612HCM01",
+          "storageKey": "cert://PP-2612-HCM01/SNV-QA-PP2612HCM01",
+          "sha256": "sha256:1ea2fed761e7d02b83bbaae3ad18f8995b9ed924d6fed3c95c6b991b56789cdc",
+          "issuedBy": "Senova Quality Control Lab · TP. Hồ Chí Minh",
+          "issuedByEn": "Senova Quality Control Lab · Ho Chi Minh City",
+          "issuedAt": "2026-12-06T16:45:00Z",
+          "visibility": "public"
+        },
+        {
+          "id": "f04a27a5-aa10-5b52-b872-38fe97905728",
+          "documentType": "HCM_BOUTIQUE_RETAIL_RELEASE",
+          "referenceCode": "SNV-HCM-BOUTIQUE-261209",
+          "storageKey": "cert://PP-2612-HCM01/SNV-HCM-BOUTIQUE-261209",
+          "sha256": "sha256:5711cb3da28f3304f8889ad189f9cc57d9ce1a60857c2d73cc728b44962e7315",
+          "issuedBy": "Senova Concierge & Boutique Partners · TP. Hồ Chí Minh",
+          "issuedByEn": "Senova Concierge & Boutique Partners · Ho Chi Minh City",
+          "issuedAt": "2026-12-09T09:15:00Z",
+          "visibility": "public"
+        }
+      ],
+      "anchor": {
+        "id": "35cce4d2-8979-53c4-96cb-c302532ef2f8",
+        "revision": 2,
+        "schemaVersion": "trace-bundle-v1",
+        "rootHash": "sha256:af154459f9738fff4199504eddfbb0d9c0d502b285fb4763dae79cbfa0c0344a",
+        "previousRootHash": null,
+        "network": "senova-ledger-hcm",
+        "transactionId": "tx:senova-hcm:0x3c71b9e4d205f81a6e9c40b27d3f18a5c9e02b64d817f3a9e50c2b48d71a9c63",
+        "blockNumber": 1899412,
+        "status": "confirmed",
+        "confirmedAt": "2026-12-07T10:20:00Z"
+      }
+    },
+    {
+      "id": "b875439f-2103-573b-8b99-171688b7b50c",
+      "batchCode": "PP-2509-RCL",
+      "productSlug": "petal-pack",
+      "sku": "SEN-PET-03",
+      "contentVersion": "v1",
+      "status": "recalled",
+      "publicVisibility": true,
+      "productionDate": "2026-08-12",
+      "packagedAt": "2026-08-14T10:00:00Z",
+      "bestBefore": "2027-02-14",
+      "revision": 3,
+      "version": 3,
+      "recallReason": "PACKAGING_SEAL_HUMIDITY_DRIFT",
+      "publicMessage": "Lô thử nghiệm bao bì mùa mưa PP-2509-RCL đã được Senova QA tại TP.HCM thu hồi chủ động do phát hiện độ ẩm mẫu lưu kho vượt ngưỡng 5.0%. Vui lòng không sử dụng và liên hệ Senova Concierge TP.HCM để đổi sản phẩm mới miễn phí.",
+      "publicMessageEn": "Monsoon-packaging trial batch PP-2509-RCL was proactively recalled by Senova QA in Ho Chi Minh City after retention samples exceeded the 5.0% moisture benchmark. Please do not consume and contact Senova HCMC Concierge for a complimentary replacement.",
+      "sourceSummary": {
+        "lotusRegion": "An Giang",
+        "lotusSubregion": "Đầm sen phù sa đầu nguồn sông Hậu · An Giang",
+        "lotusCoords": {
+          "lat": 10.5216,
+          "lng": 105.1259
+        },
+        "teaRegion": "Lâm Đồng",
+        "teaSubregion": "Cao nguyên Bảo Lộc – Cầu Đất, Lâm Đồng",
+        "teaCoords": {
+          "lat": 11.5479,
+          "lng": 107.8077
+        },
+        "teaType": "Trà xanh Lâm Đồng trong búp sen sấy khô nguyên bông An Giang (Lô thử bao bì nội bộ)",
+        "harvestSeason": "Vụ Hè – Thu 2026",
+        "processingMethod": "Ủ trà xanh Lâm Đồng trong lòng búp sen An Giang & sấy khô nguyên búp nhiệt độ thấp",
+        "facility": "Senova Craft & QA Atelier (FACILITY-HCM-01) · TP. Hồ Chí Minh",
+        "facilityCoords": {
+          "lat": 10.7769,
+          "lng": 106.7009
+        },
+        "distributionRegion": "Lưu mẫu nội bộ tại Quận 7, TP. Hồ Chí Minh (Chưa mở bán thương mại)",
+        "retailChannel": "Không mở bán · Lô diễn tập thu hồi QA nội bộ TP.HCM",
+        "netWeight": "Hộp 3 búp thử nghiệm (SEN-PET-03)",
+        "qualityStandard": "Thu hồi chủ động theo quy trình CCP-04 (Độ ẩm > 5.0%)"
+      },
+      "sourceSummaryEn": {
+        "lotusRegion": "An Giang",
+        "lotusSubregion": "Upper Hau River Alluvial Wetlands · An Giang",
+        "lotusCoords": {
+          "lat": 10.5216,
+          "lng": 105.1259
+        },
+        "teaRegion": "Lam Dong Highlands",
+        "teaSubregion": "Bao Loc – Cau Dat Tea Plateau, Lam Dong",
+        "teaCoords": {
+          "lat": 11.5479,
+          "lng": 107.8077
+        },
+        "teaType": "Lam Dong Green Tea in Whole Dried An Giang Lotus Bud (Internal Packaging Trial)",
+        "harvestSeason": "Summer–Autumn 2026",
+        "processingMethod": "Lam Dong green tea in whole An Giang lotus bud & low-temp whole-bud drying",
+        "facility": "Senova Craft & QA Atelier (FACILITY-HCM-01) · Ho Chi Minh City",
+        "facilityCoords": {
+          "lat": 10.7769,
+          "lng": 106.7009
+        },
+        "distributionRegion": "Internal retention storage in District 7, Ho Chi Minh City (Not for retail)",
+        "retailChannel": "Not sold commercially · Internal HCMC QA recall drill batch",
+        "netWeight": "Trial 3-Bud Box (SEN-PET-03)",
+        "qualityStandard": "Proactive recall triggered under CCP-04 (Moisture > 5.0%)"
+      },
+      "events": [
+        {
+          "id": "d0f8aee2-701d-591d-bddd-7674700fbe83",
+          "eventType": "lotus_received",
+          "status": "approved",
+          "occurredAt": "2026-08-10T05:30:00Z",
+          "locationCode": "Đầm sen phù sa sông Hậu · An Giang",
+          "actorOrg": "HTX Sen Phù Sa Đầu Nguồn Sông Hậu · An Giang",
+          "payload": {
+            "title": "Tiếp nhận lô búp sen An Giang thử nghiệm bao bì mùa mưa",
+            "measuredMoisturePercent": "4.8",
+            "note": "Lô thử nghiệm độ bền màng ngăn ẩm khi vận chuyển nội đô TP.HCM mùa mưa."
+          },
+          "payloadHash": "sha256:e483e7f4473a6396b2b9b5d539e5037b9b003035cb2fcbff2413f1feb5075f27",
+          "i18n": {
+            "en": {
+              "locationLabel": "Upper Hau River Alluvial Wetlands · An Giang",
+              "actorOrg": "Hau River Alluvial Lotus Cooperative · An Giang",
+              "payload": {
+                "title": "Received An Giang whole lotus buds for monsoon-season barrier trial",
+                "measuredMoisturePercent": "4.8",
+                "note": "Packaging stress-test batch for high-humidity monsoon transit in Ho Chi Minh City."
+              }
+            }
+          }
+        },
+        {
+          "id": "4ac3aac6-f7ca-5805-a5ac-04b2229501b4",
+          "eventType": "packaging_completed",
+          "status": "approved",
+          "occurredAt": "2026-08-14T10:00:00Z",
+          "locationCode": "Senova Craft & QA Atelier (FACILITY-HCM-01) · TP. Hồ Chí Minh",
+          "actorOrg": "Senova Craft & QA Atelier · TP. Hồ Chí Minh",
+          "payload": {
+            "title": "Đóng gói mẫu thử nghiệm & thu hồi chủ động sau kiểm tra độ kín mép hàn",
+            "measuredMoisturePercent": "5.4",
+            "note": "Phát hiện 2 túi mẫu tăng ẩm nhẹ (5.4% > ngưỡng chuẩn 5.0%) tại kho lưu mẫu Quận 7, TP.HCM; kích hoạt thu hồi toàn bộ lô thử."
+          },
+          "payloadHash": "sha256:703c44b4a726fc5b52194734b81a3493beb2464ef0ebe2e1dd1d2a6d88b12a1c",
+          "i18n": {
+            "en": {
+              "locationLabel": "Senova Craft & QA Atelier (FACILITY-HCM-01) · Ho Chi Minh City",
+              "actorOrg": "Senova Craft & QA Atelier · Ho Chi Minh City",
+              "payload": {
+                "title": "Trial packaging & proactive QA recall after seal humidity stress-test",
+                "measuredMoisturePercent": "5.4",
+                "note": "Detected slight moisture drift (5.4% > 5.0% threshold) in HCMC retention samples; full trial batch recalled."
+              }
+            }
+          }
+        }
+      ],
+      "documents": [
+        {
+          "id": "57a6b462-71b5-583a-887d-5bfc9023babe",
+          "documentType": "QA_PACKAGING_RECALL_NOTICE",
+          "referenceCode": "SNV-QA-RCL-260828",
+          "storageKey": "cert://PP-2509-RCL/SNV-QA-RCL-260828",
+          "sha256": "sha256:927abfcd667ed869bd5485cca2b9d8a9e196817af99cbbdc99525c9a712aa828",
+          "issuedBy": "Senova Quality Control Lab · TP. Hồ Chí Minh",
+          "issuedByEn": "Senova Quality Control Lab · Ho Chi Minh City",
+          "issuedAt": "2026-08-28T09:00:00Z",
+          "visibility": "public"
+        }
+      ],
+      "anchor": {
+        "id": "775fc2fc-8729-55b9-98f9-eeb607f94fd6",
+        "revision": 3,
+        "schemaVersion": "trace-bundle-v1",
+        "rootHash": "sha256:166b8d697c5a982161474f9ba4ad8ed439b330a540ee245dcf11c90c144b7ba1",
+        "previousRootHash": null,
+        "network": "senova-ledger-hcm",
+        "transactionId": "tx:senova-hcm:0x91e4a0c7b52d83f16a4e9c02d7b518f3a6c2e904b8d17f53c0a2e6b94d81c3f7",
+        "blockNumber": 1791045,
+        "status": "confirmed",
+        "confirmedAt": "2026-08-28T09:15:00Z"
+      }
+    }
+  ],
+  "units": [
+    {
+      "id": "7723c6c4-2324-565f-8da6-6b383b115d99",
+      "publicCode": "U7K9M4C8Q2",
+      "demoSecretCode": "SENV-2601-HCM9",
+      "batchCode": "PP-2601-A",
+      "status": "distributed",
+      "riskLevel": "normal",
+      "riskScore": 0,
+      "scanCount": 2,
+      "uniqueClientCount": 1,
+      "version": 4,
+      "printedAt": "2026-10-20T07:00:00Z",
+      "packedAt": "2026-10-20T09:30:00Z",
+      "distributedAt": "2026-10-22T08:00:00Z",
+      "activatedAt": null,
+      "retailPointHcm": "Senova Tasting Space · Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh",
+      "retailPointHcmEn": "Senova Tasting Space · Ben Nghe Ward, District 1, Ho Chi Minh City",
+      "scenarioNote": "Đơn vị chính hãng đã phân phối bán lẻ tại Quận 1, TP.HCM — chưa mở tem niêm phong (dùng mã bí mật SENV-2601-HCM9 để test kích hoạt lần đầu).",
+      "anchor": {
+        "id": "c9945019-3a49-5989-bea8-f6ca66239872",
+        "revision": 4,
+        "schemaVersion": "trace-bundle-v1",
+        "rootHash": "sha256:5b41bcfc28fc35753c80f03d17f656539e350614e3eda9161154170d7f2ba458",
+        "previousRootHash": null,
+        "network": "senova-ledger-hcm",
+        "transactionId": "tx:senova-hcm:0x737a1f341d4b4820cd97a7b314aeebe21b33e2bf9ee4dba7e4287898bd3697d7",
+        "blockNumber": 1901201,
+        "status": "confirmed",
+        "confirmedAt": "2026-10-22T08:00:00Z"
+      }
+    },
+    {
+      "id": "bff4f176-9679-5b24-8e49-3381dfdcf71e",
+      "publicCode": "PP26HCM1A8K3",
+      "demoSecretCode": "PETL-2601-SG01",
+      "batchCode": "PP-2601-A",
+      "status": "distributed",
+      "riskLevel": "normal",
+      "riskScore": 0,
+      "scanCount": 1,
+      "uniqueClientCount": 1,
+      "version": 4,
+      "printedAt": "2026-10-20T07:05:00Z",
+      "packedAt": "2026-10-20T09:35:00Z",
+      "distributedAt": "2026-10-22T08:15:00Z",
+      "activatedAt": null,
+      "retailPointHcm": "Senova Concierge Direct Delivery · Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh",
+      "retailPointHcmEn": "Senova Concierge Direct Delivery · Vo Thi Sau Ward, District 3, Ho Chi Minh City",
+      "scenarioNote": "Hộp 3 búp giao trực tiếp qua Concierge nội thành Quận 3, TP.HCM — sẵn sàng kích hoạt tem.",
+      "anchor": {
+        "id": "76e45077-0468-50f9-8b99-594a18a6c574",
+        "revision": 4,
+        "schemaVersion": "trace-bundle-v1",
+        "rootHash": "sha256:3c4d887d1d0fddf0d6c3c83768b0c34f6160d2cee076390399d57aa52c3358ee",
+        "previousRootHash": null,
+        "network": "senova-ledger-hcm",
+        "transactionId": "tx:senova-hcm:0x1f2a6e4083ac7eb7da649d4421ae59926c695aa4ae5d49022e5d01d4677da0ff",
+        "blockNumber": 1901202,
+        "status": "confirmed",
+        "confirmedAt": "2026-10-22T08:15:00Z"
+      }
+    },
+    {
+      "id": "b3408034-a630-54dd-bf6a-cb03ad28ed94",
+      "publicCode": "PP26HCM2B9M4",
+      "demoSecretCode": "LOTU-8522-AGLD",
+      "batchCode": "PP-2601-A",
+      "status": "activated",
+      "riskLevel": "normal",
+      "riskScore": 0,
+      "scanCount": 3,
+      "uniqueClientCount": 1,
+      "version": 5,
+      "printedAt": "2026-10-20T07:10:00Z",
+      "packedAt": "2026-10-20T09:40:00Z",
+      "distributedAt": "2026-10-22T08:30:00Z",
+      "activatedAt": "2026-11-18T14:25:00Z",
+      "retailPointHcm": "Senova Tasting Space · Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh",
+      "retailPointHcmEn": "Senova Tasting Space · Ben Nghe Ward, District 1, Ho Chi Minh City",
+      "scenarioNote": "Hộp 3 búp đã được khách hàng tại Quận 1, TP.HCM mở tem niêm phong và xác thực thành công.",
+      "anchor": {
+        "id": "4ebd15d4-3c36-5f59-a098-5c108b7bead0",
+        "revision": 5,
+        "schemaVersion": "trace-bundle-v1",
+        "rootHash": "sha256:96c7882f199fbf635ba7fd84e904b84feb3cf87cd1d11e5607aadd7422d27405",
+        "previousRootHash": null,
+        "network": "senova-ledger-hcm",
+        "transactionId": "tx:senova-hcm:0x84e21e40fd11b39db16dc1cfb82dd3af7e2d328219333bd8b0479f1f8d1f6070",
+        "blockNumber": 1901203,
+        "status": "confirmed",
+        "confirmedAt": "2026-11-18T14:25:00Z"
+      }
+    },
+    {
+      "id": "9ebd0e6b-d344-55bd-8097-bab773cf0ee8",
+      "publicCode": "PP2612SG9H5Q",
+      "demoSecretCode": "SENV-2612-TD09",
+      "batchCode": "PP-2612-HCM01",
+      "status": "distributed",
+      "riskLevel": "normal",
+      "riskScore": 0,
+      "scanCount": 1,
+      "uniqueClientCount": 1,
+      "version": 4,
+      "printedAt": "2026-12-07T08:15:00Z",
+      "packedAt": "2026-12-07T10:00:00Z",
+      "distributedAt": "2026-12-09T09:00:00Z",
+      "activatedAt": null,
+      "retailPointHcm": "Cultural Concept Boutique · Thảo Điền, TP. Thủ Đức, TP. Hồ Chí Minh",
+      "retailPointHcmEn": "Cultural Concept Boutique · Thao Dien, Thu Duc City, Ho Chi Minh City",
+      "scenarioNote": "Hộp 9 búp (SEN-PET-09) phiên bản mùa lễ hội phân phối tại Thảo Điền, TP.HCM — chưa bóc tem (mã bí mật: SENV-2612-TD09).",
+      "anchor": {
+        "id": "58eef846-910d-5540-8fa3-122614719544",
+        "revision": 4,
+        "schemaVersion": "trace-bundle-v1",
+        "rootHash": "sha256:4d2515616e29538f43111bd843c57e96619499aef77002f3e3d50dca3455da4e",
+        "previousRootHash": null,
+        "network": "senova-ledger-hcm",
+        "transactionId": "tx:senova-hcm:0xe0dba405321cca1f91375a2b56bb17a86e68a9ac75cdd7a63b4380669c38277e",
+        "blockNumber": 1901204,
+        "status": "confirmed",
+        "confirmedAt": "2026-12-09T09:00:00Z"
+      }
+    },
+    {
+      "id": "4813b480-ddf3-5dc1-9b41-5c498b8a0c44",
+      "publicCode": "PP2612SG3L7W",
+      "demoSecretCode": "BOUT-2612-PMH7",
+      "batchCode": "PP-2612-HCM01",
+      "status": "activated",
+      "riskLevel": "normal",
+      "riskScore": 0,
+      "scanCount": 4,
+      "uniqueClientCount": 2,
+      "version": 5,
+      "printedAt": "2026-12-07T08:20:00Z",
+      "packedAt": "2026-12-07T10:05:00Z",
+      "distributedAt": "2026-12-09T09:30:00Z",
+      "activatedAt": "2026-12-12T19:40:00Z",
+      "retailPointHcm": "Tea & Ceramic Partner Lounge · Phú Mỹ Hưng, Quận 7, TP. Hồ Chí Minh",
+      "retailPointHcmEn": "Tea & Ceramic Partner Lounge · Phu My Hung, District 7, Ho Chi Minh City",
+      "scenarioNote": "Hộp 9 búp đã mở tem kích hoạt cho buổi thưởng trà cuối năm tại Phú Mỹ Hưng, Quận 7, TP.HCM.",
+      "anchor": {
+        "id": "98600f97-89d6-589b-b4d6-2bad3a4fb10b",
+        "revision": 5,
+        "schemaVersion": "trace-bundle-v1",
+        "rootHash": "sha256:4564219bc7ec829d93c0e1de988ada02e606ae34d98302afdc6a2d42f140bab9",
+        "previousRootHash": null,
+        "network": "senova-ledger-hcm",
+        "transactionId": "tx:senova-hcm:0xfe9ebc98e0661c718d48f8fd011ee93ad837032d83f8c4309a544ee6bf3dc051",
+        "blockNumber": 1901205,
+        "status": "confirmed",
+        "confirmedAt": "2026-12-12T19:40:00Z"
+      }
+    },
+    {
+      "id": "d4672f91-7b06-54e4-890f-97639fe7ea0b",
+      "publicCode": "PP26HCM5N7P4",
+      "demoSecretCode": "WARE-2601-ATEL",
+      "batchCode": "PP-2601-A",
+      "status": "packed",
+      "riskLevel": "normal",
+      "riskScore": 0,
+      "scanCount": 0,
+      "uniqueClientCount": 0,
+      "version": 3,
+      "printedAt": "2026-10-20T07:20:00Z",
+      "packedAt": "2026-10-20T09:50:00Z",
+      "distributedAt": null,
+      "activatedAt": null,
+      "retailPointHcm": "Kho mát hoàn thiện FACILITY-HCM-01 · TP. Hồ Chí Minh (Chưa xuất kho bán lẻ)",
+      "retailPointHcmEn": "FACILITY-HCM-01 Climate-Controlled Atelier Vault · Ho Chi Minh City (Awaiting retail dispatch)",
+      "scenarioNote": "Đơn vị đã đóng gói tại xưởng TP.HCM nhưng chưa xuất kho phân phối bán lẻ (trạng thái not-distributed).",
+      "anchor": {
+        "id": "fa452f41-8be9-5a99-a112-1854183c9a66",
+        "revision": 3,
+        "schemaVersion": "trace-bundle-v1",
+        "rootHash": "sha256:8a59b2e74fd91ef172ae62d026f60b86564ce2a9249179db5cef2988fb7affdd",
+        "previousRootHash": null,
+        "network": "senova-ledger-hcm",
+        "transactionId": "tx:senova-hcm:0x05bfe8304061edbf828355fd8f0203bb45e832fff970d84f28aed61fc4d7b678",
+        "blockNumber": 1901206,
+        "status": "confirmed",
+        "confirmedAt": "2026-10-20T09:50:00Z"
+      }
+    },
+    {
+      "id": "c9bb2060-dddc-599a-a59c-344d574799de",
+      "publicCode": "PP26HCM9R2W6",
+      "demoSecretCode": "TSTE-2612-RCHK",
+      "batchCode": "PP-2612-HCM01",
+      "status": "recheck",
+      "riskLevel": "watch",
+      "riskScore": 25,
+      "scanCount": 14,
+      "uniqueClientCount": 6,
+      "version": 5,
+      "printedAt": "2026-12-07T08:30:00Z",
+      "packedAt": "2026-12-07T10:15:00Z",
+      "distributedAt": "2026-12-09T09:00:00Z",
+      "activatedAt": "2026-12-10T11:00:00Z",
+      "retailPointHcm": "Quầy trưng bày trải nghiệm mẫu · Thảo Điền, TP. Thủ Đức, TP. Hồ Chí Minh",
+      "retailPointHcmEn": "Tasting Showcase Display Box · Thao Dien, Thu Duc City, Ho Chi Minh City",
+      "scenarioNote": "Hộp mẫu trưng bày tại booth Thảo Điền TP.HCM có nhiều khách quét thử nên chuyển sang trạng thái đối chiếu bổ sung (recheck).",
+      "anchor": {
+        "id": "c898fe49-e68d-578e-af0c-b0fb467a46f9",
+        "revision": 5,
+        "schemaVersion": "trace-bundle-v1",
+        "rootHash": "sha256:762d780aa07e4cec078cf07c92b8853683c6f598e0491fd71089a93ab2815e91",
+        "previousRootHash": null,
+        "network": "senova-ledger-hcm",
+        "transactionId": "tx:senova-hcm:0xd0e2a80e919c075f02034a2339eb1ffbe30a30230205083203d93e32ed5fe1d2",
+        "blockNumber": 1901207,
+        "status": "confirmed",
+        "confirmedAt": "2026-12-10T11:00:00Z"
+      }
+    },
+    {
+      "id": "31e425e8-a112-5e33-badb-7569a45a9f32",
+      "publicCode": "PP26HCM4X8V3",
+      "demoSecretCode": "SUSP-2601-WARN",
+      "batchCode": "PP-2601-A",
+      "status": "suspicious",
+      "riskLevel": "high",
+      "riskScore": 65,
+      "scanCount": 29,
+      "uniqueClientCount": 17,
+      "version": 5,
+      "printedAt": "2026-10-20T07:25:00Z",
+      "packedAt": "2026-10-20T09:55:00Z",
+      "distributedAt": "2026-10-22T08:30:00Z",
+      "activatedAt": null,
+      "retailPointHcm": "Kênh bán lẻ TP. Hồ Chí Minh (Đang khoanh vùng đối chiếu QA)",
+      "retailPointHcmEn": "Ho Chi Minh City Retail Channel (Under QA anomaly review)",
+      "scenarioNote": "Mô phỏng cảnh báo tần suất quét bất thường đa thiết bị và nhập sai mã bí mật nhiều lần (suspicious).",
+      "anchor": {
+        "id": "fe7b8dd1-d71a-5017-9a6f-3ccf8e1f5b26",
+        "revision": 5,
+        "schemaVersion": "trace-bundle-v1",
+        "rootHash": "sha256:3214b3c68a9c4f8b561454ee878949f4a2e9000e1189cd7cb35915dc8b2f1957",
+        "previousRootHash": null,
+        "network": "senova-ledger-hcm",
+        "transactionId": "tx:senova-hcm:0x8f96a7a8c2894675df11d973adce15b1595cb669d5493a291dce3301041e0011",
+        "blockNumber": 1901208,
+        "status": "confirmed",
+        "confirmedAt": "2026-10-22T08:30:00Z"
+      }
+    },
+    {
+      "id": "c3fc5851-8a09-501b-9e8f-e14756039ddd",
+      "publicCode": "PP25RCL7M3T8",
+      "demoSecretCode": "RECL-2509-TEST",
+      "batchCode": "PP-2509-RCL",
+      "status": "recalled",
+      "riskLevel": "normal",
+      "riskScore": 0,
+      "scanCount": 2,
+      "uniqueClientCount": 1,
+      "version": 4,
+      "printedAt": "2026-08-14T08:00:00Z",
+      "packedAt": "2026-08-14T10:00:00Z",
+      "distributedAt": null,
+      "activatedAt": null,
+      "retailPointHcm": "Kho lưu mẫu QA Quận 7 · TP. Hồ Chí Minh (Lô thu hồi diễn tập)",
+      "retailPointHcmEn": "District 7 QA Retention Vault · Ho Chi Minh City (Recalled trial lot)",
+      "scenarioNote": "Đơn vị thuộc lô diễn tập thu hồi chất lượng PP-2509-RCL để kiểm thử giao diện cảnh báo đỏ.",
+      "anchor": {
+        "id": "4ac61bf2-0429-5b62-bc1f-c7007459f5bd",
+        "revision": 4,
+        "schemaVersion": "trace-bundle-v1",
+        "rootHash": "sha256:d69ebceacebbd4ef6ab20a9db962d47257c410df3437a01464916f9764b73b27",
+        "previousRootHash": null,
+        "network": "senova-ledger-hcm",
+        "transactionId": "tx:senova-hcm:0x9b65977ad296bbce960b758c6f6b3d2252436c83811a708a72c0cf5932bfb778",
+        "blockNumber": 1901209,
+        "status": "confirmed",
+        "confirmedAt": "2026-08-14T10:00:00Z"
+      }
+    }
+  ]
+}
